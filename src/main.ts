@@ -1,1 +1,3 @@
-console.log('r');
+import { router } from './router';
+
+router.navigate('/');
