@@ -1,0 +1,27 @@
+{
+	"name": "equipei3catstar",
+	"version": "1.0.0",
+	"description": "To make it easy for you to get started with GitLab, here's a list of recommended next steps.",
+	"repository": {
+		"type": "git",
+		"url": "git@gitlab-ssh.univ-lille.fr:jsae/2025-2026/projets/groupe-i/equipe-3/equipei3catstar.git"
+	},
+	"license": "ISC",
+	"author": "",
+	"type": "commonjs",
+	"main": "index.js",
+	"private": true,
+	"scripts": {
+		"start": "vite --port=8000",
+		"build": "tsc && vite build",
+		"preview": "vite preview",
+		"test": "node --test",
+		"test:watch": "node --test --watch"
+	},
+	"devDependencies": {
+		"@types/node": "^25.3.3",
+		"prettier": "^3.8.1",
+		"typescript": "~5.9.3",
+		"vite": "^7.3.1"
+	}
+}
