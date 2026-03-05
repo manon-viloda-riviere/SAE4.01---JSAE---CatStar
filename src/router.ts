@@ -59,8 +59,12 @@ const secondPage: Route = {
 	file_path: '/views/2emepage.html',
 	path: '/2',
 };
+const creditsPage: Route = {
+	file_path: '/views/credits.html',
+	path: '/credits',
+};
 // need to push all page to route for navigate
-const routes: Route[] = [defaultRoute, secondPage];
+const routes: Route[] = [defaultRoute, secondPage, creditsPage];
 export const router = new Router(
 	defaultRoute,
 	routes,
