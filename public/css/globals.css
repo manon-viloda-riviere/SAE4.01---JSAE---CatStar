@@ -1,0 +1,50 @@
+/*palette de couleur */
+:root {
+    --contric-blue: #22728B;
+    --electric-blue:#3EA6DD;
+    --orange-action: ;
+    --eclatant-gold: ;
+    --shield-grey: ;
+    --ardoise-field: ;
+    --warm-paws:
+}
+
+body {
+    background-color: var(--contric-blue);
+    color: white;
+}
+
+button {
+    background-color:var(--electric-blue);
+    color: white;
+    justify-content: flex-start;
+	padding: 15px 25px;
+	text-align: center;
+	width: 300px;
+	font-weight: 500;
+	text-transform: uppercase;
+	line-height: 1;
+	letter-spacing: 0.03em;
+}
+
+.connexionForm {
+	display: flex;
+    flex-direction: column;
+	flex-wrap: wrap;
+	gap: 15px;
+	flex-grow: 1;
+	padding: 10px 15px;
+	padding-left: 60px;
+	margin-left: -50px;
+	margin-right: -10px;
+}
+
+.connexionForm input {
+	background-color: var(--electric-blue);
+	color: #dfe3e6;
+	padding: 5px 8px;
+}
+
+form button {
+    background-color:var(--contric-blue);
+}

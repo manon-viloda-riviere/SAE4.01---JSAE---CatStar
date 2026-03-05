@@ -56,7 +56,7 @@ const defaultRoute: Route = {
 };
 // just a page for exemple
 const secondPage: Route = {
-	file_path: '/views/2emepage.html',
+	file_path: '/views/connexion.html',
 	path: '/2',
 };
 // need to push all page to route for navigate
