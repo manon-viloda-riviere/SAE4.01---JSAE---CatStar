@@ -1,14 +1,14 @@
 <div>
     <img class="mainMenuImage" src="../images/logo-bad-quality.png" width="300px">
-    <form class="connexionForm flex-col items-center justify-center">
-        <label>
-            Login <br>
-            <input type="text" name="login">
-        </label>
-        <label>
-            Mot de passe <br>
-            <input type="password" name="password">
-        </label>
-        <button type="submit">Créer un compte</button>
+    <form class="connexionForm flex-col items-center justify-center lg:pt-20 transition-all duration-300">
+        
+        <label class="md:text-xl lg:text-3xl"> Login </label>
+        <input type="text" name="login" class="md:text-lg lg:text-xl">
+
+        <label class=" md:text-xl lg:text-3xl"> Mot de passe </label>
+        <input type="password" name="password" class="md:text-lg lg:text-xl">
+
+        <button class="createACountButton md:text-xl ">Créer un compte</button>
+        <button type="submit" class="submitButton md:text-xl lg:text-2xl">Se Connecter</button>
     </form>
 </div>
