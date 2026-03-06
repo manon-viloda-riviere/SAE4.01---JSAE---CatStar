@@ -79,16 +79,16 @@ const defaultRoute: Route = {
 
 const secondPage: Route = {
 	file_path: '/views/connexion.html',
-	path: '/2',
+	path: '/connexion',
+	navigatorButtonClass: ['.connexionButton'],
 };
 const gameRoute: Route = {
 	file_path: '/views/game.html',
 	path: '/game',
-};
-// need to push all page to route for navigate
-const routes: Route[] = [defaultRoute, secondPage, gameRoute];
-	path: '/connexion',
-	navigatorButtonClass: ['.connexionButton'],
+	navigatorButtonClass: ['.joinAGameButton'],
+	script: () => {
+		import('./game').then(m => m.main());
+	},
 };
 
 const creditsPage: Route = {
@@ -99,8 +99,8 @@ const creditsPage: Route = {
 	},
 	navigatorButtonClass: ['.creditPageButton'],
 };
-
-const routes: Route[] = [defaultRoute, secondPage, creditsPage];
+// need to push all page to route for navigate
+const routes: Route[] = [defaultRoute, secondPage, gameRoute, creditsPage];
 export const router = new Router(
 	defaultRoute,
 	routes,

@@ -1,7 +1,6 @@
 import { Player } from './player/Player';
 
-const player = new Player();
-function displayStats() {
+function displayStats(player: Player) {
 	const statsContainer = document.querySelector('.stats-container');
 	if (!statsContainer) {
 		console.error('Stats container not found');
@@ -25,4 +24,14 @@ function displayStats() {
 	statsContainer.appendChild(speedElement);
 }
 
-displayStats();
+export function main() {
+	const player = new Player();
+	console.log('Game started');
+	// init game score etc
+	displayStats(player);
+	// exemple progress
+	setTimeout(() => {
+		player.addScore(10);
+		displayStats(player);
+	}, 2000);
+}

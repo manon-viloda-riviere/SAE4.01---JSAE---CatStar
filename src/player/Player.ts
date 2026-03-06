@@ -10,4 +10,7 @@ export class Player {
 	public get getStats(): Stats {
 		return this.stats;
 	}
+	public addScore(score: number) {
+		this.stats.score += score;
+	}
 }
