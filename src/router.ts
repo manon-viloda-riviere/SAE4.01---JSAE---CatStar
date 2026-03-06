@@ -22,6 +22,21 @@ class Router {
 		this.navigate(lastRoute.path);
 	}
 	/**
+	 * Listen for clicks on navigator buttons and auto-navigate
+	 */
+	navigatePerTarget(target: HTMLElement) {
+		for (const route of this.routes) {
+			if (!route.navigatorButtonClass) continue;
+			for (const selector of route.navigatorButtonClass) {
+				if (target.closest(selector)) {
+					this.navigate(route.path);
+					return;
+				}
+			}
+		}
+	}
+
+	/**
 	 * navigate to a route
 	 * @param path
 	 *
@@ -42,6 +57,9 @@ class Router {
 				this.appRouter.innerHTML = html;
 				// push to routeStack
 				this.routeStack.push(route[0]);
+				if (route[0].script) {
+					route[0].script();
+				}
 			});
 	}
 }
@@ -49,18 +67,32 @@ class Router {
 type Route = {
 	path: string;
 	file_path: string;
+	script?: () => void;
+	navigatorButtonClass?: string[];
 };
+
 const defaultRoute: Route = {
 	file_path: '/views/main.html',
 	path: '/',
+	navigatorButtonClass: ['.mainMenuImage'],
 };
-// just a page for exemple
+
 const secondPage: Route = {
 	file_path: '/views/connexion.html',
-	path: '/2',
+	path: '/connexion',
+	navigatorButtonClass: ['.connexionButton'],
 };
-// need to push all page to route for navigate
-const routes: Route[] = [defaultRoute, secondPage];
+
+const creditsPage: Route = {
+	file_path: '/views/credits.html',
+	path: '/credits',
+	script: () => {
+		import('./pages/credits').then(m => m.renderDevs());
+	},
+	navigatorButtonClass: ['.creditPageButton'],
+};
+
+const routes: Route[] = [defaultRoute, secondPage, creditsPage];
 export const router = new Router(
 	defaultRoute,
 	routes,
