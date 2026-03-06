@@ -4,6 +4,6 @@ RUN apt-get update && apt-get install -y nodejs npm \
 
 COPY . /app
 WORKDIR /app
-RUN npm install && npm run build && rm -rf src
-EXPOSE 3000
-CMD ["npm", "run", "preview"]
+RUN npm install && npm run build
+EXPOSE 4173
+CMD ["npx", "vite", "preview", "--host", "0.0.0.0"]
