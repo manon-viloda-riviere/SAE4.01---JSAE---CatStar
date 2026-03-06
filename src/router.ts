@@ -22,6 +22,21 @@ class Router {
 		this.navigate(lastRoute.path);
 	}
 	/**
+	 * Listen for clicks on navigator buttons and auto-navigate
+	 */
+	navigatePerTarget(target: HTMLElement) {
+		for (const route of this.routes) {
+			if (!route.navigatorButtonClass) continue;
+			for (const selector of route.navigatorButtonClass) {
+				if (target.closest(selector)) {
+					this.navigate(route.path);
+					return;
+				}
+			}
+		}
+	}
+
+	/**
 	 * navigate to a route
 	 * @param path
 	 *
@@ -53,16 +68,19 @@ type Route = {
 	path: string;
 	file_path: string;
 	script?: () => void;
+	navigatorButtonClass?: string[];
 };
 
 const defaultRoute: Route = {
 	file_path: '/views/main.html',
 	path: '/',
+	navigatorButtonClass: ['.mainMenuImage'],
 };
 
 const secondPage: Route = {
 	file_path: '/views/connexion.html',
-	path: '/2',
+	path: '/connexion',
+	navigatorButtonClass: ['.connexionButton'],
 };
 
 const creditsPage: Route = {
@@ -71,6 +89,7 @@ const creditsPage: Route = {
 	script: () => {
 		import('./pages/credits').then(m => m.renderDevs());
 	},
+	navigatorButtonClass: ['.creditPageButton'],
 };
 
 const routes: Route[] = [defaultRoute, secondPage, creditsPage];
