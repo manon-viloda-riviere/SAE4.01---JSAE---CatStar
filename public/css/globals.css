@@ -1,0 +1,67 @@
+/*palette de couleur */
+:root {
+    --contric-blue: #22728B;
+    --electric-blue:#3EA6DD;
+    --orange-action: ;
+    --eclatant-gold: ;
+    --shield-grey: ;
+    --ardoise-field: ;
+    --warm-paws: ;
+	--light-green: #5CB276;
+}
+
+body {
+    background-color: var(--contric-blue);
+    color: white;
+}
+
+button {
+    background-color:var(--electric-blue);
+    color: white;
+    justify-content: flex-start;
+	padding: 15px 25px;
+	text-align: center;
+	width: 300px;
+	font-weight: 600;
+	text-transform: uppercase;
+	line-height: 1;
+	letter-spacing: 0.03em;
+	border-radius: 5px;
+}
+
+button:hover {
+	opacity: 60%;
+}
+
+.connexionForm {
+	display: flex;
+    flex-direction: column;
+	flex-wrap: wrap;
+	gap: 15px;
+}
+
+.connexionForm input {
+	background-color: var(--electric-blue);
+	color: black;
+	padding: 0.6em 4em;
+	text-align: center;
+}
+
+.connexionForm input:hover {
+	opacity: 60%;
+}
+
+form button.createACountButton {
+    background-color:var(--contric-blue);
+}
+
+form button.submitButton {
+	background-color: var(--light-green);
+}
+
+
+
+.mainMenuImage:hover {
+	transform: scale(1.1);
+	transition-duration: 0.3s;
+}

@@ -61,7 +61,7 @@ const defaultRoute: Route = {
 };
 
 const secondPage: Route = {
-	file_path: '/views/2emepage.html',
+	file_path: '/views/connexion.html',
 	path: '/2',
 };
 
