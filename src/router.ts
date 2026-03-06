@@ -59,8 +59,12 @@ const secondPage: Route = {
 	file_path: '/views/connexion.html',
 	path: '/2',
 };
+const gameRoute: Route = {
+	file_path: '/views/game.html',
+	path: '/game',
+};
 // need to push all page to route for navigate
-const routes: Route[] = [defaultRoute, secondPage];
+const routes: Route[] = [defaultRoute, secondPage, gameRoute];
 export const router = new Router(
 	defaultRoute,
 	routes,
