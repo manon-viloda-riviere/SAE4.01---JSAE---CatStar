@@ -42,6 +42,9 @@ class Router {
 				this.appRouter.innerHTML = html;
 				// push to routeStack
 				this.routeStack.push(route[0]);
+				if (route[0].script) {
+					route[0].script();
+				}
 			});
 	}
 }
@@ -49,21 +52,27 @@ class Router {
 type Route = {
 	path: string;
 	file_path: string;
+	script?: () => void;
 };
+
 const defaultRoute: Route = {
 	file_path: '/views/main.html',
 	path: '/',
 };
-// just a page for exemple
+
 const secondPage: Route = {
 	file_path: '/views/2emepage.html',
 	path: '/2',
 };
+
 const creditsPage: Route = {
 	file_path: '/views/credits.html',
 	path: '/credits',
+	script: () => {
+		import('./pages/credits').then(m => m.renderDevs());
+	},
 };
-// need to push all page to route for navigate
+
 const routes: Route[] = [defaultRoute, secondPage, creditsPage];
 export const router = new Router(
 	defaultRoute,
