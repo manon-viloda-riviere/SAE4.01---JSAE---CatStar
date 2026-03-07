@@ -82,6 +82,14 @@ const secondPage: Route = {
 	path: '/connexion',
 	navigatorButtonClass: ['.connexionButton'],
 };
+const gameRoute: Route = {
+	file_path: '/views/game.html',
+	path: '/game',
+	navigatorButtonClass: ['.joinAGameButton'],
+	script: () => {
+		import('./game').then(m => m.main());
+	},
+};
 
 const creditsPage: Route = {
 	file_path: '/views/credits.html',
@@ -91,8 +99,8 @@ const creditsPage: Route = {
 	},
 	navigatorButtonClass: ['.creditPageButton'],
 };
-
-const routes: Route[] = [defaultRoute, secondPage, creditsPage];
+// need to push all page to route for navigate
+const routes: Route[] = [defaultRoute, secondPage, gameRoute, creditsPage];
 export const router = new Router(
 	defaultRoute,
 	routes,
