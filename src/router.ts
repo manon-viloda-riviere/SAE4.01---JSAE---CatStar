@@ -99,8 +99,13 @@ const creditsPage: Route = {
 	},
 	navigatorButtonClass: ['.creditPageButton'],
 };
+const niveauPage: Route = {
+	file_path: '/views/niveau.html',
+	path: '/niveau',
+	navigatorButtonClass: ['.parameterButton '],
+};
 // need to push all page to route for navigate
-const routes: Route[] = [defaultRoute, secondPage, gameRoute, creditsPage];
+const routes: Route[] = [defaultRoute, secondPage, gameRoute, creditsPage,niveauPage];
 export const router = new Router(
 	defaultRoute,
 	routes,
