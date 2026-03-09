@@ -11,7 +11,7 @@ export class Enemy implements Entity {
 		this.stats = stats;
 	}
 	doDamage(entity: Player) {
-		throw new Error('must be impliment');
+		entity.takeDamage(this.stats.damage)
 	}
 	health(health: number) {
 		this.stats.health += health;
