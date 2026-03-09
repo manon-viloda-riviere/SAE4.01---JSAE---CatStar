@@ -13,4 +13,7 @@ export class Player {
 	public addScore(score: number) {
 		this.stats.score += score;
 	}
+	public takeDamage(damage: number) {
+		this.stats.health -= damage;
+	}
 }
