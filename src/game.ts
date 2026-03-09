@@ -13,17 +13,16 @@ function resampleCanvas() {
 }
 
 // Avatar region
-let deplacement = false;
+const avatarImage = new Image(); // pour l'instant image par défaut
+avatarImage.src = '../images/monster.png';
 
-const monsterImage = new Image(); // pour l'instant image par défaut
-monsterImage.src = '../images/monster.png';
-
-//création d'un monstre qui a des propriétés
-let monster = {
+let avatar = {
     x: 0,
     y: 0,
     speed: 3
 };
+
+// Deplacement region
 
 const keys = {
     ArrowUp: false,
@@ -44,31 +43,30 @@ document.addEventListener("keyup", (e) => {
     }
 });
 
-monsterImage.addEventListener('load', (event) => {
+avatarImage.addEventListener('load', (event) => {
     render();
     requestAnimationFrame(render);
 });
 
-// Sécurité : si l'image est déjà en cache, le load peut ne pas trigger
-if (monsterImage.complete) {
+if (avatarImage.complete) {
     requestAnimationFrame(render);
 }
 
 function updateGame() {
-    // Déplacement horizontal
-    if (keys.ArrowRight && monster.x + monsterImage.width < canvas.width) {
-        monster.x += monster.speed;
+    // horizontal
+    if (keys.ArrowRight && avatar.x + avatarImage.width < canvas.width) {
+        avatar.x += avatar.speed;
     }
-    if (keys.ArrowLeft && monster.x > 0) {
-        monster.x -= monster.speed;
+    if (keys.ArrowLeft && avatar.x > 0) {
+        avatar.x -= avatar.speed;
     }
 
-    // Déplacement vertical
-    if (keys.ArrowUp && monster.y > 0) {
-        monster.y -= monster.speed;
+    // vertical
+    if (keys.ArrowUp && avatar.y > 0) {
+        avatar.y -= avatar.speed;
     }
-    if (keys.ArrowDown && monster.y + monsterImage.height < canvas.height) {
-        monster.y += monster.speed;
+    if (keys.ArrowDown && avatar.y + avatarImage.height < canvas.height) {
+        avatar.y += avatar.speed;
     }
 }
 
@@ -78,9 +76,8 @@ function render() {
     // clearing all the canvas
     context.clearRect(0, 0, canvas.width, canvas.height);
 
-    //On dessine le monstre par-dessus
-    if (monsterImage.complete) { 
-        context.drawImage(monsterImage, monster.x, monster.y);
+    if (avatarImage.complete) { 
+        context.drawImage(avatarImage, avatar.x, avatar.y);
     }
 
     requestAnimationFrame(render);
