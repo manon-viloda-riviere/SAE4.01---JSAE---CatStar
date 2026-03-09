@@ -65,3 +65,7 @@ form button.submitButton {
 	transform: scale(1.1);
 	transition-duration: 0.3s;
 }
+
+canvas {
+	background-color: white;
+}
