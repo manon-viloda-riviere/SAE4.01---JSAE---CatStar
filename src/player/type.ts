@@ -4,6 +4,7 @@ export type Stats = {
 	level: number;
 	damage: number;
 	speed: number;
+	health: number;
 };
 // can be change
 export const defaultStats: Stats = {
@@ -11,4 +12,5 @@ export const defaultStats: Stats = {
 	level: 1,
 	damage: 10,
 	speed: 5,
+	health: 10,
 };
