@@ -11,12 +11,15 @@ export class Enemy implements Entity {
 		this.stats = stats;
 	}
 	doDamage(entity: Player) {
-		entity.takeDamage(this.stats.damage)
+		entity.takeDamage(this.stats.damage);
 	}
 	health(health: number) {
 		this.stats.health += health;
 	}
 	giveScore(entity: Player) {
 		entity.addScore(this.stats.score);
+	}
+	takeDamage(damage: number) {
+		this.stats.health -= damage;
 	}
 }
