@@ -1,3 +1,4 @@
+import type { KeyObject } from 'node:crypto';
 import { Player } from './player/Player';
 
 // Canvas settings
@@ -28,8 +29,31 @@ const keys = {
     ArrowUp: false,
     ArrowDown: false,
     ArrowLeft: false,
-    ArrowRight: false
+    ArrowRight: false,
+    
+    z: false,
+    q: false,
+    s: false,
+    d: false
 };
+
+function isUp(): boolean {
+    return keys.ArrowUp || keys.z;
+}
+
+function isDown(): boolean {
+    return keys.ArrowDown || keys.s;
+}
+
+function isLeft(): boolean {
+    return keys.ArrowLeft || keys.q;
+
+}
+
+function isRight(): boolean {
+    return keys.ArrowRight || keys.d;
+
+}
 
 document.addEventListener("keydown", (e) => {
     if (e.key in keys) {
@@ -54,18 +78,18 @@ if (avatarImage.complete) {
 
 function updateGame() {
     // horizontal
-    if (keys.ArrowRight && avatar.x + avatarImage.width < canvas.width) {
+    if (isRight() && avatar.x + avatarImage.width < canvas.width) {
         avatar.x += avatar.speed;
     }
-    if (keys.ArrowLeft && avatar.x > 0) {
+    if (isLeft() && avatar.x > 0) {
         avatar.x -= avatar.speed;
     }
 
     // vertical
-    if (keys.ArrowUp && avatar.y > 0) {
+    if (isUp() && avatar.y > 0) {
         avatar.y -= avatar.speed;
     }
-    if (keys.ArrowDown && avatar.y + avatarImage.height < canvas.height) {
+    if (isDown() && avatar.y + avatarImage.height < canvas.height) {
         avatar.y += avatar.speed;
     }
 }
