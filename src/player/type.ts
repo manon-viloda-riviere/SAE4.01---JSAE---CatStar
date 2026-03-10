@@ -14,3 +14,18 @@ export const defaultStats: Stats = {
 	speed: 5,
 	health: 10,
 };
+
+export type Avatar = {
+	x: number;
+	y: number;
+	speed: number;
+	sprite: HTMLImageElement;
+};
+
+//can be change
+export const defaultAvatar: Avatar = {
+    x: 0,
+    y: 0,
+    speed: 0,
+    sprite: new Image()
+};

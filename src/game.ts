@@ -1,4 +1,5 @@
 import { Player } from './player/Player';
+import { defaultAvatar, type Avatar } from './player/type';
 
 // Canvas settings
 const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
@@ -14,16 +15,10 @@ function resampleCanvas() {
 
 // Avatar region
 
-//avatar initialization in the game
-let avatar = {
-    x: 0,
-    y: 0,
-    speed: 0,
-    image: new Image()
-};
+let avatar = defaultAvatar;
 
 function initAvatarPlayer(player:Player) {
-    avatar.image.src = player.getSprite();
+    avatar.sprite.src = player.getSprite();
     avatar.speed = player.getStats.speed;
 }
 
@@ -73,18 +68,18 @@ document.addEventListener("keyup", (e) => {
 
 // endregion
 
-avatar.image.addEventListener('load', (event) => {
+avatar.sprite.addEventListener('load', (event) => {
     render();
     requestAnimationFrame(render);
 });
 
-if (avatar.image.complete) {
+if (avatar.sprite.complete) {
     requestAnimationFrame(render);
 }
 
 function updateGame() {
     // horizontal
-    if (isRight() && avatar.x + avatar.image.width < canvas.width) {
+    if (isRight() && avatar.x + avatar.sprite.width < canvas.width) {
         avatar.x += avatar.speed;
     }
     if (isLeft() && avatar.x > 0) {
@@ -95,7 +90,7 @@ function updateGame() {
     if (isUp() && avatar.y > 0) {
         avatar.y -= avatar.speed;
     }
-    if (isDown() && avatar.y + avatar.image.height < canvas.height) {
+    if (isDown() && avatar.y + avatar.sprite.height < canvas.height) {
         avatar.y += avatar.speed;
     }
 }
@@ -106,8 +101,8 @@ function render() {
     // clearing all the canvas
     context.clearRect(0, 0, canvas.width, canvas.height);
 
-    if (avatar.image.complete) { 
-        context.drawImage(avatar.image, avatar.x, avatar.y);
+    if (avatar.sprite.complete) { 
+        context.drawImage(avatar.sprite, avatar.x, avatar.y);
     }
 
     requestAnimationFrame(render);
