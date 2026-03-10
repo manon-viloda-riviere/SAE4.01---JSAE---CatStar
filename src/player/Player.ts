@@ -7,7 +7,7 @@ export class Player {
 	constructor() {
 		// default stats
 		this.stats = defaultStats;
-		this.sprite = '../images/monster.png'; //default sprite
+		this.sprite = '../images/sprites/front.png'; //default sprite
 		//TODO: making an undefined sprite as the initial sprite
 	}
 

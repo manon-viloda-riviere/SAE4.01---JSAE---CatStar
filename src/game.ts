@@ -1,5 +1,5 @@
 import { Player } from './player/Player';
-import { defaultAvatar, type Avatar } from './player/type';
+import { defaultAvatar} from './player/type';
 
 // Canvas settings
 const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
@@ -21,6 +21,17 @@ function initAvatarPlayer(player:Player) {
     avatar.sprite.src = player.getSprite();
     avatar.speed = player.getStats.speed;
 }
+
+avatar.sprite.addEventListener('load', (event) => {
+    render();
+    requestAnimationFrame(render);
+});
+
+if (avatar.sprite.complete) {
+    requestAnimationFrame(render);
+}
+
+// endregion
 
 // Deplacement region
 
@@ -67,15 +78,6 @@ document.addEventListener("keyup", (e) => {
 });
 
 // endregion
-
-avatar.sprite.addEventListener('load', (event) => {
-    render();
-    requestAnimationFrame(render);
-});
-
-if (avatar.sprite.complete) {
-    requestAnimationFrame(render);
-}
 
 function updateGame() {
     // horizontal
