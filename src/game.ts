@@ -1,4 +1,3 @@
-import type { KeyObject } from 'node:crypto';
 import { Player } from './player/Player';
 
 // Canvas settings
@@ -14,14 +13,19 @@ function resampleCanvas() {
 }
 
 // Avatar region
-const avatarImage = new Image(); // pour l'instant image par défaut
-avatarImage.src = '../images/monster.png';
 
+//avatar initialization in the game
 let avatar = {
     x: 0,
     y: 0,
-    speed: 3
+    speed: 0,
+    image: new Image()
 };
+
+function initAvatarPlayer(player:Player) {
+    avatar.image.src = player.getSprite();
+    avatar.speed = player.getStats.speed;
+}
 
 // Deplacement region
 
@@ -67,18 +71,20 @@ document.addEventListener("keyup", (e) => {
     }
 });
 
-avatarImage.addEventListener('load', (event) => {
+// endregion
+
+avatar.image.addEventListener('load', (event) => {
     render();
     requestAnimationFrame(render);
 });
 
-if (avatarImage.complete) {
+if (avatar.image.complete) {
     requestAnimationFrame(render);
 }
 
 function updateGame() {
     // horizontal
-    if (isRight() && avatar.x + avatarImage.width < canvas.width) {
+    if (isRight() && avatar.x + avatar.image.width < canvas.width) {
         avatar.x += avatar.speed;
     }
     if (isLeft() && avatar.x > 0) {
@@ -89,7 +95,7 @@ function updateGame() {
     if (isUp() && avatar.y > 0) {
         avatar.y -= avatar.speed;
     }
-    if (isDown() && avatar.y + avatarImage.height < canvas.height) {
+    if (isDown() && avatar.y + avatar.image.height < canvas.height) {
         avatar.y += avatar.speed;
     }
 }
@@ -100,8 +106,8 @@ function render() {
     // clearing all the canvas
     context.clearRect(0, 0, canvas.width, canvas.height);
 
-    if (avatarImage.complete) { 
-        context.drawImage(avatarImage, avatar.x, avatar.y);
+    if (avatar.image.complete) { 
+        context.drawImage(avatar.image, avatar.x, avatar.y);
     }
 
     requestAnimationFrame(render);
@@ -134,6 +140,10 @@ function displayStats(player: Player) {
 
 export function main() {
 	const player = new Player();
+
+    //avatar init with the player attributes
+    initAvatarPlayer(player);
+
 	console.log('Game started');
 	// init game score etc
 	displayStats(player);
