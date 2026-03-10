@@ -22,7 +22,6 @@ export type Avatar = {
 	sprite: HTMLImageElement;
 };
 
-//can be change
 export const defaultAvatar: Avatar = {
     x: 0,
     y: 0,

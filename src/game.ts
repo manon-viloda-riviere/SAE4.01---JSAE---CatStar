@@ -1,3 +1,4 @@
+import { keys } from './keyboard';
 import { Player } from './player/Player';
 import { defaultAvatar} from './player/type';
 
@@ -35,18 +36,6 @@ if (avatar.sprite.complete) {
 
 // Deplacement region
 
-const keys = {
-    ArrowUp: false,
-    ArrowDown: false,
-    ArrowLeft: false,
-    ArrowRight: false,
-    
-    z: false,
-    q: false,
-    s: false,
-    d: false
-};
-
 function isUp(): boolean {
     return keys.ArrowUp || keys.z;
 }
@@ -83,17 +72,23 @@ function updateGame() {
     // horizontal
     if (isRight() && avatar.x + avatar.sprite.width < canvas.width) {
         avatar.x += avatar.speed;
+        avatar.sprite.src = '../images/sprites/right.png';
     }
     if (isLeft() && avatar.x > 0) {
         avatar.x -= avatar.speed;
+        avatar.sprite.src = '../images/sprites/left.png';
     }
 
     // vertical
     if (isUp() && avatar.y > 0) {
         avatar.y -= avatar.speed;
+        avatar.sprite.src = '../images/sprites/back.png';
+
     }
     if (isDown() && avatar.y + avatar.sprite.height < canvas.height) {
         avatar.y += avatar.speed;
+        avatar.sprite.src = '../images/sprites/front.png';
+
     }
 }
 
