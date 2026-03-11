@@ -1,4 +1,6 @@
+import { keys } from './keyboard';
 import { Player } from './player/Player';
+import { defaultAvatar} from './player/type';
 
 // Canvas settings
 const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
@@ -13,23 +15,44 @@ function resampleCanvas() {
 }
 
 // Avatar region
-const avatarImage = new Image(); // pour l'instant image par défaut
-avatarImage.src = '../images/monster.png';
 
-let avatar = {
-    x: 0,
-    y: 0,
-    speed: 3
-};
+let avatar = defaultAvatar;
+
+function initAvatarPlayer(player:Player) {
+    avatar.sprite.src = player.getSprite();
+    avatar.speed = player.getStats.speed;
+}
+
+avatar.sprite.addEventListener('load', (event) => {
+    render();
+    requestAnimationFrame(render);
+});
+
+if (avatar.sprite.complete) {
+    requestAnimationFrame(render);
+}
+
+// endregion
 
 // Deplacement region
 
-const keys = {
-    ArrowUp: false,
-    ArrowDown: false,
-    ArrowLeft: false,
-    ArrowRight: false
-};
+function isUp(): boolean {
+    return keys.ArrowUp || keys.z;
+}
+
+function isDown(): boolean {
+    return keys.ArrowDown || keys.s;
+}
+
+function isLeft(): boolean {
+    return keys.ArrowLeft || keys.q;
+
+}
+
+function isRight(): boolean {
+    return keys.ArrowRight || keys.d;
+
+}
 
 document.addEventListener("keydown", (e) => {
     if (e.key in keys) {
@@ -43,30 +66,29 @@ document.addEventListener("keyup", (e) => {
     }
 });
 
-avatarImage.addEventListener('load', (event) => {
-    render();
-    requestAnimationFrame(render);
-});
-
-if (avatarImage.complete) {
-    requestAnimationFrame(render);
-}
+// endregion
 
 function updateGame() {
     // horizontal
-    if (keys.ArrowRight && avatar.x + avatarImage.width < canvas.width) {
+    if (isRight() && avatar.x + avatar.sprite.width < canvas.width) {
         avatar.x += avatar.speed;
+        avatar.sprite.src = '../images/sprites/right.png';
     }
-    if (keys.ArrowLeft && avatar.x > 0) {
+    if (isLeft() && avatar.x > 0) {
         avatar.x -= avatar.speed;
+        avatar.sprite.src = '../images/sprites/left.png';
     }
 
     // vertical
-    if (keys.ArrowUp && avatar.y > 0) {
+    if (isUp() && avatar.y > 0) {
         avatar.y -= avatar.speed;
+        avatar.sprite.src = '../images/sprites/back.png';
+
     }
-    if (keys.ArrowDown && avatar.y + avatarImage.height < canvas.height) {
+    if (isDown() && avatar.y + avatar.sprite.height < canvas.height) {
         avatar.y += avatar.speed;
+        avatar.sprite.src = '../images/sprites/front.png';
+
     }
 }
 
@@ -76,8 +98,8 @@ function render() {
     // clearing all the canvas
     context.clearRect(0, 0, canvas.width, canvas.height);
 
-    if (avatarImage.complete) { 
-        context.drawImage(avatarImage, avatar.x, avatar.y);
+    if (avatar.sprite.complete) { 
+        context.drawImage(avatar.sprite, avatar.x, avatar.y);
     }
 
     requestAnimationFrame(render);
@@ -110,6 +132,10 @@ function displayStats(player: Player) {
 
 export function main() {
 	const player = new Player();
+
+    //avatar init with the player attributes
+    initAvatarPlayer(player);
+
 	console.log('Game started');
 	// init game score etc
 	displayStats(player);
