@@ -2,7 +2,7 @@ import { keys } from './tools/keyboard';
 import { Player } from './player/Player';
 import { defaultAvatar } from './player/type';
 import { type Sprites, defaultSprites, chooseSprite } from './sprites/sprites';
-import type { Enemy } from './entity/ennemy/enemy';
+import { Enemy } from './entity/ennemy/enemy';
 
 // Canvas settings
 const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
@@ -19,13 +19,14 @@ function resampleCanvas() {
 // Avatar region
 
 let avatar = defaultAvatar;
+const enemies: Enemy[] = [];
 
 function initAvatarPlayer(player: Player) {
 	avatar.sprite = defaultSprites.front;
 	avatar.speed = player.getStats.speed;
 }
 
-requestAnimationFrame(render);
+// requestAnimationFrame(render);
 
 // endregion
 
@@ -86,6 +87,11 @@ function updateGame() {
 
 	//using the correct sprite
 	avatar.sprite = chooseSprite(dy, dx, defaultSprites);
+
+	// move enemies
+	for (const enemy of enemies) {
+		enemy.randomMove(canvas.width, canvas.height);
+	}
 }
 
 setInterval(updateGame, 1000 / 60);
@@ -96,6 +102,10 @@ function render() {
 
 	if (avatar.sprite.complete) {
 		context.drawImage(avatar.sprite, avatar.x, avatar.y);
+	}
+	// Display enemies
+	for (const enemy of enemies) {
+		displayEnemy(enemy);
 	}
 
 	requestAnimationFrame(render);
@@ -111,12 +121,17 @@ function displayStats(player: Player) {
 	statsContainer.innerHTML = '';
 	// Create new stats elements
 	const scoreElement = document.createElement('p');
+	// set color to black
+	scoreElement.style.color = 'black';
 	scoreElement.textContent = `Score: ${player.getStats.score}`;
 	const levelElement = document.createElement('p');
+	levelElement.style.color = 'black';
 	levelElement.textContent = `Level: ${player.getStats.level}`;
 	const damageElement = document.createElement('p');
+	damageElement.style.color = 'black';
 	damageElement.textContent = `Damage: ${player.getStats.damage}`;
 	const speedElement = document.createElement('p');
+	speedElement.style.color = 'black';
 	speedElement.textContent = `Speed: ${player.getStats.speed}`;
 	// Append stats to container
 	statsContainer.appendChild(scoreElement);
@@ -131,19 +146,30 @@ export function main() {
 	//avatar init with the player attributes
 	initAvatarPlayer(player);
 
+	requestAnimationFrame(render);
 	console.log('Game started');
 	// init game score etc
 	displayStats(player);
-	// exemple progress
-	setTimeout(() => {
-		player.addScore(10);
-		displayStats(player);
-	}, 2000);
 }
 
 function displayEnemy(enemy: Enemy) {
-	const canvas = document.querySelector('.gameCanvas') as HTMLCanvasElement;
-	const ctx = canvas.getContext('2d')!;
-	// need img
-	ctx.drawImage(enemy.posX, enemy.posY);
+	if (enemy.sprite.complete) {
+		context.drawImage(
+			enemy.sprite,
+			enemy.posX,
+			enemy.posY,
+			enemy.width,
+			enemy.height
+		);
+	}
 }
+// dummy enemy for testing
+const enemy1 = new Enemy({
+	health: 100,
+	damage: 10,
+	score: 50,
+	level: 1,
+	speed: 10,
+});
+enemies.push(enemy1);
+displayEnemy(enemy1);
