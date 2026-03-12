@@ -1,7 +1,7 @@
-import { keys } from './keyboard';
+import { keys } from './tools/keyboard';
 import { Player } from './player/Player';
 import { defaultAvatar} from './player/type';
-import { defaultSprites } from './player/type';
+import { type Sprites, defaultSprites, chooseSprite } from './sprites/sprites';
 
 // Canvas settings
 const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
@@ -63,6 +63,8 @@ document.addEventListener("keyup", (e) => {
 // endregion
 
 function updateGame() {
+
+    //keyboard action
     let dx = 0;
     let dy = 0;
 
@@ -83,26 +85,12 @@ function updateGame() {
 
     }
 
+    //adding deplacement to avatar
     avatar.x += dx;
     avatar.y += dy;
 
-    if (dx > 0 && dy < 0) {
-        avatar.sprite = defaultSprites.upRight;
-    } else if (dx < 0 && dy < 0) {
-        avatar.sprite = defaultSprites.upLeft;
-    } else if (dx > 0 && dy > 0) {
-        avatar.sprite = defaultSprites.downRight;
-    } else if (dx < 0 && dy > 0) {
-        avatar.sprite = defaultSprites.downLeft;
-    } else if (dx > 0) {
-        avatar.sprite = defaultSprites.right;
-    } else if (dx < 0) {
-        avatar.sprite = defaultSprites.left;
-    } else if (dy < 0) {
-        avatar.sprite = defaultSprites.back;
-    } else if (dy > 0) {
-        avatar.sprite = defaultSprites.front;
-    }
+    //using the correct sprite
+    avatar.sprite = chooseSprite(dy, dx, defaultSprites);
 }
 
 setInterval(updateGame, 1000 / 60);
