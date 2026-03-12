@@ -63,32 +63,45 @@ document.addEventListener("keyup", (e) => {
 // endregion
 
 function updateGame() {
+    let dx = 0;
+    let dy = 0;
+
     // horizontal
     if (isRight() && avatar.x + avatar.sprite.width < canvas.width) {
-        avatar.x += avatar.speed;
-        if (!avatar.sprite.src.endsWith('right.png')) {
-            avatar.sprite = defaultSprites.right;
-        }
+        dx += avatar.speed;
+
     } else if (isLeft() && avatar.x > 0) {
-        avatar.x -= avatar.speed;
-        if (!avatar.sprite.src.endsWith('left.png')) {
-            avatar.sprite = defaultSprites.left;
-        }
+        dx -= avatar.speed;
     }
 
     // vertical
     if (isUp() && avatar.y > 0) {
-        avatar.y -= avatar.speed;
-        if (!avatar.sprite.src.endsWith('back.png')) {
-            avatar.sprite = defaultSprites.back;
-        }
+        dy -= avatar.speed;
 
     } else if (isDown() && avatar.y + avatar.sprite.height < canvas.height) {
-        avatar.y += avatar.speed;
-        if (!avatar.sprite.src.endsWith('front.png')) {
-            avatar.sprite = defaultSprites.front;
-        }
+        dy += avatar.speed;
 
+    }
+
+    avatar.x += dx;
+    avatar.y += dy;
+
+    if (dx > 0 && dy < 0) {
+        avatar.sprite = defaultSprites.upRight;
+    } else if (dx < 0 && dy < 0) {
+        avatar.sprite = defaultSprites.upLeft;
+    } else if (dx > 0 && dy > 0) {
+        avatar.sprite = defaultSprites.downRight;
+    } else if (dx < 0 && dy > 0) {
+        avatar.sprite = defaultSprites.downLeft;
+    } else if (dx > 0) {
+        avatar.sprite = defaultSprites.right;
+    } else if (dx < 0) {
+        avatar.sprite = defaultSprites.left;
+    } else if (dy < 0) {
+        avatar.sprite = defaultSprites.back;
+    } else if (dy > 0) {
+        avatar.sprite = defaultSprites.front;
     }
 }
 
