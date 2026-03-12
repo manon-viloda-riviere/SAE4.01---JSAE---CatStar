@@ -1,6 +1,7 @@
 import { keys } from './keyboard';
 import { Player } from './player/Player';
 import { defaultAvatar} from './player/type';
+import { defaultSprites } from './player/type';
 
 // Canvas settings
 const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
@@ -19,18 +20,11 @@ function resampleCanvas() {
 let avatar = defaultAvatar;
 
 function initAvatarPlayer(player:Player) {
-    avatar.sprite.src = player.getSprite();
+    avatar.sprite = defaultSprites.front;
     avatar.speed = player.getStats.speed;
 }
 
-avatar.sprite.addEventListener('load', (event) => {
-    render();
-    requestAnimationFrame(render);
-});
-
-if (avatar.sprite.complete) {
-    requestAnimationFrame(render);
-}
+requestAnimationFrame(render);
 
 // endregion
 
@@ -72,22 +66,28 @@ function updateGame() {
     // horizontal
     if (isRight() && avatar.x + avatar.sprite.width < canvas.width) {
         avatar.x += avatar.speed;
-        avatar.sprite.src = '../images/sprites/right.png';
-    }
-    if (isLeft() && avatar.x > 0) {
+        if (!avatar.sprite.src.endsWith('right.png')) {
+            avatar.sprite = defaultSprites.right;
+        }
+    } else if (isLeft() && avatar.x > 0) {
         avatar.x -= avatar.speed;
-        avatar.sprite.src = '../images/sprites/left.png';
+        if (!avatar.sprite.src.endsWith('left.png')) {
+            avatar.sprite = defaultSprites.left;
+        }
     }
 
     // vertical
     if (isUp() && avatar.y > 0) {
         avatar.y -= avatar.speed;
-        avatar.sprite.src = '../images/sprites/back.png';
+        if (!avatar.sprite.src.endsWith('back.png')) {
+            avatar.sprite = defaultSprites.back;
+        }
 
-    }
-    if (isDown() && avatar.y + avatar.sprite.height < canvas.height) {
+    } else if (isDown() && avatar.y + avatar.sprite.height < canvas.height) {
         avatar.y += avatar.speed;
-        avatar.sprite.src = '../images/sprites/front.png';
+        if (!avatar.sprite.src.endsWith('front.png')) {
+            avatar.sprite = defaultSprites.front;
+        }
 
     }
 }

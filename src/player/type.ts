@@ -1,3 +1,5 @@
+//PLAYER
+
 // can be change
 export type Stats = {
 	score: number;
@@ -15,6 +17,8 @@ export const defaultStats: Stats = {
 	health: 10,
 };
 
+// AVATAR
+
 export type Avatar = {
 	x: number;
 	y: number;
@@ -28,3 +32,27 @@ export const defaultAvatar: Avatar = {
     speed: 0,
     sprite: new Image()
 };
+
+
+// SPRITES
+
+export type Sprites = {
+    front: HTMLImageElement,
+    back: HTMLImageElement,
+    left: HTMLImageElement,
+    right: HTMLImageElement
+};
+
+// setting defaults sprites, but this option can be used to custommize the player avatar
+export const defaultSprites = {
+    front: new Image(),
+    back: new Image(),
+    left: new Image(),
+    right: new Image()
+};
+
+defaultSprites.front.src = '../images/sprites/front.png';
+defaultSprites.back.src = '../images/sprites/back.png';
+defaultSprites.left.src = '../images/sprites/left.png';
+defaultSprites.right.src = '../images/sprites/right.png';
+
