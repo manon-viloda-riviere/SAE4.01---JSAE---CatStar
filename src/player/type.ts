@@ -1,3 +1,5 @@
+//PLAYER
+
 // can be change
 export type Stats = {
 	score: number;
@@ -14,6 +16,8 @@ export const defaultStats: Stats = {
 	speed: 5,
 	health: 10,
 };
+
+// AVATAR
 
 export type Avatar = {
 	x: number;

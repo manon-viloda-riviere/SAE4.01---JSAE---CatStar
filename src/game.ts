@@ -1,6 +1,7 @@
-import { keys } from './keyboard';
+import { keys } from './tools/keyboard';
 import { Player } from './player/Player';
 import { defaultAvatar} from './player/type';
+import { type Sprites, defaultSprites, chooseSprite } from './sprites/sprites';
 
 // Canvas settings
 const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
@@ -19,18 +20,11 @@ function resampleCanvas() {
 let avatar = defaultAvatar;
 
 function initAvatarPlayer(player:Player) {
-    avatar.sprite.src = player.getSprite();
+    avatar.sprite = defaultSprites.front;
     avatar.speed = player.getStats.speed;
 }
 
-avatar.sprite.addEventListener('load', (event) => {
-    render();
-    requestAnimationFrame(render);
-});
-
-if (avatar.sprite.complete) {
-    requestAnimationFrame(render);
-}
+requestAnimationFrame(render);
 
 // endregion
 
@@ -69,27 +63,34 @@ document.addEventListener("keyup", (e) => {
 // endregion
 
 function updateGame() {
+
+    //keyboard action
+    let dx = 0;
+    let dy = 0;
+
     // horizontal
     if (isRight() && avatar.x + avatar.sprite.width < canvas.width) {
-        avatar.x += avatar.speed;
-        avatar.sprite.src = '../images/sprites/right.png';
-    }
-    if (isLeft() && avatar.x > 0) {
-        avatar.x -= avatar.speed;
-        avatar.sprite.src = '../images/sprites/left.png';
+        dx += avatar.speed;
+
+    } else if (isLeft() && avatar.x > 0) {
+        dx -= avatar.speed;
     }
 
     // vertical
     if (isUp() && avatar.y > 0) {
-        avatar.y -= avatar.speed;
-        avatar.sprite.src = '../images/sprites/back.png';
+        dy -= avatar.speed;
+
+    } else if (isDown() && avatar.y + avatar.sprite.height < canvas.height) {
+        dy += avatar.speed;
 
     }
-    if (isDown() && avatar.y + avatar.sprite.height < canvas.height) {
-        avatar.y += avatar.speed;
-        avatar.sprite.src = '../images/sprites/front.png';
 
-    }
+    //adding deplacement to avatar
+    avatar.x += dx;
+    avatar.y += dy;
+
+    //using the correct sprite
+    avatar.sprite = chooseSprite(dy, dx, defaultSprites);
 }
 
 setInterval(updateGame, 1000 / 60);
