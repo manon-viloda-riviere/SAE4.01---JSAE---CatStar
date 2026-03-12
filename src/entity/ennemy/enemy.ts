@@ -7,6 +7,8 @@ import type { Entity } from '../entity';
  */
 export class Enemy implements Entity {
 	stats: Stats;
+	posX: number = Math.random() * 50;
+	posY: number = Math.random() * 50;
 	constructor(stats: Stats) {
 		this.stats = stats;
 	}

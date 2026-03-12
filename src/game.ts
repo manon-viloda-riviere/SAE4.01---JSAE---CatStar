@@ -1,11 +1,12 @@
 import { keys } from './tools/keyboard';
 import { Player } from './player/Player';
-import { defaultAvatar} from './player/type';
+import { defaultAvatar } from './player/type';
 import { type Sprites, defaultSprites, chooseSprite } from './sprites/sprites';
+import type { Enemy } from './entity/ennemy/enemy';
 
 // Canvas settings
 const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
-    context = canvas.getContext("2d")!;
+	context = canvas.getContext('2d')!;
 
 const canvasResizeObserver = new ResizeObserver(() => resampleCanvas());
 canvasResizeObserver.observe(canvas);
@@ -19,9 +20,9 @@ function resampleCanvas() {
 
 let avatar = defaultAvatar;
 
-function initAvatarPlayer(player:Player) {
-    avatar.sprite = defaultSprites.front;
-    avatar.speed = player.getStats.speed;
+function initAvatarPlayer(player: Player) {
+	avatar.sprite = defaultSprites.front;
+	avatar.speed = player.getStats.speed;
 }
 
 requestAnimationFrame(render);
@@ -31,81 +32,74 @@ requestAnimationFrame(render);
 // Deplacement region
 
 function isUp(): boolean {
-    return keys.ArrowUp || keys.z;
+	return keys.ArrowUp || keys.z;
 }
 
 function isDown(): boolean {
-    return keys.ArrowDown || keys.s;
+	return keys.ArrowDown || keys.s;
 }
 
 function isLeft(): boolean {
-    return keys.ArrowLeft || keys.q;
-
+	return keys.ArrowLeft || keys.q;
 }
 
 function isRight(): boolean {
-    return keys.ArrowRight || keys.d;
-
+	return keys.ArrowRight || keys.d;
 }
 
-document.addEventListener("keydown", (e) => {
-    if (e.key in keys) {
-        keys[e.key as keyof typeof keys] = true;
-    }
+document.addEventListener('keydown', e => {
+	if (e.key in keys) {
+		keys[e.key as keyof typeof keys] = true;
+	}
 });
 
-document.addEventListener("keyup", (e) => {
-    if (e.key in keys) {
-        keys[e.key as keyof typeof keys] = false;
-    }
+document.addEventListener('keyup', e => {
+	if (e.key in keys) {
+		keys[e.key as keyof typeof keys] = false;
+	}
 });
 
 // endregion
 
 function updateGame() {
+	//keyboard action
+	let dx = 0;
+	let dy = 0;
 
-    //keyboard action
-    let dx = 0;
-    let dy = 0;
+	// horizontal
+	if (isRight() && avatar.x + avatar.sprite.width < canvas.width) {
+		dx += avatar.speed;
+	} else if (isLeft() && avatar.x > 0) {
+		dx -= avatar.speed;
+	}
 
-    // horizontal
-    if (isRight() && avatar.x + avatar.sprite.width < canvas.width) {
-        dx += avatar.speed;
+	// vertical
+	if (isUp() && avatar.y > 0) {
+		dy -= avatar.speed;
+	} else if (isDown() && avatar.y + avatar.sprite.height < canvas.height) {
+		dy += avatar.speed;
+	}
 
-    } else if (isLeft() && avatar.x > 0) {
-        dx -= avatar.speed;
-    }
+	//adding deplacement to avatar
+	avatar.x += dx;
+	avatar.y += dy;
 
-    // vertical
-    if (isUp() && avatar.y > 0) {
-        dy -= avatar.speed;
-
-    } else if (isDown() && avatar.y + avatar.sprite.height < canvas.height) {
-        dy += avatar.speed;
-
-    }
-
-    //adding deplacement to avatar
-    avatar.x += dx;
-    avatar.y += dy;
-
-    //using the correct sprite
-    avatar.sprite = chooseSprite(dy, dx, defaultSprites);
+	//using the correct sprite
+	avatar.sprite = chooseSprite(dy, dx, defaultSprites);
 }
 
 setInterval(updateGame, 1000 / 60);
 
 function render() {
-    // clearing all the canvas
-    context.clearRect(0, 0, canvas.width, canvas.height);
+	// clearing all the canvas
+	context.clearRect(0, 0, canvas.width, canvas.height);
 
-    if (avatar.sprite.complete) { 
-        context.drawImage(avatar.sprite, avatar.x, avatar.y);
-    }
+	if (avatar.sprite.complete) {
+		context.drawImage(avatar.sprite, avatar.x, avatar.y);
+	}
 
-    requestAnimationFrame(render);
+	requestAnimationFrame(render);
 }
-
 
 function displayStats(player: Player) {
 	const statsContainer = document.querySelector('.stats-container');
@@ -134,8 +128,8 @@ function displayStats(player: Player) {
 export function main() {
 	const player = new Player();
 
-    //avatar init with the player attributes
-    initAvatarPlayer(player);
+	//avatar init with the player attributes
+	initAvatarPlayer(player);
 
 	console.log('Game started');
 	// init game score etc
@@ -147,3 +141,9 @@ export function main() {
 	}, 2000);
 }
 
+function displayEnemy(enemy: Enemy) {
+	const canvas = document.querySelector('.gameCanvas') as HTMLCanvasElement;
+	const ctx = canvas.getContext('2d')!;
+	// need img
+	ctx.drawImage(enemy.posX, enemy.posY);
+}
