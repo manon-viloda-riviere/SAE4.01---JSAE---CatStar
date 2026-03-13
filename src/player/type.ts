@@ -1,5 +1,3 @@
-//PLAYER
-
 // can be change
 export type Stats = {
 	score: number;

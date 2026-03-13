@@ -1,8 +1,7 @@
 import { keys, isUp, isDown, isLeft, isRight } from './tools/keyboard';
 import { Player } from './player/Player';
-import { defaultAvatar, initAvatarPlayer } from './avatar/avatar';
 import {defaultSprites, chooseSprite } from './sprites/sprites';
-import { Enemy } from './entity/ennemy/enemy';
+import { Enemy, displayEnemy} from './entity/ennemy/enemy';
 
 // Canvas settings
 const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
@@ -18,8 +17,8 @@ function resampleCanvas() {
 
 // Avatar region
 
-let avatar = defaultAvatar;
 const enemies: Enemy[] = [];
+const player:Player=new Player(0, "test");
 
 // endregion
 
@@ -29,25 +28,25 @@ function updateGame() {
 	let dy = 0;
 
 	// horizontal
-	if (isRight() && avatar.x + avatar.sprite.width < canvas.width) {
-		dx += avatar.speed;
-	} else if (isLeft() && avatar.x > 0) {
-		dx -= avatar.speed;
+	if (isRight() && player.x + player.getSprite().width < canvas.width) {
+		dx += player.getStats.speed;
+	} else if (isLeft() && player.x > 0) {
+		dx -= player.getStats.speed;
 	}
 
 	// vertical
-	if (isUp() && avatar.y > 0) {
-		dy -= avatar.speed;
-	} else if (isDown() && avatar.y + avatar.sprite.height < canvas.height) {
-		dy += avatar.speed;
+	if (isUp() && player.y > 0) {
+		dy -= player.getStats.speed;
+	} else if (isDown() && player.y + player.getSprite().height < canvas.height) {
+		dy += player.getStats.speed;
 	}
 
 	//adding deplacement to avatar
-	avatar.x += dx;
-	avatar.y += dy;
+	player.x += dx;
+	player.y += dy;
 
 	//using the correct sprite
-	avatar.sprite = chooseSprite(dy, dx, defaultSprites);
+	player.changeSprite(chooseSprite(dy, dx, defaultSprites));
 
 	// move enemies
 	for (const enemy of enemies) {
@@ -61,8 +60,8 @@ function render() {
 	// clearing all the canvas
 	context.clearRect(0, 0, canvas.width, canvas.height);
 
-	if (avatar.sprite.complete) {
-		context.drawImage(avatar.sprite, avatar.x, avatar.y);
+	if (player.getSprite().complete) {
+		context.drawImage(player.getSprite(), player.x, player.y);
 	}
 	// Display enemies
 	for (const enemy of enemies) {
@@ -102,28 +101,12 @@ function displayStats(player: Player) {
 }
 
 export function main() {
-	const player = new Player();
-
-	//avatar init with the player attributes
-	initAvatarPlayer(player, avatar);
-
 	requestAnimationFrame(render);
 	console.log('Game started');
 	// init game score etc
 	displayStats(player);
 }
 
-function displayEnemy(enemy: Enemy) {
-	if (enemy.sprite.complete) {
-		context.drawImage(
-			enemy.sprite,
-			enemy.posX,
-			enemy.posY,
-			enemy.width,
-			enemy.height
-		);
-	}
-}
 // dummy enemy for testing
 const enemy1 = new Enemy({
 	health: 100,

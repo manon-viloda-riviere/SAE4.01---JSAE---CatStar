@@ -1,26 +1,44 @@
 import { defaultStats, type Stats } from './type';
 
+const defaultPlayerSprite = new Image();
+defaultPlayerSprite.src = '../images/sprites/default/front.png';
+
 export class Player {
+
+	//player id
+	private id: number;
+	//player pseudo
+	private pseudo: string;
 	private stats: Stats;
-	// other props
-	private sprite: string;
-	constructor() {
+	//player sprites
+	private sprite: HTMLImageElement;
+
+	//in game stats
+	x: number;
+	y: number;
+
+
+	constructor(id:number, pseudo:string) {
+		this.id=id;
 		// default stats
 		this.stats = defaultStats;
-		this.sprite = '../images/sprites/front.png'; //default sprite
-		//TODO: making an undefined sprite as the initial sprite
+		this.sprite = defaultPlayerSprite;
+		this.pseudo=pseudo;
+		this.x=0;
+		this.y=0;
 	}
 
 	//getters
+	
 	public get getStats(): Stats {
 		return this.stats;
 	}
-	public getSprite(): string {
+	public getSprite(): HTMLImageElement {
 		return this.sprite;
 	}
 
 	//setters
-	public changeSprite(newSprite:string) {
+	public changeSprite(newSprite:HTMLImageElement) {
 		this.sprite = newSprite;
 	}
 

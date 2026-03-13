@@ -5,6 +5,8 @@ import type { Entity } from '../entity';
 const defaultEnemySprite = new Image();
 defaultEnemySprite.src = '../images/sprites/default/back.png';
 
+const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
+	context = canvas.getContext('2d')!;
 /**
  * Score of an enemy represent score given to player
  */
@@ -59,3 +61,14 @@ export class Enemy implements Entity {
 }
 
 
+export function displayEnemy(enemy: Enemy) {
+	if (enemy.sprite.complete) {
+		context.drawImage(
+			enemy.sprite,
+			enemy.posX,
+			enemy.posY,
+			enemy.width,
+			enemy.height
+		);
+	}
+}
