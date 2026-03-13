@@ -1,4 +1,4 @@
-import { Enemy } from '../src/entity/ennemy/enemy';
+import { Enemy } from '../src/entity/enemy/enemy';
 import { Player } from '../src/player/Player';
 
 export type SharedSocketElements = {
@@ -6,6 +6,6 @@ export type SharedSocketElements = {
 	players: Player[];
 };
 export type MoveType = {
-    // mouse = Math.acos((x1 - x0) / Hypoth)
-    directionAngle: number
-}
+	// mouse = Math.acos((x1 - x0) / Hypoth)
+	directionAngle: number;
+};

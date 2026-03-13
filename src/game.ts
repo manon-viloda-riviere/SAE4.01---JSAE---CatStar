@@ -1,6 +1,6 @@
 import { isUp, isDown, isLeft, isRight } from './tools/keyboard';
 import { Player } from './player/Player';
-import { Enemy } from './entity/ennemy/enemy';
+import { Enemy } from './entity/enemy/enemy';
 
 // Canvas settings
 const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,

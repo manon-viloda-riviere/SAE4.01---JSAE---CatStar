@@ -1,7 +1,7 @@
 import { log } from 'console';
 import http from 'http';
 import { Server as IOServer } from 'socket.io';
-import { Enemy } from '../src/entity/ennemy/enemy.ts';
+import { Enemy } from '../src/entity/enemy/enemy.ts';
 import { Player } from '../src/player/Player.ts';
 import { Game } from './Game.ts';
 import type { SharedSocketElements } from '../shared/types';

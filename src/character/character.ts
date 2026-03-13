@@ -1,8 +1,10 @@
 import { type Stats } from '../player/type';
 
 export class Character {
+	//maybe making some attributes privates
 	stats: Stats;
-	sprite: string;
+	spriteSource: string;
+
 	width: number;
 	height: number;
 	posX: number;
@@ -10,7 +12,7 @@ export class Character {
 
 	constructor(stats: Stats, sprite: string, width: number, height: number) {
 		this.stats = stats;
-		this.sprite = sprite;
+		this.spriteSource = sprite;
 		this.width = width;
 		this.height = height;
 		this.posX = 0;

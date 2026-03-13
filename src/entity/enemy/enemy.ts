@@ -1,6 +1,7 @@
+import { Character } from '../../character/character.ts';
 import { Player } from '../../player/Player.ts';
-import type { Stats } from '../../player/type';
-import type { Entity } from '../entity';
+import type { Stats } from '../../player/type.ts';
+import type { Entity } from '../entity.ts';
 
 const defaultEnemySource = '../images/sprites/default/back.png';
 
@@ -9,15 +10,11 @@ const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
 /**
  * Score of an enemy represent score given to player
  */
-export class Enemy implements Entity {
+export class Enemy extends Character implements Entity {
 	static counter: number = 0;
 	private id: number;
-	stats: Stats;
 	posX: number;
 	posY: number;
-	width: number;
-	height: number;
-	spriteSource: string;
 	private moveTick: number = 0;
 	// angle de mouv
 	private moveAngle: number = Math.random();
@@ -27,26 +24,19 @@ export class Enemy implements Entity {
 		width: number = 64,
 		height: number = 64
 	) {
+		super(stats, spriteSource, width, height);
 		this.id = Enemy.counter++;
-		this.stats = stats;
-		this.spriteSource = spriteSource;
-		this.width = width;
-		this.height = height;
+
 		this.posX = Math.random() * 500;
 		this.posY = Math.random() * 500;
 	}
 	doDamage(entity: Player) {
 		entity.takeDamage(this.stats.damage);
 	}
-	health(health: number) {
-		this.stats.health += health;
-	}
 	giveScore(entity: Player) {
 		entity.addScore(this.stats.score);
 	}
-	takeDamage(damage: number) {
-		this.stats.health -= damage;
-	}
+
 	randomMove(canvasWidth: number, canvasHeight: number) {
 		this.moveTick++;
 		// change direction every 60 seconds
