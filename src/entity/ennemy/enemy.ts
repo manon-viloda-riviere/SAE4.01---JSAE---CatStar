@@ -53,6 +53,7 @@ export class Enemy implements Entity {
 		}
 		this.posX += Math.cos(this.moveAngle) * this.stats.speed * 0.5;
 		this.posY += Math.sin(this.moveAngle) * this.stats.speed * 0.5;
+		console.log(this.moveAngle);
 
 		// keep enemy in canvas
 		this.posX = Math.max(0, Math.min(this.posX, canvasWidth - this.width));
