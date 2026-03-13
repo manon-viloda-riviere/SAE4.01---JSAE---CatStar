@@ -4,9 +4,6 @@ import type { Stats } from '../../type.ts';
 import type { Entity } from '../entity.ts';
 
 const defaultEnemySource = '../images/sprites/default/back.png';
-
-const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
-	context = canvas.getContext('2d')!;
 /**
  * Score of an enemy represent score given to player
  */
