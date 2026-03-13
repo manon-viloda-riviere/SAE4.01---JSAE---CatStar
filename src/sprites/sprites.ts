@@ -1,6 +1,7 @@
 // SPRITES
 
 export type Sprites = {
+    up: HTMLElement,
     front: HTMLImageElement,
     back: HTMLImageElement,
     left: HTMLImageElement,
@@ -13,6 +14,7 @@ export type Sprites = {
 
 // setting defaults sprites, but this option can be used to custommize the player avatar
 export const defaultSprites = {
+    up: new Image(),
     front: new Image(),
     back: new Image(),
     left: new Image(),
@@ -23,6 +25,7 @@ export const defaultSprites = {
     downRight: new Image(),
 };
 
+defaultSprites.up.src=='../images/sprites/default/front.png';
 defaultSprites.front.src = '../images/sprites/default/front.png';
 defaultSprites.back.src = '../images/sprites/default/back.png';
 defaultSprites.left.src = '../images/sprites/default/left.png';
