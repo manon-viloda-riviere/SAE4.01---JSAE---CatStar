@@ -57,3 +57,5 @@ export class Enemy implements Entity {
 		this.posY = Math.max(0, Math.min(this.posY, canvasHeight - this.height));
 	}
 }
+
+

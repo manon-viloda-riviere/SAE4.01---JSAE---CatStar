@@ -1,7 +1,7 @@
-import { keys } from './tools/keyboard';
+import { keys, isUp, isDown, isLeft, isRight } from './tools/keyboard';
 import { Player } from './player/Player';
-import { defaultAvatar } from './player/type';
-import { type Sprites, defaultSprites, chooseSprite } from './sprites/sprites';
+import { defaultAvatar, initAvatarPlayer } from './avatar/avatar';
+import {defaultSprites, chooseSprite } from './sprites/sprites';
 import { Enemy } from './entity/ennemy/enemy';
 
 // Canvas settings
@@ -20,45 +20,6 @@ function resampleCanvas() {
 
 let avatar = defaultAvatar;
 const enemies: Enemy[] = [];
-
-function initAvatarPlayer(player: Player) {
-	avatar.sprite = defaultSprites.front;
-	avatar.speed = player.getStats.speed;
-}
-
-// requestAnimationFrame(render);
-
-// endregion
-
-// Deplacement region
-
-function isUp(): boolean {
-	return keys.ArrowUp || keys.z;
-}
-
-function isDown(): boolean {
-	return keys.ArrowDown || keys.s;
-}
-
-function isLeft(): boolean {
-	return keys.ArrowLeft || keys.q;
-}
-
-function isRight(): boolean {
-	return keys.ArrowRight || keys.d;
-}
-
-document.addEventListener('keydown', e => {
-	if (e.key in keys) {
-		keys[e.key as keyof typeof keys] = true;
-	}
-});
-
-document.addEventListener('keyup', e => {
-	if (e.key in keys) {
-		keys[e.key as keyof typeof keys] = false;
-	}
-});
 
 // endregion
 
@@ -144,7 +105,7 @@ export function main() {
 	const player = new Player();
 
 	//avatar init with the player attributes
-	initAvatarPlayer(player);
+	initAvatarPlayer(player, avatar);
 
 	requestAnimationFrame(render);
 	console.log('Game started');
