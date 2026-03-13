@@ -1,6 +1,6 @@
-import { Character } from '../../character/character.ts';
+import { Character } from '../../character.ts';
 import { Player } from '../../player/Player.ts';
-import type { Stats } from '../../player/type.ts';
+import type { Stats } from '../../type.ts';
 import type { Entity } from '../entity.ts';
 
 const defaultEnemySource = '../images/sprites/default/back.png';

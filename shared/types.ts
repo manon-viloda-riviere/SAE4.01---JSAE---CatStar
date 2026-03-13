@@ -1,5 +1,5 @@
-import { Enemy } from '../src/entity/enemy/enemy';
-import { Player } from '../src/player/Player';
+import { Enemy } from '../src/characters/entity/enemy/enemy';
+import { Player } from '../src/characters/player/Player';
 
 export type SharedSocketElements = {
 	enemies: Enemy[];

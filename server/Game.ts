@@ -1,5 +1,5 @@
-import { Player } from '../src/player/Player.ts';
-import { Enemy } from '../src/entity/enemy/enemy.ts';
+import { Player } from '../src/characters/player/Player.ts';
+import { Enemy } from '../src/characters/entity/enemy/enemy.ts';
 
 export class Game {
 	players: Player[];
