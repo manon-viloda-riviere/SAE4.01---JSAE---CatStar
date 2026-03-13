@@ -19,9 +19,14 @@
 		"test:watch": "node --test --watch"
 	},
 	"devDependencies": {
-		"@types/node": "^25.3.3",
+		"@types/node": "^25.5.0",
 		"prettier": "^3.8.1",
 		"typescript": "~5.9.3",
 		"vite": "^7.3.1"
+	},
+	"dependencies": {
+		"http": "^0.0.1-security",
+		"socket.io": "^4.8.3",
+		"socket.io-client": "^4.8.3"
 	}
 }
