@@ -1,4 +1,4 @@
-import { keys, isUp, isDown, isLeft, isRight } from './tools/keyboard';
+import {isUp, isDown, isLeft, isRight } from './tools/keyboard';
 import { Player } from './player/Player';
 import {defaultSprites, chooseSprite } from './sprites/sprites';
 import { Enemy, displayEnemy} from './entity/ennemy/enemy';
@@ -18,7 +18,7 @@ function resampleCanvas() {
 // Avatar region
 
 const enemies: Enemy[] = [];
-const player:Player=new Player(0, "test");
+const player:Player=new Player("test");
 
 // endregion
 
