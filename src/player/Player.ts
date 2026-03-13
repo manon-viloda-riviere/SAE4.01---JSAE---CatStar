@@ -24,9 +24,14 @@ export class Player {
 		this.posX = 0;
 		this.posY = 0;
 	}
-
+	
 	//getters
-
+	public get getId(): number {
+		return this.id;
+	}
+	public get getPseudo(): string {
+		return this.pseudo;
+	}
 	public get getStats(): Stats {
 		return this.stats;
 	}

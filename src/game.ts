@@ -60,8 +60,8 @@ function render() {
 	// clearing all the canvas
 	context.clearRect(0, 0, canvas.width, canvas.height);
 
-	if (spirit.complete) {
-		context.drawImage(spirit, player.posX, player.posY);
+	if (player.getSprite().complete) {
+		context.drawImage(player.getSprite(), player.posX, player.posY);
 	}
 	// Display enemies
 	for (const enemy of enemies) {
