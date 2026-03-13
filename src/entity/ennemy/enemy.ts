@@ -2,8 +2,7 @@ import { Player } from '../../player/Player.ts';
 import type { Stats } from '../../player/type';
 import type { Entity } from '../entity';
 
-const defaultEnemySprite = new Image();
-defaultEnemySprite.src = '../images/sprites/default/back.png';
+const defaultEnemySource = '../images/sprites/default/back.png';
 
 const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
 	context = canvas.getContext('2d')!;
@@ -18,23 +17,27 @@ export class Enemy implements Entity {
 	posY: number;
 	width: number;
 	height: number;
-	sprite: HTMLImageElement;
+	spriteSource: string;
+	image: HTMLImageElement;
 	private moveTick: number = 0;
 	// angle de mouv
 	private moveAngle: number = Math.random();
 	constructor(
 		stats: Stats,
-		sprite: HTMLImageElement = defaultEnemySprite,
+		spriteSource: string = defaultEnemySource,
 		width: number = 64,
 		height: number = 64
 	) {
 		this.id = Enemy.counter++;
 		this.stats = stats;
-		this.sprite = sprite;
+		this.spriteSource = spriteSource;
 		this.width = width;
 		this.height = height;
 		this.posX = Math.random() * 500;
 		this.posY = Math.random() * 500;
+
+		this.image = new Image();
+		this.image.src = this.spriteSource;
 	}
 	doDamage(entity: Player) {
 		entity.takeDamage(this.stats.damage);
@@ -65,9 +68,9 @@ export class Enemy implements Entity {
 }
 
 export function displayEnemy(enemy: Enemy) {
-	if (enemy.sprite.complete) {
+	if (enemy.image.complete) {
 		context.drawImage(
-			enemy.sprite,
+			enemy.image,
 			enemy.posX,
 			enemy.posY,
 			enemy.width,
