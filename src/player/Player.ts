@@ -1,5 +1,6 @@
 import { defaultStats, type Stats } from './type.ts';
 
+//need to change the default sprite source by the upview.png image for the mouse deplacement
 const defaultPlayerSpriteSource = '../images/sprites/default/front.png';
 
 export class Player {
@@ -24,7 +25,7 @@ export class Player {
 		this.posX = 0;
 		this.posY = 0;
 	}
-	
+
 	//getters
 	public get getId(): number {
 		return this.id;

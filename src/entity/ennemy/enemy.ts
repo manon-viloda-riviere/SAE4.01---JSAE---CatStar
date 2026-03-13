@@ -18,7 +18,6 @@ export class Enemy implements Entity {
 	width: number;
 	height: number;
 	spriteSource: string;
-	image: HTMLImageElement;
 	private moveTick: number = 0;
 	// angle de mouv
 	private moveAngle: number = Math.random();
@@ -35,9 +34,6 @@ export class Enemy implements Entity {
 		this.height = height;
 		this.posX = Math.random() * 500;
 		this.posY = Math.random() * 500;
-
-		this.image = new Image();
-		this.image.src = this.spriteSource;
 	}
 	doDamage(entity: Player) {
 		entity.takeDamage(this.stats.damage);
@@ -64,17 +60,5 @@ export class Enemy implements Entity {
 		// keep enemy in canvas
 		this.posX = Math.max(0, Math.min(this.posX, canvasWidth - this.width));
 		this.posY = Math.max(0, Math.min(this.posY, canvasHeight - this.height));
-	}
-}
-
-export function displayEnemy(enemy: Enemy) {
-	if (enemy.image.complete) {
-		context.drawImage(
-			enemy.image,
-			enemy.posX,
-			enemy.posY,
-			enemy.width,
-			enemy.height
-		);
 	}
 }

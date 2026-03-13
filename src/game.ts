@@ -1,7 +1,6 @@
 import { isUp, isDown, isLeft, isRight } from './tools/keyboard';
 import { Player } from './player/Player';
-import { Enemy, displayEnemy } from './entity/ennemy/enemy';
-import { chooseSprite } from './sprites/sprites';
+import { Enemy } from './entity/ennemy/enemy';
 
 // Canvas settings
 const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
@@ -23,6 +22,7 @@ const player: Player = new Player('test');
 // endregion
 const sprite = new Image();
 sprite.src = player.getSprite();
+
 function updateGame() {
 	//keyboard action
 	let dx = 0;
@@ -106,7 +106,6 @@ export function main() {
 	// init game score etc
 	displayStats(player);
 }
-
 // dummy enemy for testing
 const enemy1 = new Enemy({
 	health: 100,
@@ -115,5 +114,21 @@ const enemy1 = new Enemy({
 	level: 1,
 	speed: 10,
 });
+
+function displayEnemy(enemy: Enemy) {
+	const enemySprite = new Image();
+	enemySprite.src = enemy.spriteSource;
+
+	if (enemySprite.complete) {
+		context.drawImage(
+			enemySprite,
+			enemy.posX,
+			enemy.posY,
+			enemy.width,
+			enemy.height
+		);
+	}
+}
+
 enemies.push(enemy1);
 displayEnemy(enemy1);

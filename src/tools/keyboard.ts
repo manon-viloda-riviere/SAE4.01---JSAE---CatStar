@@ -1,13 +1,13 @@
 export const keys = {
-    ArrowUp: false,
-    ArrowDown: false,
-    ArrowLeft: false,
-    ArrowRight: false,
-    
-    z: false,
-    q: false,
-    s: false,
-    d: false
+	ArrowUp: false,
+	ArrowDown: false,
+	ArrowLeft: false,
+	ArrowRight: false,
+
+	z: false,
+	q: false,
+	s: false,
+	d: false,
 };
 
 export function isUp(): boolean {
@@ -27,13 +27,13 @@ export function isRight(): boolean {
 }
 
 document.addEventListener('keydown', e => {
-    if (e.key in keys) {
-        keys[e.key as keyof typeof keys] = true;
-    }
+	if (e.key in keys) {
+		keys[e.key as keyof typeof keys] = true;
+	}
 });
 
 document.addEventListener('keyup', e => {
-    if (e.key in keys) {
-        keys[e.key as keyof typeof keys] = false;
-    }
+	if (e.key in keys) {
+		keys[e.key as keyof typeof keys] = false;
+	}
 });
