@@ -11,6 +11,8 @@ const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
  * Score of an enemy represent score given to player
  */
 export class Enemy implements Entity {
+	static counter: number = 0;
+	private id: number;
 	stats: Stats;
 	posX: number;
 	posY: number;
@@ -26,6 +28,7 @@ export class Enemy implements Entity {
 		width: number = 64,
 		height: number = 64
 	) {
+		this.id = Enemy.counter++;
 		this.stats = stats;
 		this.sprite = sprite;
 		this.width = width;
