@@ -28,22 +28,22 @@ function updateGame() {
 	let dy = 0;
 
 	// horizontal
-	if (isRight() && player.x + player.getSprite().width < canvas.width) {
+	if (isRight() && player.posX + player.getSprite().width < canvas.width) {
 		dx += player.getStats.speed;
-	} else if (isLeft() && player.x > 0) {
+	} else if (isLeft() && player.posX > 0) {
 		dx -= player.getStats.speed;
 	}
 
 	// vertical
-	if (isUp() && player.y > 0) {
+	if (isUp() && player.posY > 0) {
 		dy -= player.getStats.speed;
-	} else if (isDown() && player.y + player.getSprite().height < canvas.height) {
+	} else if (isDown() && player.posY + player.getSprite().height < canvas.height) {
 		dy += player.getStats.speed;
 	}
 
 	//adding deplacement to avatar
-	player.x += dx;
-	player.y += dy;
+	player.posX += dx;
+	player.posY += dy;
 
 	//using the correct sprite
 	player.changeSprite(chooseSprite(dy, dx, defaultSprites));
@@ -61,7 +61,7 @@ function render() {
 	context.clearRect(0, 0, canvas.width, canvas.height);
 
 	if (player.getSprite().complete) {
-		context.drawImage(player.getSprite(), player.x, player.y);
+		context.drawImage(player.getSprite(), player.posX, player.posY);
 	}
 	// Display enemies
 	for (const enemy of enemies) {
