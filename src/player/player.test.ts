@@ -7,7 +7,7 @@ import { defaultStats } from './type';
 describe('Player class', () => {
 	let player: Player;
 	beforeEach(() => {
-		player = new Player('test');
+		player = new Player(0, 'test');
 	});
 
 	it('should initialize with default stats', () => {

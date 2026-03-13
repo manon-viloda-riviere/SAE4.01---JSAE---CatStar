@@ -23,5 +23,5 @@
 		"noUncheckedSideEffectImports": true
 	},
 
-	"include": ["client/src", "server", "commun/types.ts", "shared"]
+	"include": ["server", "shared", "src"]
 }

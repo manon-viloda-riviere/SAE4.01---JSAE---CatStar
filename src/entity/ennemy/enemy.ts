@@ -1,4 +1,4 @@
-import { Player } from '../../player/Player';
+import { Player } from '../../player/Player.ts';
 import type { Stats } from '../../player/type';
 import type { Entity } from '../entity';
 
@@ -63,7 +63,6 @@ export class Enemy implements Entity {
 		this.posY = Math.max(0, Math.min(this.posY, canvasHeight - this.height));
 	}
 }
-
 
 export function displayEnemy(enemy: Enemy) {
 	if (enemy.sprite.complete) {

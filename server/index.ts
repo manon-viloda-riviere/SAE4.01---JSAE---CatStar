@@ -1,9 +1,9 @@
 import { log } from 'console';
 import http from 'http';
 import { Server as IOServer } from 'socket.io';
-import { Game } from './Game';
-import { Enemy } from '../src/entity/ennemy/enemy';
-import { Player } from '../src/player/Player';
+import { Enemy } from '../src/entity/ennemy/enemy.ts';
+import { Player } from '../src/player/Player.ts';
+import { Game } from './Game.ts';
 import type { SharedSocketElements } from '../shared/types';
 const PORT = process.env.PORT || '8080';
 
@@ -11,7 +11,7 @@ const enemies: Enemy[] = [];
 const players: Player[] = [];
 // init ennemies & players
 
-const player1 = new Player();
+const player1 = new Player(0, 'pseudo');
 const enemy1 = new Enemy({
 	health: 100,
 	damage: 10,

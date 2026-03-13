@@ -1,47 +1,45 @@
-import { defaultStats, type Stats } from './type';
+import { defaultStats, type Stats } from './type.ts';
 
-const defaultPlayerSprite = new Image();
-defaultPlayerSprite.src = '../images/sprites/default/front.png';
+const defaultPlayerSpriteSource = '../images/sprites/default/front.png';
 
 export class Player {
 	static counter: number = 0;
 	private id: number;
 	private pseudo: string;
 	private stats: Stats;
-	private sprite: HTMLImageElement;
-	posX: number;
-	posY: number;
+	//player sprites
+	private spriteSource: string;
 
-	constructor(pseudo:string) {
-		this.id = Player.counter++;
-		//defaults attributes
+	//in game stats
+	x: number;
+	y: number;
+
+	constructor(id: number, pseudo: string) {
+		this.id = id;
+		// default stats
 		this.stats = defaultStats;
-		this.sprite = defaultPlayerSprite;
+		this.spriteSource = defaultPlayerSpriteSource;
 		this.pseudo = pseudo;
-		this.posX = 0;
-		this.posY = 0;
+		this.x = 0;
+		this.y = 0;
 	}
-	
+
 	//getters
-	public get getId(): number {
-		return this.id;
-	}
-	public get getPseudo(): string {
-		return this.pseudo;
-	}
+
 	public get getStats(): Stats {
 		return this.stats;
 	}
-	public getSprite(): HTMLImageElement {
-		return this.sprite;
+	public getSprite(): string {
+		return this.spriteSource;
 	}
 
 	//setters
 	public changePseudo(newPseudo: string) {
 		this.pseudo = newPseudo;
 	}
-	public changeSprite(newSprite:HTMLImageElement) {
-		this.sprite = newSprite;
+
+	public changeSprite(newSprite: string) {
+		this.spriteSource = newSprite;
 	}
 	public addScore(score: number) {
 		this.stats.score += score;
@@ -49,5 +47,4 @@ export class Player {
 	public takeDamage(damage: number) {
 		this.stats.health -= damage;
 	}
-
 }
