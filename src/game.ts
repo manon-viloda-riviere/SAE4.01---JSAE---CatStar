@@ -1,7 +1,7 @@
 import { isUp, isDown, isLeft, isRight } from './tools/keyboard';
 import { Player } from './player/Player';
-import { defaultSprites, chooseSprite } from './sprites/sprites';
 import { Enemy, displayEnemy } from './entity/ennemy/enemy';
+import { chooseSprite } from './sprites/sprites';
 
 // Canvas settings
 const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
@@ -21,15 +21,15 @@ const enemies: Enemy[] = [];
 const player: Player = new Player('test');
 
 // endregion
-const spirit = new Image();
-spirit.src = player.getSprite();
+const sprite = new Image();
+sprite.src = player.getSprite();
 function updateGame() {
 	//keyboard action
 	let dx = 0;
 	let dy = 0;
 
 	// horizontal
-	if (isRight() && player.posX + spirit.width < canvas.width) {
+	if (isRight() && player.posX + sprite.width < canvas.width) {
 		dx += player.getStats.speed;
 	} else if (isLeft() && player.posX > 0) {
 		dx -= player.getStats.speed;
@@ -38,7 +38,7 @@ function updateGame() {
 	// vertical
 	if (isUp() && player.posY > 0) {
 		dy -= player.getStats.speed;
-	} else if (isDown() && player.posY + spirit.height < canvas.height) {
+	} else if (isDown() && player.posY + sprite.height < canvas.height) {
 		dy += player.getStats.speed;
 	}
 
@@ -60,8 +60,8 @@ function render() {
 	// clearing all the canvas
 	context.clearRect(0, 0, canvas.width, canvas.height);
 
-	if (player.getSprite().complete) {
-		context.drawImage(player.getSprite(), player.posX, player.posY);
+	if (sprite.complete) {
+		context.drawImage(sprite, player.posX, player.posY);
 	}
 	// Display enemies
 	for (const enemy of enemies) {
