@@ -11,17 +11,18 @@ export class Player {
 	private spriteSource: string;
 
 	//in game stats
-	x: number;
-	y: number;
+	posX: number;
+	posY: number;
 
-	constructor(id: number, pseudo: string) {
-		this.id = id;
+	constructor(pseudo: string) {
+		this.id = Player.counter;
+		Player.counter++;
 		// default stats
 		this.stats = defaultStats;
 		this.spriteSource = defaultPlayerSpriteSource;
 		this.pseudo = pseudo;
-		this.x = 0;
-		this.y = 0;
+		this.posX = 0;
+		this.posY = 0;
 	}
 
 	//getters

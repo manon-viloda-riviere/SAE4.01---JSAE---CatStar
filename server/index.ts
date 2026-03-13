@@ -11,7 +11,7 @@ const enemies: Enemy[] = [];
 const players: Player[] = [];
 // init ennemies & players
 
-const player1 = new Player(0, 'pseudo');
+const player1 = new Player('pseudo');
 const enemy1 = new Enemy({
 	health: 100,
 	damage: 10,
