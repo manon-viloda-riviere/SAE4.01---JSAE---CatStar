@@ -1,48 +1,39 @@
-import { Player } from '../../player/Player';
-import type { Stats } from '../../player/type';
-import type { Entity } from '../entity';
+import { Character } from '../../character.ts';
+import { Player } from '../../player/Player.ts';
+import type { Stats } from '../../type.ts';
+import type { Entity } from '../entity.ts';
 
-const defaultEnemySprite = new Image();
-defaultEnemySprite.src = '../images/sprites/default/back.png';
-
+const defaultEnemySource = '../images/sprites/default/back.png';
 /**
  * Score of an enemy represent score given to player
  */
-export class Enemy implements Entity {
-	stats: Stats;
+export class Enemy extends Character implements Entity {
+	static counter: number = 0;
+	private id: number;
 	posX: number;
 	posY: number;
-	width: number;
-	height: number;
-	sprite: HTMLImageElement;
 	private moveTick: number = 0;
 	// angle de mouv
 	private moveAngle: number = Math.random();
 	constructor(
 		stats: Stats,
-		sprite: HTMLImageElement = defaultEnemySprite,
+		spriteSource: string = defaultEnemySource,
 		width: number = 64,
 		height: number = 64
 	) {
-		this.stats = stats;
-		this.sprite = sprite;
-		this.width = width;
-		this.height = height;
+		super(stats, spriteSource, width, height);
+		this.id = Enemy.counter++;
+
 		this.posX = Math.random() * 500;
 		this.posY = Math.random() * 500;
 	}
 	doDamage(entity: Player) {
 		entity.takeDamage(this.stats.damage);
 	}
-	health(health: number) {
-		this.stats.health += health;
-	}
 	giveScore(entity: Player) {
 		entity.addScore(this.stats.score);
 	}
-	takeDamage(damage: number) {
-		this.stats.health -= damage;
-	}
+
 	randomMove(canvasWidth: number, canvasHeight: number) {
 		this.moveTick++;
 		// change direction every 60 seconds
@@ -51,6 +42,7 @@ export class Enemy implements Entity {
 		}
 		this.posX += Math.cos(this.moveAngle) * this.stats.speed * 0.5;
 		this.posY += Math.sin(this.moveAngle) * this.stats.speed * 0.5;
+		console.log(this.moveAngle);
 
 		// keep enemy in canvas
 		this.posX = Math.max(0, Math.min(this.posX, canvasWidth - this.width));

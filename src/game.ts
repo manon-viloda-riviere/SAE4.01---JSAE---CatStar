@@ -1,8 +1,6 @@
-import { keys } from './tools/keyboard';
-import { Player } from './player/Player';
-import { defaultAvatar } from './player/type';
-import { type Sprites, defaultSprites, chooseSprite } from './sprites/sprites';
-import { Enemy } from './entity/ennemy/enemy';
+import { isUp, isDown, isLeft, isRight } from './tools/keyboard';
+import { Player } from './characters/player/Player';
+import { Enemy } from './characters/entity/enemy/enemy';
 
 // Canvas settings
 const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
@@ -18,49 +16,12 @@ function resampleCanvas() {
 
 // Avatar region
 
-let avatar = defaultAvatar;
 const enemies: Enemy[] = [];
-
-function initAvatarPlayer(player: Player) {
-	avatar.sprite = defaultSprites.front;
-	avatar.speed = player.getStats.speed;
-}
-
-// requestAnimationFrame(render);
+const player: Player = new Player('test');
 
 // endregion
-
-// Deplacement region
-
-function isUp(): boolean {
-	return keys.ArrowUp || keys.z;
-}
-
-function isDown(): boolean {
-	return keys.ArrowDown || keys.s;
-}
-
-function isLeft(): boolean {
-	return keys.ArrowLeft || keys.q;
-}
-
-function isRight(): boolean {
-	return keys.ArrowRight || keys.d;
-}
-
-document.addEventListener('keydown', e => {
-	if (e.key in keys) {
-		keys[e.key as keyof typeof keys] = true;
-	}
-});
-
-document.addEventListener('keyup', e => {
-	if (e.key in keys) {
-		keys[e.key as keyof typeof keys] = false;
-	}
-});
-
-// endregion
+const sprite = new Image();
+sprite.src = player.getSprite();
 
 function updateGame() {
 	//keyboard action
@@ -68,25 +29,24 @@ function updateGame() {
 	let dy = 0;
 
 	// horizontal
-	if (isRight() && avatar.x + avatar.sprite.width < canvas.width) {
-		dx += avatar.speed;
-	} else if (isLeft() && avatar.x > 0) {
-		dx -= avatar.speed;
+	if (isRight() && player.posX + sprite.width < canvas.width) {
+		dx += player.getStats.speed;
+	} else if (isLeft() && player.posX > 0) {
+		dx -= player.getStats.speed;
 	}
 
 	// vertical
-	if (isUp() && avatar.y > 0) {
-		dy -= avatar.speed;
-	} else if (isDown() && avatar.y + avatar.sprite.height < canvas.height) {
-		dy += avatar.speed;
+	if (isUp() && player.posY > 0) {
+		dy -= player.getStats.speed;
+	} else if (isDown() && player.posY + sprite.height < canvas.height) {
+		dy += player.getStats.speed;
 	}
 
 	//adding deplacement to avatar
-	avatar.x += dx;
-	avatar.y += dy;
-
+	player.posX += dx;
+	player.posY += dy;
 	//using the correct sprite
-	avatar.sprite = chooseSprite(dy, dx, defaultSprites);
+	// player.changeSprite(chooseSprite(dy, dx, defaultSprites));
 
 	// move enemies
 	for (const enemy of enemies) {
@@ -100,8 +60,8 @@ function render() {
 	// clearing all the canvas
 	context.clearRect(0, 0, canvas.width, canvas.height);
 
-	if (avatar.sprite.complete) {
-		context.drawImage(avatar.sprite, avatar.x, avatar.y);
+	if (sprite.complete) {
+		context.drawImage(sprite, player.posX, player.posY);
 	}
 	// Display enemies
 	for (const enemy of enemies) {
@@ -141,27 +101,10 @@ function displayStats(player: Player) {
 }
 
 export function main() {
-	const player = new Player();
-
-	//avatar init with the player attributes
-	initAvatarPlayer(player);
-
 	requestAnimationFrame(render);
 	console.log('Game started');
 	// init game score etc
 	displayStats(player);
-}
-
-function displayEnemy(enemy: Enemy) {
-	if (enemy.sprite.complete) {
-		context.drawImage(
-			enemy.sprite,
-			enemy.posX,
-			enemy.posY,
-			enemy.width,
-			enemy.height
-		);
-	}
 }
 // dummy enemy for testing
 const enemy1 = new Enemy({
@@ -171,5 +114,21 @@ const enemy1 = new Enemy({
 	level: 1,
 	speed: 10,
 });
+
+function displayEnemy(enemy: Enemy) {
+	const enemySprite = new Image();
+	enemySprite.src = enemy.spriteSource;
+
+	if (enemySprite.complete) {
+		context.drawImage(
+			enemySprite,
+			enemy.posX,
+			enemy.posY,
+			enemy.width,
+			enemy.height
+		);
+	}
+}
+
 enemies.push(enemy1);
 displayEnemy(enemy1);

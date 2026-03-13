@@ -2,11 +2,11 @@
 import { beforeEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { Enemy } from './enemy';
-import type { Stats } from '../../player/type';
+import type { Stats } from '../../type';
 import { Player } from '../../player/Player';
 
 describe('Enemy object', () => {
-	const player = new Player();
+	const player = new Player('test');
 	let enemy: Enemy;
 	const enemyStat: Stats = {
 		damage: 10,
