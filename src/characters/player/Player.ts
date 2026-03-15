@@ -10,7 +10,7 @@ export class Player extends Character {
 	private pseudo: string;
 
 	constructor(pseudo: string) {
-		super(defaultStats, defaultPlayerSpriteSource, 65, 65);
+		super(defaultStats, defaultPlayerSpriteSource, 250, 150);
 
 		this.id = Player.counter;
 		Player.counter++;

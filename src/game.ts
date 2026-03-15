@@ -29,7 +29,7 @@ function updateGame() {
 	let dy = 0;
 
 	// horizontal
-	if (isRight() && player.posX + sprite.width < canvas.width) {
+	if (isRight() && player.posX + player.width < canvas.width) {
 		dx += player.getStats.speed;
 	} else if (isLeft() && player.posX > 0) {
 		dx -= player.getStats.speed;
@@ -38,7 +38,7 @@ function updateGame() {
 	// vertical
 	if (isUp() && player.posY > 0) {
 		dy -= player.getStats.speed;
-	} else if (isDown() && player.posY + sprite.height < canvas.height) {
+	} else if (isDown() && player.posY + player.height < canvas.height) {
 		dy += player.getStats.speed;
 	}
 
@@ -66,16 +66,18 @@ function render() {
 		context.save();
 		
 		context.translate(
-			player.posX + sprite.width / 2, 
-			player.posY + sprite.height / 2
+			player.posX + player.width / 2, 
+			player.posY + player.height / 2
 		);
 		
 		context.rotate(player.angle + Math.PI / 2); //ajout de 90 degré (Math.PI / 2) car par défaut l'image est tournée vers le haut
 		
 		context.drawImage(
 			sprite, 
-			-sprite.width / 2, 
-			-sprite.height / 2
+			-player.width / 2, 
+			-player.height / 2,
+			player.width,
+			player.height
 		);
 		
 		context.restore();
