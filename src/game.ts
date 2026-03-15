@@ -1,6 +1,8 @@
 import { isUp, isDown, isLeft, isRight } from './tools/keyboard';
 import { Player } from './characters/player/Player';
 import { Enemy } from './characters/entity/enemy/enemy';
+import { defaultMap } from './map';
+import { checkMapCollision } from './tools/utils';
 
 // Canvas settings
 const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
@@ -15,7 +17,6 @@ function resampleCanvas() {
 }
 
 //mouse region
-
 let mouseX = 0;
 let mouseY = 0;
 
@@ -61,8 +62,12 @@ function updateGameKeyboard() {
 	}
 
 	//adding deplacement to avatar
-	player.posX += dx;
-	player.posY += dy;
+	if (!checkMapCollision(player.posX+dx, player.posY, player.width, player.height, defaultMap)) {
+		player.posX += dx;
+	}
+	if (!checkMapCollision(player.posX, player.posY+dy, player.width, player.height, defaultMap)) {
+		player.posY += dy;
+	}
 
 	// move enemies
 	for (const enemy of enemies) {
@@ -85,13 +90,16 @@ function updateGameMouse() {
 
 		player.angle = Math.atan2(dy, dx);
 
-		player.posX += Math.cos(player.angle) * player.getStats.speed;
-		player.posY += Math.sin(player.angle) * player.getStats.speed;
+			const speedX = Math.cos(player.angle) * player.getStats.speed;
+			const speedY = Math.sin(player.angle) * player.getStats.speed;
+	
+		if (!checkMapCollision(player.posX + speedX, player.posY, player.width, player.height, defaultMap)) {
+			player.posX += speedX;
+		}
+		if (!checkMapCollision(player.posX, player.posY + speedY, player.width, player.height, defaultMap)) {
+			player.posY += speedY;
+		}
 	}
-
-	//blocking player on the canvas
-	player.posX = Math.max(0, Math.min(canvas.width - player.width, player.posX));
-	player.posY = Math.max(0, Math.min(canvas.height - player.height, player.posY));
 
 	// move enemies
 	for (const enemy of enemies) {
@@ -99,11 +107,14 @@ function updateGameMouse() {
 	}
 }
 
-setInterval(updateGameMouse, 1000 / 60);
+// change to updateGameMouse or updateGameKeyboard depending on how you want to move the avatar in game
+setInterval(updateGameKeyboard, 1000 / 60);
 
 function render() {
 	// clearing all the canvas
 	context.clearRect(0, 0, canvas.width, canvas.height);
+
+	drawMap();
 
 	if (sprite.complete) {
 		context.save();
@@ -163,12 +174,44 @@ function displayStats(player: Player) {
 	statsContainer.appendChild(speedElement);
 }
 
+function drawMap() {
+    for (let y = 0; y < defaultMap.arenaMap.length; y++) {
+        for (let x = 0; x < defaultMap.arenaMap[y].length; x++) {
+            
+            // wall detected
+            if (defaultMap.arenaMap[y][x] === 1) {
+                // wall color
+                context.fillStyle = '#a06340'; 
+            
+			} else if (defaultMap.arenaMap[y][x] === 2) {
+				// water color
+                context.fillStyle = '#0887b8'; 
+
+			}else if (defaultMap.arenaMap[y][x] === 3) {
+				// green color
+                context.fillStyle = '#2a862d'; 
+
+            } else { //value is 0
+				// path color
+                context.fillStyle = '#e9cf9e'; 
+			}
+			context.fillRect(
+				x * defaultMap.TILE_SIZE, 
+				y * defaultMap.TILE_SIZE, 
+				defaultMap.TILE_SIZE, 
+				defaultMap.TILE_SIZE
+			);
+        }
+    }
+}
+
 export function main() {
 	requestAnimationFrame(render);
 	console.log('Game started');
 	// init game score etc
 	displayStats(player);
 }
+
 // dummy enemy for testing
 const enemy1 = new Enemy({
 	health: 100,
