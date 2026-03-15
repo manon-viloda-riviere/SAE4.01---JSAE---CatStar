@@ -57,4 +57,23 @@ export class Enemy extends Character implements Entity {
 		this.posX = Math.max(0, Math.min(this.posX, canvasWidth - this.width));
 		this.posY = Math.max(0, Math.min(this.posY, canvasHeight - this.height));
 	}
+	
+}
+
+const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
+	context = canvas.getContext('2d')!;
+
+export function displayEnemy(enemy: Enemy) {
+	const enemySprite = new Image();
+	enemySprite.src = enemy.spriteSource;
+
+	if (enemySprite.complete) {
+		context.drawImage(
+			enemySprite,
+			enemy.posX,
+			enemy.posY,
+			enemy.width,
+			enemy.height
+		);
+	}
 }

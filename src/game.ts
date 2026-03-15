@@ -1,8 +1,8 @@
 import { isUp, isDown, isLeft, isRight } from './tools/keyboard';
 import { Player } from './characters/player/Player';
-import { Enemy } from './characters/entity/enemy/enemy';
-import { defaultMap } from './map';
-import { checkMapCollision } from './tools/utils';
+import { Enemy, displayEnemy } from './characters/entity/enemy/enemy';
+import { defaultMap , drawMap} from './map';
+import { checkMapCollision, displayStats } from './tools/utils';
 
 // Canvas settings
 const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
@@ -145,66 +145,6 @@ function render() {
 	requestAnimationFrame(render);
 }
 
-function displayStats(player: Player) {
-	const statsContainer = document.querySelector('.stats-container');
-	if (!statsContainer) {
-		console.error('Stats container not found');
-		return;
-	}
-	// Clear previous stats
-	statsContainer.innerHTML = '';
-	// Create new stats elements
-	const scoreElement = document.createElement('p');
-	// set color to black
-	scoreElement.style.color = 'black';
-	scoreElement.textContent = `Score: ${player.getStats.score}`;
-	const levelElement = document.createElement('p');
-	levelElement.style.color = 'black';
-	levelElement.textContent = `Level: ${player.getStats.level}`;
-	const damageElement = document.createElement('p');
-	damageElement.style.color = 'black';
-	damageElement.textContent = `Damage: ${player.getStats.damage}`;
-	const speedElement = document.createElement('p');
-	speedElement.style.color = 'black';
-	speedElement.textContent = `Speed: ${player.getStats.speed}`;
-	// Append stats to container
-	statsContainer.appendChild(scoreElement);
-	statsContainer.appendChild(levelElement);
-	statsContainer.appendChild(damageElement);
-	statsContainer.appendChild(speedElement);
-}
-
-function drawMap() {
-    for (let y = 0; y < defaultMap.arenaMap.length; y++) {
-        for (let x = 0; x < defaultMap.arenaMap[y].length; x++) {
-            
-            // wall detected
-            if (defaultMap.arenaMap[y][x] === 1) {
-                // wall color
-                context.fillStyle = '#a06340'; 
-            
-			} else if (defaultMap.arenaMap[y][x] === 2) {
-				// water color
-                context.fillStyle = '#0887b8'; 
-
-			}else if (defaultMap.arenaMap[y][x] === 3) {
-				// green color
-                context.fillStyle = '#2a862d'; 
-
-            } else { //value is 0
-				// path color
-                context.fillStyle = '#e9cf9e'; 
-			}
-			context.fillRect(
-				x * defaultMap.TILE_SIZE, 
-				y * defaultMap.TILE_SIZE, 
-				defaultMap.TILE_SIZE, 
-				defaultMap.TILE_SIZE
-			);
-        }
-    }
-}
-
 export function main() {
 	requestAnimationFrame(render);
 	console.log('Game started');
@@ -220,21 +160,6 @@ const enemy1 = new Enemy({
 	level: 1,
 	speed: 10,
 });
-
-function displayEnemy(enemy: Enemy) {
-	const enemySprite = new Image();
-	enemySprite.src = enemy.spriteSource;
-
-	if (enemySprite.complete) {
-		context.drawImage(
-			enemySprite,
-			enemy.posX,
-			enemy.posY,
-			enemy.width,
-			enemy.height
-		);
-	}
-}
 
 enemies.push(enemy1);
 displayEnemy(enemy1);

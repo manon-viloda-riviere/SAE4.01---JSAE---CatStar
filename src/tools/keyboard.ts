@@ -37,3 +37,4 @@ document.addEventListener('keyup', e => {
 		keys[e.key as keyof typeof keys] = false;
 	}
 });
+
