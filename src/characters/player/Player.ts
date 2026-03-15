@@ -2,7 +2,7 @@ import { Character } from '../character.ts';
 import { defaultStats, type Stats } from '../type.ts';
 
 //need to change the default sprite source by the upview.png image for the mouse deplacement
-const defaultPlayerSpriteSource = '../images/sprites/default/front.png';
+const defaultPlayerSpriteSource = '../images/sprites/default/upView.png';
 
 export class Player extends Character {
 	static counter: number = 0;

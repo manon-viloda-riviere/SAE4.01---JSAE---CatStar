@@ -42,11 +42,13 @@ function updateGame() {
 		dy += player.getStats.speed;
 	}
 
+	if (dx !== 0 || dy !== 0) {
+		player.angle = Math.atan2(dy, dx);
+	}
+
 	//adding deplacement to avatar
 	player.posX += dx;
 	player.posY += dy;
-	//using the correct sprite
-	// player.changeSprite(chooseSprite(dy, dx, defaultSprites));
 
 	// move enemies
 	for (const enemy of enemies) {
@@ -61,8 +63,24 @@ function render() {
 	context.clearRect(0, 0, canvas.width, canvas.height);
 
 	if (sprite.complete) {
-		context.drawImage(sprite, player.posX, player.posY);
+		context.save();
+		
+		context.translate(
+			player.posX + sprite.width / 2, 
+			player.posY + sprite.height / 2
+		);
+		
+		context.rotate(player.angle + Math.PI / 2); //ajout de 90 degré (Math.PI / 2) car par défaut l'image est tournée vers le haut
+		
+		context.drawImage(
+			sprite, 
+			-sprite.width / 2, 
+			-sprite.height / 2
+		);
+		
+		context.restore();
 	}
+	
 	// Display enemies
 	for (const enemy of enemies) {
 		displayEnemy(enemy);
