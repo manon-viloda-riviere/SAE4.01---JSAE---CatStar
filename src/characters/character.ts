@@ -16,8 +16,8 @@ export class Character {
 		this.spriteSource = sprite;
 		this.width = width;
 		this.height = height;
-		this.posX = 0;
-		this.posY = 0;
+		this.posX = 50;
+		this.posY = 30;
 		this.angle = 0;
 	}
 
