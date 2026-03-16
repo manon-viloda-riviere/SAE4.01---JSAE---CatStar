@@ -23,21 +23,22 @@ export function drawMap() {
 			const tileY = y * defaultMap.TILE_SIZE;
 			const size = defaultMap.TILE_SIZE;
 
-			// wall detected
-			if (defaultMap.arenaMap[y][x] === TILE_TYPES.WALL) {
-				// wall color
-				context.fillStyle = '#a06340';
-			} else if (defaultMap.arenaMap[y][x] === TILE_TYPES.WATER) {
-				// water color
-				context.fillStyle = '#0887b8';
-			} else if (defaultMap.arenaMap[y][x] === TILE_TYPES.GRASS) {
-				// green color
-				context.fillStyle = '#2a862d';
-			} else {
-				//value is PATH
-				// path color
-				context.fillStyle = '#e9cf9e';
+			let color: string;
+
+			switch (defaultMap.arenaMap[y][x]) {
+				case TILE_TYPES.WALL:
+					color = '#a06340';
+					break;
+				case TILE_TYPES.WATER:
+					color = '#0887b8';
+					break;
+				case TILE_TYPES.GRASS:
+					color = '#2a862d';
+					break;
+				default: //path
+					color = '#e9cf9e';
 			}
+			context.fillStyle = color;
 			context.fillRect(tileX, tileY, size, size);
 		}
 	}
