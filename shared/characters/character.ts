@@ -1,4 +1,4 @@
-import { type Stats } from './type';
+import { type Stats } from './type.ts';
 
 export class Character {
 	//maybe making some attributes privates

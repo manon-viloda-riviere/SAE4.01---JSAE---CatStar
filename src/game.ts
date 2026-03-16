@@ -1,8 +1,11 @@
 import { isUp, isDown, isLeft, isRight } from './tools/keyboard';
-import { Player } from './characters/player/Player';
-import { Enemy, displayEnemy } from './characters/entity/enemy/enemy';
-import { defaultMap , drawMap} from './map';
+import { Player } from '../shared/characters/player/Player';
+import { Enemy } from '../shared/entity/enemy/enemy';
+import { drawMap } from './map';
+
 import { checkMapCollision, displayStats } from './tools/utils';
+import { displayEnemy } from './characters/entity/enemy';
+import { defaultMap } from '../shared/map';
 
 // Canvas settings
 const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
@@ -20,7 +23,7 @@ function resampleCanvas() {
 let mouseX = 0;
 let mouseY = 0;
 
-canvas.addEventListener('mousemove', (event) => {
+canvas.addEventListener('mousemove', event => {
 	const rect = canvas.getBoundingClientRect();
 	//mouse position from the top left corner
 	mouseX = event.clientX - rect.left;
@@ -62,10 +65,26 @@ function updateGameKeyboard() {
 	}
 
 	//adding deplacement to avatar
-	if (!checkMapCollision(player.posX+dx, player.posY, player.width, player.height, defaultMap)) {
+	if (
+		!checkMapCollision(
+			player.posX + dx,
+			player.posY,
+			player.width,
+			player.height,
+			defaultMap
+		)
+	) {
 		player.posX += dx;
 	}
-	if (!checkMapCollision(player.posX, player.posY+dy, player.width, player.height, defaultMap)) {
+	if (
+		!checkMapCollision(
+			player.posX,
+			player.posY + dy,
+			player.width,
+			player.height,
+			defaultMap
+		)
+	) {
 		player.posY += dy;
 	}
 
@@ -76,7 +95,6 @@ function updateGameKeyboard() {
 }
 
 function updateGameMouse() {
-
 	//player center
 	const playerCenterX = player.posX + player.width / 2;
 	const playerCenterY = player.posY + player.height / 2;
@@ -87,16 +105,31 @@ function updateGameMouse() {
 	const distance = Math.hypot(dx, dy);
 
 	if (distance > player.getStats.speed) {
-
 		player.angle = Math.atan2(dy, dx);
 
-			const speedX = Math.cos(player.angle) * player.getStats.speed;
-			const speedY = Math.sin(player.angle) * player.getStats.speed;
-	
-		if (!checkMapCollision(player.posX + speedX, player.posY, player.width, player.height, defaultMap)) {
+		const speedX = Math.cos(player.angle) * player.getStats.speed;
+		const speedY = Math.sin(player.angle) * player.getStats.speed;
+
+		if (
+			!checkMapCollision(
+				player.posX + speedX,
+				player.posY,
+				player.width,
+				player.height,
+				defaultMap
+			)
+		) {
 			player.posX += speedX;
 		}
-		if (!checkMapCollision(player.posX, player.posY + speedY, player.width, player.height, defaultMap)) {
+		if (
+			!checkMapCollision(
+				player.posX,
+				player.posY + speedY,
+				player.width,
+				player.height,
+				defaultMap
+			)
+		) {
 			player.posY += speedY;
 		}
 	}
@@ -118,25 +151,25 @@ function render() {
 
 	if (sprite.complete) {
 		context.save();
-		
+
 		context.translate(
-			player.posX + player.width / 2, 
+			player.posX + player.width / 2,
 			player.posY + player.height / 2
 		);
-		
+
 		context.rotate(player.angle + Math.PI / 2); //ajout de 90 degré (Math.PI / 2) car par défaut l'image est tournée vers le haut
-		
+
 		context.drawImage(
-			sprite, 
-			-player.width / 2, 
+			sprite,
+			-player.width / 2,
 			-player.height / 2,
 			player.width,
 			player.height
 		);
-		
+
 		context.restore();
 	}
-	
+
 	// Display enemies
 	for (const enemy of enemies) {
 		displayEnemy(enemy);

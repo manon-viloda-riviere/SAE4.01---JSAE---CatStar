@@ -2,8 +2,8 @@ import { Character } from '../../character.ts';
 import { Player } from '../../player/Player.ts';
 import type { Stats } from '../../type.ts';
 import type { Entity } from '../entity.ts';
-import { checkMapCollision } from '../../../tools/utils.ts';
-import { defaultMap } from '../../../map.ts';
+import { checkMapCollision } from '../../../../src/tools/utils.ts';
+import { defaultMap } from '../../../../shared/map.ts';
 
 const defaultEnemySource = '../images/sprites/default/back.png';
 /**
@@ -11,7 +11,7 @@ const defaultEnemySource = '../images/sprites/default/back.png';
  */
 export class Enemy extends Character implements Entity {
 	static counter: number = 0;
-	private id: number;
+	id: number;
 	posX: number;
 	posY: number;
 	private moveTick: number = 0;
@@ -45,10 +45,26 @@ export class Enemy extends Character implements Entity {
 		}
 		const speedX = Math.cos(this.moveAngle) * this.stats.speed * 0.5;
 		const speedY = Math.sin(this.moveAngle) * this.stats.speed * 0.5;
-		if (!checkMapCollision (this.posX + speedX, this.posY, this.width, this.height, defaultMap)) {
+		if (
+			!checkMapCollision(
+				this.posX + speedX,
+				this.posY,
+				this.width,
+				this.height,
+				defaultMap
+			)
+		) {
 			this.posX += speedX;
 		}
-		if (!checkMapCollision (this.posX, this.posY + speedY, this.width, this.height, defaultMap)) {
+		if (
+			!checkMapCollision(
+				this.posX,
+				this.posY + speedY,
+				this.width,
+				this.height,
+				defaultMap
+			)
+		) {
 			this.posY += speedY;
 		}
 		console.log(this.moveAngle);
@@ -56,24 +72,5 @@ export class Enemy extends Character implements Entity {
 		// keep enemy in canvas
 		this.posX = Math.max(0, Math.min(this.posX, canvasWidth - this.width));
 		this.posY = Math.max(0, Math.min(this.posY, canvasHeight - this.height));
-	}
-	
-}
-
-const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
-	context = canvas.getContext('2d')!;
-
-export function displayEnemy(enemy: Enemy) {
-	const enemySprite = new Image();
-	enemySprite.src = enemy.spriteSource;
-
-	if (enemySprite.complete) {
-		context.drawImage(
-			enemySprite,
-			enemy.posX,
-			enemy.posY,
-			enemy.width,
-			enemy.height
-		);
 	}
 }
