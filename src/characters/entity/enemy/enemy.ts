@@ -2,6 +2,8 @@ import { Character } from '../../character.ts';
 import { Player } from '../../player/Player.ts';
 import type { Stats } from '../../type.ts';
 import type { Entity } from '../entity.ts';
+import { checkMapCollision } from '../../../tools/utils.ts';
+import { defaultMap } from '../../../map.ts';
 
 const defaultEnemySource = '../images/sprites/default/back.png';
 /**
@@ -24,6 +26,7 @@ export class Enemy extends Character implements Entity {
 		super(stats, spriteSource, width, height);
 		this.id = Enemy.counter++;
 
+		//pour l'instant, l'ennemy peut apparaitre dans un mur
 		this.posX = Math.random() * 500;
 		this.posY = Math.random() * 500;
 	}
@@ -40,12 +43,37 @@ export class Enemy extends Character implements Entity {
 		if (this.moveTick % 60 === 0) {
 			this.moveAngle = Math.random() * 2 * Math.PI;
 		}
-		this.posX += Math.cos(this.moveAngle) * this.stats.speed * 0.5;
-		this.posY += Math.sin(this.moveAngle) * this.stats.speed * 0.5;
+		const speedX = Math.cos(this.moveAngle) * this.stats.speed * 0.5;
+		const speedY = Math.sin(this.moveAngle) * this.stats.speed * 0.5;
+		if (!checkMapCollision (this.posX + speedX, this.posY, this.width, this.height, defaultMap)) {
+			this.posX += speedX;
+		}
+		if (!checkMapCollision (this.posX, this.posY + speedY, this.width, this.height, defaultMap)) {
+			this.posY += speedY;
+		}
 		console.log(this.moveAngle);
 
 		// keep enemy in canvas
 		this.posX = Math.max(0, Math.min(this.posX, canvasWidth - this.width));
 		this.posY = Math.max(0, Math.min(this.posY, canvasHeight - this.height));
+	}
+	
+}
+
+const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
+	context = canvas.getContext('2d')!;
+
+export function displayEnemy(enemy: Enemy) {
+	const enemySprite = new Image();
+	enemySprite.src = enemy.spriteSource;
+
+	if (enemySprite.complete) {
+		context.drawImage(
+			enemySprite,
+			enemy.posX,
+			enemy.posY,
+			enemy.width,
+			enemy.height
+		);
 	}
 }

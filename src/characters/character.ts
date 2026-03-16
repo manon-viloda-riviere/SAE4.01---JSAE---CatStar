@@ -9,14 +9,16 @@ export class Character {
 	height: number;
 	posX: number;
 	posY: number;
+	angle: number;
 
 	constructor(stats: Stats, sprite: string, width: number, height: number) {
 		this.stats = stats;
 		this.spriteSource = sprite;
 		this.width = width;
 		this.height = height;
-		this.posX = 0;
-		this.posY = 0;
+		this.posX = 50;
+		this.posY = 30;
+		this.angle = 0;
 	}
 
 	takeDamage(damage: number) {
