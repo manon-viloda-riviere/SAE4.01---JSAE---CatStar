@@ -1,8 +1,8 @@
 import { log } from 'console';
 import http from 'http';
 import { Server as IOServer } from 'socket.io';
-import { Enemy } from '../src/characters/entity/enemy/enemy.ts';
-import { Player } from '../src/characters/player/Player.ts';
+import { Enemy } from '../shared/characters/entity/enemy/enemy.ts';
+import { Player } from '../shared/characters/player/Player.ts';
 import { Game } from './Game.ts';
 import type { SharedSocketElements } from '../shared/types';
 const PORT = process.env.PORT || '8080';

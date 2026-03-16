@@ -20,7 +20,12 @@
 		"noUnusedParameters": true,
 		//"erasableSyntaxOnly": true,
 		"noFallthroughCasesInSwitch": true,
-		"noUncheckedSideEffectImports": true
+		"noUncheckedSideEffectImports": true,
+
+		// ca work une fois sur 50 jsp pourquoi
+		"paths": {
+			"@/*": ["./*"]
+		}
 	},
 
 	"include": ["server", "shared", "src"]
