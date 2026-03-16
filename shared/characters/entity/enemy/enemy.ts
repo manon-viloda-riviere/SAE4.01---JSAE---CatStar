@@ -14,9 +14,9 @@ export class Enemy extends Character implements Entity {
 	id: number;
 	posX: number;
 	posY: number;
-	private moveTick: number = 0;
+	moveTick: number = 0;
 	// angle de mouv
-	private moveAngle: number = Math.random();
+	moveAngle: number = Math.random();
 	constructor(
 		stats: Stats,
 		spriteSource: string = defaultEnemySource,
@@ -67,7 +67,7 @@ export class Enemy extends Character implements Entity {
 		) {
 			this.posY += speedY;
 		}
-		console.log(this.moveAngle);
+		// console.log(this.moveAngle);
 
 		// keep enemy in canvas
 		this.posX = Math.max(0, Math.min(this.posX, canvasWidth - this.width));

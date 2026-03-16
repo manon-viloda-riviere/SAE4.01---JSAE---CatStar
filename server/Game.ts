@@ -1,6 +1,8 @@
 import { Player } from '../shared/characters/player/Player.ts';
 import { Enemy } from '../shared/characters/entity/enemy/enemy.ts';
-
+/**
+ * @deprecated use map instead
+ */
 export class Game {
 	players: Player[];
 	enemies: Enemy[];

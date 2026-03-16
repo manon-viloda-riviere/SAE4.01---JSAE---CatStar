@@ -6,6 +6,12 @@ import { drawMap } from './map';
 import { checkMapCollision, displayStats } from './tools/utils';
 import { displayEnemy } from './characters/entity/enemy';
 import { defaultMap } from '../shared/map';
+import { io } from 'socket.io-client';
+import type { SharedSocketElements } from '@/shared/types';
+//
+const socket = io('http://localhost:8080', {
+	autoConnect: true,
+});
 
 // Canvas settings
 const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
@@ -143,7 +149,7 @@ function updateGameMouse() {
 // change to updateGameMouse or updateGameKeyboard depending on how you want to move the avatar in game
 setInterval(updateGameKeyboard, 1000 / 60);
 
-function render() {
+function render(enemies: Enemy[]) {
 	// clearing all the canvas
 	context.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -170,16 +176,16 @@ function render() {
 		context.restore();
 	}
 
-	// Display enemies
+	// // Display enemies
 	for (const enemy of enemies) {
 		displayEnemy(enemy);
 	}
 
-	requestAnimationFrame(render);
+	requestAnimationFrame(_ => render(enemies));
 }
 
 export function main() {
-	requestAnimationFrame(render);
+	// requestAnimationFrame(render);
 	console.log('Game started');
 	// init game score etc
 	displayStats(player);
@@ -195,4 +201,8 @@ const enemy1 = new Enemy({
 });
 
 enemies.push(enemy1);
-displayEnemy(enemy1);
+// displayEnemy(enemy1);
+socket.on('game', (game: SharedSocketElements) => {
+	console.log(game);
+	render(game.enemies);
+});

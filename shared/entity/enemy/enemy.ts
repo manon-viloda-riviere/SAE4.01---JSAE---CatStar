@@ -11,12 +11,12 @@ const defaultEnemySource = '../images/sprites/default/back.png';
  */
 export class Enemy extends Character implements Entity {
 	static counter: number = 0;
-	private id: number;
+	id: number;
 	posX: number;
 	posY: number;
-	private moveTick: number = 0;
+	moveTick: number = 0;
 	// angle de mouv
-	private moveAngle: number = Math.random();
+	moveAngle: number = Math.random();
 	constructor(
 		stats: Stats,
 		spriteSource: string = defaultEnemySource,

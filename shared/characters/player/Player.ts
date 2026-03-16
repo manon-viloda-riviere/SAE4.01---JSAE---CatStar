@@ -6,8 +6,8 @@ const defaultPlayerSpriteSource = '../images/sprites/default/upView.png';
 
 export class Player extends Character {
 	static counter: number = 0;
-	private id: number;
-	private pseudo: string;
+	id: number;
+	pseudo: string;
 
 	constructor(pseudo: string) {
 		super(defaultStats, defaultPlayerSpriteSource, 40, 80);
