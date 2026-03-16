@@ -1,5 +1,5 @@
-import type { Player } from '../player/Player';
-import type { Stats } from '../type';
+import type { Player } from '../../../shared/characters/player/Player';
+import type { Stats } from '../../../shared/characters/type';
 
 export interface Entity {
 	stats: Stats;
