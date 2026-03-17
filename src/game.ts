@@ -7,8 +7,8 @@ import { checkMapCollision, displayStats } from './tools/utils';
 import { displayEnemy } from './characters/entity/enemy';
 import { defaultMap } from '../shared/map';
 import { io } from 'socket.io-client';
-import type { SharedSocketElements } from '@/shared/types';
-//
+import type { SharedSocketElements, MoveEvent } from '@/shared/types';
+
 const socket = io('http://localhost:8080', {
 	autoConnect: true,
 });
@@ -31,35 +31,39 @@ let mouseY = 0;
 
 canvas.addEventListener('mousemove', event => {
 	const rect = canvas.getBoundingClientRect();
-	//mouse position from the top left corner
 	mouseX = event.clientX - rect.left;
 	mouseY = event.clientY - rect.top;
 });
 
-//endregion
+// Game state received from server
+let serverEnemies: Enemy[] = [];
+let serverPlayers: Player[] = [];
 
-// Avatar region
-
-const enemies: Enemy[] = [];
+// Local player (for input + client-side prediction)
 const player: Player = new Player('test');
+let localPlayerId: number = player.getId;
 
-// endregion
 const sprite = new Image();
 sprite.src = player.getSprite();
 
+function sendMoveEvent(angle: number) {
+	const moveEvent: MoveEvent = {
+		directionAngle: angle,
+		player: player,
+	};
+	socket.emit('move', moveEvent);
+}
+
 function updateGameKeyboard() {
-	//keyboard action
 	let dx = 0;
 	let dy = 0;
 
-	// horizontal
 	if (isRight() && player.posX + player.width < canvas.width) {
 		dx += player.getStats.speed;
 	} else if (isLeft() && player.posX > 0) {
 		dx -= player.getStats.speed;
 	}
 
-	// vertical
 	if (isUp() && player.posY > 0) {
 		dy -= player.getStats.speed;
 	} else if (isDown() && player.posY + player.height < canvas.height) {
@@ -68,9 +72,10 @@ function updateGameKeyboard() {
 
 	if (dx !== 0 || dy !== 0) {
 		player.angle = Math.atan2(dy, dx);
+		sendMoveEvent(player.angle);
 	}
 
-	//adding deplacement to avatar
+	// Client-side prediction for smooth local movement
 	if (
 		!checkMapCollision(
 			player.posX + dx,
@@ -93,25 +98,19 @@ function updateGameKeyboard() {
 	) {
 		player.posY += dy;
 	}
-
-	// move enemies
-	for (const enemy of enemies) {
-		enemy.randomMove(canvas.width, canvas.height);
-	}
 }
 
 function updateGameMouse() {
-	//player center
 	const playerCenterX = player.posX + player.width / 2;
 	const playerCenterY = player.posY + player.height / 2;
 
-	//player distance from the mouse cursor
 	const dx = mouseX - playerCenterX;
 	const dy = mouseY - playerCenterY;
 	const distance = Math.hypot(dx, dy);
 
 	if (distance > player.getStats.speed) {
 		player.angle = Math.atan2(dy, dx);
+		sendMoveEvent(player.angle);
 
 		const speedX = Math.cos(player.angle) * player.getStats.speed;
 		const speedY = Math.sin(player.angle) * player.getStats.speed;
@@ -139,32 +138,55 @@ function updateGameMouse() {
 			player.posY += speedY;
 		}
 	}
+}
 
-	// move enemies
-	for (const enemy of enemies) {
-		enemy.randomMove(canvas.width, canvas.height);
+// change to updateGameMouse or updateGameKeyboard
+setInterval(updateGameMouse, 1000 / 60);
+
+// Sprite cache to avoid creating new Image objects every frame
+const spriteCache = new Map<string, HTMLImageElement>();
+
+function getCachedSprite(src: string): HTMLImageElement {
+	let img = spriteCache.get(src);
+	if (!img) {
+		img = new Image();
+		img.src = src;
+		spriteCache.set(src, img);
+	}
+	return img;
+}
+
+function renderPlayer(p: Player) {
+	// p is a plain JSON object from server, use .spriteSource directly
+	const playerSprite = getCachedSprite(p.spriteSource);
+	if (playerSprite.complete) {
+		context.save();
+		context.translate(p.posX + p.width / 2, p.posY + p.height / 2);
+		context.rotate(p.angle + Math.PI / 2);
+		context.drawImage(
+			playerSprite,
+			-p.width / 2,
+			-p.height / 2,
+			p.width,
+			p.height
+		);
+		context.restore();
 	}
 }
 
-// change to updateGameMouse or updateGameKeyboard depending on how you want to move the avatar in game
-setInterval(updateGameKeyboard, 1000 / 60);
-
-function render(enemies: Enemy[]) {
-	// clearing all the canvas
+function render() {
 	context.clearRect(0, 0, canvas.width, canvas.height);
 
 	drawMap();
 
+	// Render local player
 	if (sprite.complete) {
 		context.save();
-
 		context.translate(
 			player.posX + player.width / 2,
 			player.posY + player.height / 2
 		);
-
-		context.rotate(player.angle + Math.PI / 2); //ajout de 90 degré (Math.PI / 2) car par défaut l'image est tournée vers le haut
-
+		context.rotate(player.angle + Math.PI / 2);
 		context.drawImage(
 			sprite,
 			-player.width / 2,
@@ -172,37 +194,45 @@ function render(enemies: Enemy[]) {
 			player.width,
 			player.height
 		);
-
 		context.restore();
 	}
 
-	// // Display enemies
-	for (const enemy of enemies) {
+	// Render all other connected players from server
+	for (const p of serverPlayers) {
+		if (p.id !== localPlayerId) {
+			renderPlayer(p);
+		}
+	}
+
+	// Render enemies from server
+	for (const enemy of serverEnemies) {
 		displayEnemy(enemy);
 	}
 
-	requestAnimationFrame(_ => render(enemies));
+	requestAnimationFrame(render);
 }
 
 export function main() {
-	// requestAnimationFrame(render);
 	console.log('Game started');
-	// init game score etc
 	displayStats(player);
 }
 
-// dummy enemy for testing
-const enemy1 = new Enemy({
-	health: 100,
-	damage: 10,
-	score: 50,
-	level: 1,
-	speed: 10,
+// Receive the player id assigned by the server
+socket.on('assignPlayer', (data: { playerId: number }) => {
+	localPlayerId = data.playerId;
+	player.id = data.playerId;
+	console.log('Assigned player id:', localPlayerId);
 });
 
-enemies.push(enemy1);
-// displayEnemy(enemy1);
+// Listen for game state updates from the server
 socket.on('game', (game: SharedSocketElements) => {
-	console.log(game);
-	render(game.enemies);
+	serverEnemies = game.enemies;
+	serverPlayers = game.players;
+	displayStats(player);
+});
+
+// Start render loop once connected
+socket.on('connect', () => {
+	console.log('Connected to server');
+	requestAnimationFrame(render);
 });

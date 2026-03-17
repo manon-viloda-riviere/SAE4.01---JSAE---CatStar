@@ -3,9 +3,15 @@ import { Enemy } from '../../../shared/entity/enemy/enemy';
 const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
 	context = canvas.getContext('2d')!;
 
+const enemySpriteCache = new Map<string, HTMLImageElement>();
+
 export function displayEnemy(enemy: Enemy) {
-	const enemySprite = new Image();
-	enemySprite.src = enemy.spriteSource;
+	let enemySprite = enemySpriteCache.get(enemy.spriteSource);
+	if (!enemySprite) {
+		enemySprite = new Image();
+		enemySprite.src = enemy.spriteSource;
+		enemySpriteCache.set(enemy.spriteSource, enemySprite);
+	}
 
 	if (enemySprite.complete) {
 		context.drawImage(
