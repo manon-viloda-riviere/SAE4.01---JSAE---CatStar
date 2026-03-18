@@ -3,7 +3,6 @@ import http from 'http';
 import { Server as IOServer } from 'socket.io';
 import { Enemy } from '../shared/characters/entity/enemy/enemy.ts';
 import { Player } from '../shared/characters/player/Player.ts';
-import { Game } from './Game.ts';
 import type { MoveEvent, SharedSocketElements } from '../shared/types.ts';
 import { defaultMap } from '../shared/map.ts';
 const PORT = process.env.PORT || '8080';
@@ -20,7 +19,6 @@ const enemy1 = new Enemy({
 	speed: 10,
 });
 enemies.push(enemy1);
-const game = new Game(players, enemies);
 const map = defaultMap;
 const httpServer = http.createServer((_req, res) => {
 	res.statusCode = 200;
@@ -32,8 +30,8 @@ const io = new IOServer(httpServer, { cors: { origin: true } });
 
 //  move enemies and send game state to clients
 const gameData: SharedSocketElements = {
-	enemies: game.enemies,
-	players: game.players,
+	enemies: enemies,
+	players: players,
 	map,
 };
 // 60s
