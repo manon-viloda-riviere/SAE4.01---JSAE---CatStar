@@ -30,4 +30,7 @@ export class Character {
 	health(health: number) {
 		this.stats.health += health;
 	}
+	move(angle: number){
+		
+	}
 }
