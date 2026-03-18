@@ -38,8 +38,7 @@ canvas.addEventListener('mousemove', event => {
 // Game state received from server
 let serverEnemies: Enemy[] = [];
 let serverPlayers: Player[] = [];
-
-// Local player (for input + client-side prediction)
+// todo: ask for name
 const player: Player = new Player('test');
 let localPlayerId: number = player.getId;
 
@@ -75,7 +74,6 @@ function updateGameKeyboard() {
 		sendMoveEvent(player.angle);
 	}
 
-	// Client-side prediction for smooth local movement
 	if (
 		!checkMapCollision(
 			player.posX + dx,
@@ -157,11 +155,11 @@ function getCachedSprite(src: string): HTMLImageElement {
 }
 
 function renderPlayer(p: Player) {
-	// p is a plain JSON object from server, use .spriteSource directly
 	const playerSprite = getCachedSprite(p.spriteSource);
 	if (playerSprite.complete) {
 		context.save();
 		context.translate(p.posX + p.width / 2, p.posY + p.height / 2);
+		// rotate to rigth + angle
 		context.rotate(p.angle + Math.PI / 2);
 		context.drawImage(
 			playerSprite,
