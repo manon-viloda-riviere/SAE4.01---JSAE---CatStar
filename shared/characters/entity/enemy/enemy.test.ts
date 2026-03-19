@@ -1,9 +1,9 @@
 // test for player class
 import { beforeEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { Enemy } from './enemy';
-import type { Stats } from '../../type';
-import { Player } from '../../player/Player';
+import { Enemy } from './enemy.ts';
+import type { Stats } from '../../type.ts';
+import { Player } from '../../player/Player.ts';
 
 describe('Enemy object', () => {
 	const player = new Player('test');

@@ -2,7 +2,7 @@
 import { beforeEach, describe, it } from 'node:test';
 import { Player } from './Player.ts';
 import assert from 'node:assert/strict';
-import { defaultStats } from '../type';
+import { defaultStats } from '../type.ts';
 
 describe('Player class', () => {
 	let player: Player;
