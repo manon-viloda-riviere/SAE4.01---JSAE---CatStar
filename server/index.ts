@@ -4,7 +4,7 @@ import { Server as IOServer } from 'socket.io';
 import { Enemy } from '../shared/characters/entity/enemy/enemy.ts';
 import { Player } from '../shared/characters/player/Player.ts';
 import type { MoveEvent, SharedSocketElements } from '../shared/types.ts';
-import { defaultMap } from '../shared/map.ts';
+import { defaultMap, checkMapCollision } from '../shared/map.ts';
 const PORT = process.env.PORT || '8080';
 
 const enemies: Enemy[] = [];
@@ -38,10 +38,9 @@ const gameData: SharedSocketElements = {
 setInterval(() => {
 	enemies.forEach(e => {
 		if (players.length <= 0) {
-			console.log('no players');
+			e.randomMove(3000, 3000);
 			return;
 		}
-		console.log(players);
 		e.moveToPlayer(players[0], 3000, 3000);
 	});
 	io.emit('game', gameData);
@@ -70,8 +69,36 @@ io.on('connection', socket => {
 			console.log('cannot find user');
 			return;
 		}
-		// TODO: calculate canvas width/height
-		currentPlayer.move(moveEvent.directionAngle, 3000, 3000);
+		// update player && check colesion map
+		const speedX =
+			Math.cos(moveEvent.directionAngle) * currentPlayer.getStats.speed * 0.5;
+		const speedY =
+			Math.sin(moveEvent.directionAngle) * currentPlayer.getStats.speed * 0.5;
+
+		if (
+			!checkMapCollision(
+				currentPlayer.posX + speedX,
+				currentPlayer.posY,
+				currentPlayer.width,
+				currentPlayer.height,
+				map
+			)
+		) {
+			currentPlayer.posX += speedX;
+		}
+		if (
+			!checkMapCollision(
+				currentPlayer.posX,
+				currentPlayer.posY + speedY,
+				currentPlayer.width,
+				currentPlayer.height,
+				map
+			)
+		) {
+			currentPlayer.posY += speedY;
+		}
+		currentPlayer.angle = moveEvent.directionAngle;
+
 		// when player move, send new game state to all clients
 		io.emit('game', gameData);
 	});

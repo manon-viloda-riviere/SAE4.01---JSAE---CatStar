@@ -1,9 +1,9 @@
 import type { Stats } from '../../../shared/characters/type.ts';
 import { Character } from '../../../shared/characters/character.ts';
 import { Player } from '../../../shared/characters/player/Player.ts';
-import type { Entity } from '../entity.ts';
 import { checkMapCollision } from '../../../src/tools/utils.ts';
 import { defaultMap } from '../../../shared/map.ts';
+import type { Entity } from '../../characters/entity/entity.ts';
 
 const defaultEnemySource = '../images/sprites/default/back.png';
 /**

@@ -76,21 +76,6 @@ export class Enemy extends Character implements Entity {
 		const dx = player.posX - this.posX;
 		const dy = player.posY - this.posY;
 		const directionAngle = Math.atan2(dy, dx);
-		console.log('player x ET Y ' + player.posX + ' ' + player.posY);
-		// TODO: use this.move when other part is good
-		// this.move(directionAngle, canvasWidth, canvasHeight);
-
-		const speedX = Math.cos(directionAngle) * this.stats.speed * 0.5;
-		const speedY = Math.sin(directionAngle) * this.stats.speed * 0.5;
-		this.posX += speedX;
-		this.posY += speedY;
-		console.log('new pos ' + this.posY);
-		console.log('angle ' + directionAngle);
-
-		console.log('new pos X' + this.posX);
-
-		// keep in canvas
-		this.posX = Math.max(0, Math.min(this.posX, canvasWidth - this.width));
-		this.posY = Math.max(0, Math.min(this.posY, canvasHeight - this.height));
+		this.move(directionAngle, canvasWidth, canvasHeight);
 	}
 }
