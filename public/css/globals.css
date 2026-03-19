@@ -8,10 +8,16 @@
     --ardoise-field: ;
     --warm-paws: ;
 	--light-green: #5CB276;
+	--bg-image: url('../images/bg-high_quality.jpg'); 
 }
 
 body {
     background-color: var(--contric-blue);
+	background-image: var(--bg-image);
+	background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
     color: white;
 }
 
@@ -64,4 +70,12 @@ form button.submitButton {
 .mainMenuImage:hover {
 	transform: scale(1.1);
 	transition-duration: 0.3s;
+}
+
+canvas {
+	background-color: white;
+}
+
+*{
+	box-sizing: border-box;
 }
