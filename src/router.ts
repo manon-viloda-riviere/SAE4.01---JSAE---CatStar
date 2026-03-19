@@ -74,7 +74,7 @@ type Route = {
 const defaultRoute: Route = {
 	file_path: '/views/main.html',
 	path: '/',
-	navigatorButtonClass: ['.mainMenuImage'],
+	navigatorButtonClass: ['.mainMenuImage', '.mainMenuPage'],
 };
 
 const secondPage: Route = {
@@ -104,8 +104,15 @@ const niveauPage: Route = {
 	path: '/niveau',
 	navigatorButtonClass: ['.parameterButton '],
 };
+
+const endingGamePage: Route = {
+	file_path: '/views/endingGamePage.html',
+	path: '/endingGamePage',
+	navigatorButtonClass: [''],
+};
+
 // need to push all page to route for navigate
-const routes: Route[] = [defaultRoute, secondPage, gameRoute, creditsPage,niveauPage];
+const routes: Route[] = [defaultRoute, secondPage, gameRoute, creditsPage,niveauPage, endingGamePage];
 export const router = new Router(
 	defaultRoute,
 	routes,
