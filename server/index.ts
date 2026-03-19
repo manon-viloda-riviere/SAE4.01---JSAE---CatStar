@@ -16,7 +16,7 @@ const enemy1 = new Enemy({
 	damage: 10,
 	score: 50,
 	level: 1,
-	speed: 10,
+	speed: 1,
 });
 enemies.push(enemy1);
 const map = defaultMap;
@@ -37,7 +37,12 @@ const gameData: SharedSocketElements = {
 // 60s
 setInterval(() => {
 	enemies.forEach(e => {
-		e.randomMove(500, 500);
+		if (players.length <= 0) {
+			console.log('no players');
+			return;
+		}
+		console.log(players);
+		e.moveToPlayer(players[0], 3000, 3000);
 	});
 	io.emit('game', gameData);
 }, 1000 / 60);
@@ -62,9 +67,11 @@ io.on('connection', socket => {
 		const currentPlayer = players.find(e => e.getId == moveEvent.player.id);
 		// no p found
 		if (!currentPlayer) {
+			console.log('cannot find user');
 			return;
 		}
-		currentPlayer.move(moveEvent.directionAngle);
+		// TODO: calculate canvas width/height
+		currentPlayer.move(moveEvent.directionAngle, 3000, 3000);
 		// when player move, send new game state to all clients
 		io.emit('game', gameData);
 	});
