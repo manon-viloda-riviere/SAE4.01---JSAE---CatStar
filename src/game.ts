@@ -39,7 +39,7 @@ let serverEnemies: Enemy[] = [];
 let serverPlayers: Player[] = [];
 // todo: ask for name
 const player: Player = new Player('test');
-let localPlayerId: number = player.getId;
+let localPlayerId: number = player.id;
 
 const sprite = new Image();
 sprite.src = player.getSprite();
@@ -67,6 +67,8 @@ function updateGameKeyboard() {
 		sendMoveEvent(player.angle);
 	}
 }
+// just for build
+console.log(updateGameKeyboard);
 
 function updateGameMouse() {
 	const playerCenterX = player.posX + player.width / 2;
@@ -76,7 +78,7 @@ function updateGameMouse() {
 	const dy = mouseY - playerCenterY;
 	const distance = Math.hypot(dx, dy);
 
-	if (distance > player.getStats.speed) {
+	if (distance > player.stats.speed) {
 		player.angle = Math.atan2(dy, dx);
 		sendMoveEvent(player.angle);
 	}

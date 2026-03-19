@@ -1,14 +1,18 @@
 import { Player } from '../shared/characters/player/Player.ts';
 import { Enemy } from '../shared/characters/entity/enemy/enemy.ts';
+import { checkMapCollision, type Map } from '../shared/map.ts';
+import type { SharedSocketElements } from '@/shared/types.ts';
 /**
  * @deprecated use map instead
  */
 export class Game {
 	players: Player[];
 	enemies: Enemy[];
-	constructor(players: Player[], enemys: Enemy[]) {
+	map: Map;
+	constructor(players: Player[], enemys: Enemy[], map: Map) {
 		this.enemies = enemys;
 		this.players = players;
+		this.map = map;
 	}
 	/**
 	 *
@@ -27,6 +31,48 @@ export class Game {
 	 *
 	 */
 	movePlayer(player: Player, directionAngle: number) {
-		throw new Error('must be implimented');
+		const currentPlayer = this.players.find(e => e.id === player.id);
+		// no p found
+		if (!currentPlayer) {
+			console.log('cannot find user');
+			return;
+		}
+		// update player && check colesion map
+		const speedX =
+			Math.cos(directionAngle) * currentPlayer.stats.speed * 0.5;
+		const speedY =
+			Math.sin(directionAngle) * currentPlayer.stats.speed * 0.5;
+
+		if (
+			!checkMapCollision(
+				currentPlayer.posX + speedX,
+				currentPlayer.posY,
+				currentPlayer.width,
+				currentPlayer.height,
+				this.map
+			)
+		) {
+			currentPlayer.posX += speedX;
+		}
+		if (
+			!checkMapCollision(
+				currentPlayer.posX,
+				currentPlayer.posY + speedY,
+				currentPlayer.width,
+				currentPlayer.height,
+				this.map
+			)
+		) {
+			currentPlayer.posY += speedY;
+		}
+		currentPlayer.angle = directionAngle;
+	}
+
+	getGameState(): SharedSocketElements {
+		return {
+			players: this.players,
+			enemies: this.enemies,
+			map: this.map,
+		};
 	}
 }

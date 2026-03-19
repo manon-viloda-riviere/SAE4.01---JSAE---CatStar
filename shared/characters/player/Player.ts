@@ -1,5 +1,5 @@
 import { Character } from '../character.ts';
-import { defaultStats, type Stats } from '../type.ts';
+import { defaultStats } from '../type.ts';
 
 //need to change the default sprite source by the upview.png image for the mouse deplacement
 const defaultPlayerSpriteSource = '../images/sprites/default/upView.png';
@@ -17,16 +17,16 @@ export class Player extends Character {
 		this.pseudo = pseudo;
 	}
 
-	//getters
-	public get getId(): number {
-		return this.id;
-	}
-	public get getPseudo(): string {
-		return this.pseudo;
-	}
-	public get getStats(): Stats {
-		return this.stats;
-	}
+	// //getters
+	// public get getId(): number {
+	// 	return this.id;
+	// }
+	// public get getPseudo(): string {
+	// 	return this.pseudo;
+	// }
+	// public get getStats(): Stats {
+	// 	return this.stats;
+	// }
 	public getSprite(): string {
 		return this.spriteSource;
 	}

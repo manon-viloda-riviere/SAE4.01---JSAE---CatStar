@@ -1,5 +1,5 @@
 import type { Player } from '../../shared/characters/player/Player.ts';
-import { type Map, checkMapCollision } from '../../shared/map.ts';
+import { checkMapCollision } from '../../shared/map.ts';
 
 export { checkMapCollision };
 
@@ -15,16 +15,16 @@ export function displayStats(player: Player) {
 	const scoreElement = document.createElement('p');
 	// set color to black
 	scoreElement.style.color = 'black';
-	scoreElement.textContent = `Score: ${player.getStats.score}`;
+	scoreElement.textContent = `Score: ${player.stats.score}`;
 	const levelElement = document.createElement('p');
 	levelElement.style.color = 'black';
-	levelElement.textContent = `Level: ${player.getStats.level}`;
+	levelElement.textContent = `Level: ${player.stats.level}`;
 	const damageElement = document.createElement('p');
 	damageElement.style.color = 'black';
-	damageElement.textContent = `Damage: ${player.getStats.damage}`;
+	damageElement.textContent = `Damage: ${player.stats.damage}`;
 	const speedElement = document.createElement('p');
 	speedElement.style.color = 'black';
-	speedElement.textContent = `Speed: ${player.getStats.speed}`;
+	speedElement.textContent = `Speed: ${player.stats.speed}`;
 	// Append stats to container
 	statsContainer.appendChild(scoreElement);
 	statsContainer.appendChild(levelElement);

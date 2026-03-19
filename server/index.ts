@@ -3,8 +3,9 @@ import http from 'http';
 import { Server as IOServer } from 'socket.io';
 import { Enemy } from '../shared/characters/entity/enemy/enemy.ts';
 import { Player } from '../shared/characters/player/Player.ts';
-import type { MoveEvent, SharedSocketElements } from '../shared/types.ts';
-import { defaultMap, checkMapCollision } from '../shared/map.ts';
+import type { MoveEvent } from '../shared/types.ts';
+import { defaultMap } from '../shared/map.ts';
+import { Game } from './Game.ts';
 const PORT = process.env.PORT || '8080';
 
 const enemies: Enemy[] = [];
@@ -25,25 +26,20 @@ const httpServer = http.createServer((_req, res) => {
 	res.setHeader('Content-Type', 'text/plain');
 	res.end('Hello World');
 });
-
 const io = new IOServer(httpServer, { cors: { origin: true } });
 
-//  move enemies and send game state to clients
-const gameData: SharedSocketElements = {
-	enemies: enemies,
-	players: players,
-	map,
-};
+const game = new Game(players, enemies, map);
+
 // 60s
 setInterval(() => {
-	enemies.forEach(e => {
-		if (players.length <= 0) {
+	game.enemies.forEach(e => {
+		if (game.players.length <= 0) {
 			e.randomMove(3000, 3000);
 			return;
 		}
-		e.moveToPlayer(players[0], 3000, 3000);
+		e.moveToPlayer(game.players[0], 3000, 3000);
 	});
-	io.emit('game', gameData);
+	io.emit('game', game.getGameState());
 }, 1000 / 60);
 
 io.on('connection', socket => {
@@ -51,66 +47,37 @@ io.on('connection', socket => {
 
 	// Create a new Player for this client
 	const newPlayer = new Player(socket.id);
-	players.push(newPlayer);
-	console.log(`Joueur créé: ${newPlayer.getPseudo} (id: ${newPlayer.getId})`);
+	game.players.push(newPlayer);
+	console.log(`Joueur créé: ${newPlayer.pseudo} (id: ${newPlayer.id})`);
 
 	// Send player assigned id + current game state
-	socket.emit('assignPlayer', { playerId: newPlayer.getId });
-	socket.emit('game', gameData);
+	socket.emit('assignPlayer', { playerId: newPlayer.id });
+	socket.emit('game', game.getGameState());
 
 	// default messages
 	socket.on('message', message => {
 		log('new message: ' + message);
 	});
 	socket.on('move', (moveEvent: MoveEvent) => {
-		const currentPlayer = players.find(e => e.getId == moveEvent.player.id);
-		// no p found
-		if (!currentPlayer) {
-			console.log('cannot find user');
+		// moveEvent.player is a plain object from socket.io, not a Player instance
+		const player = game.players.find(p => p.id === moveEvent.player.id);
+		if (!player) {
+			log(`Player with id ${moveEvent.player.id} not found`);
 			return;
 		}
-		// update player && check colesion map
-		const speedX =
-			Math.cos(moveEvent.directionAngle) * currentPlayer.getStats.speed * 0.5;
-		const speedY =
-			Math.sin(moveEvent.directionAngle) * currentPlayer.getStats.speed * 0.5;
-
-		if (
-			!checkMapCollision(
-				currentPlayer.posX + speedX,
-				currentPlayer.posY,
-				currentPlayer.width,
-				currentPlayer.height,
-				map
-			)
-		) {
-			currentPlayer.posX += speedX;
-		}
-		if (
-			!checkMapCollision(
-				currentPlayer.posX,
-				currentPlayer.posY + speedY,
-				currentPlayer.width,
-				currentPlayer.height,
-				map
-			)
-		) {
-			currentPlayer.posY += speedY;
-		}
-		currentPlayer.angle = moveEvent.directionAngle;
-
+		game.movePlayer(player, moveEvent.directionAngle);
 		// when player move, send new game state to all clients
-		io.emit('game', gameData);
+		io.emit('game', game.getGameState());
 	});
 	socket.on('disconnect', () => {
 		// Remove the player from the list
-		const index = players.findIndex(p => p.getId === newPlayer.getId);
+		const index = game.players.findIndex(p => p.id === newPlayer.id);
 		if (index !== -1) {
-			players.splice(index, 1);
+			game.players.splice(index, 1);
 		}
 		console.log(`Déconnexion du client ${socket.id}, joueur retiré`);
 		// Broadcast updated state so remaining clients see the player removed
-		io.emit('game', gameData);
+		io.emit('game', game.getGameState());
 	});
 });
 httpServer.listen(PORT, () => {

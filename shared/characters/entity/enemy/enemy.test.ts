@@ -28,7 +28,7 @@ describe('Enemy object', () => {
 	});
 
 	it('should add score correctly to a player', () => {
-		const currentScore = player.getStats.score;
+		const currentScore = player.stats.score;
 		enemy.giveScore(player);
 		const stats = enemy.stats;
 		assert.equal(stats.score, currentScore + 10);
