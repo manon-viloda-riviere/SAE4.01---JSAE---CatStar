@@ -57,12 +57,13 @@ button:hover {
 	opacity: 60%;
 }
 
-form button.createACountButton {
+/*form button.createACountButton {
     background-color:var(--contric-blue);
-}
+}*/
 
 form button.submitButton {
 	background-color: var(--light-green);
+	margin-right: 2em ;
 }
 
 
