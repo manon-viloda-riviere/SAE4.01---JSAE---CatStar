@@ -15,15 +15,17 @@ export class Game {
 	 * Gère les dégâts infligés à un ennemi
 	 */
 	handleEnemyHit(enemyId: number, playerId: number, damage: number) {
-		const enemyIndex = this.enemies.findIndex(currentEnemy => currentEnemy.id === enemyId);
-		
+		const enemyIndex = this.enemies.findIndex(
+			currentEnemy => currentEnemy.id === enemyId
+		);
+
 		//enemy already killed
 		if (enemyIndex === -1) {
-			return; 
+			return false;
 		}
 
 		const enemy = this.enemies[enemyIndex];
-		
+
 		// taking damage
 		enemy.stats.health -= damage;
 
@@ -35,8 +37,13 @@ export class Game {
 				player.addScore(enemy.stats.score);
 			}
 			this.enemies.splice(enemyIndex, 1);
-			console.log("ennemy killed !");
+			console.log('ennemy killed !');
+
+			if (this.enemies.length === 0) {
+				return true;
+			}
 		}
+		return false;
 	}
 
 	/**

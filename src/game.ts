@@ -9,6 +9,7 @@ import { defaultMap } from '../shared/map';
 import { io } from 'socket.io-client';
 import type { SharedSocketElements, MoveEvent } from '@/shared/types';
 import { Missile } from './missile';
+import { router } from './router';
 
 const socket = io('http://localhost:8080', {
 	autoConnect: true,
@@ -260,7 +261,7 @@ function render() {
 			socket.emit('hitEnemy', {
 				enemyId: enemy.id,
 				playerId: player.getId,
-				damage: player.getStats.damage
+				damage: player.getStats.damage,
 			});
 		} else {
 			displayEnemy(enemy);
@@ -316,4 +317,14 @@ socket.on('game', (game: SharedSocketElements) => {
 socket.on('connect', () => {
 	console.log('Connected to server');
 	requestAnimationFrame(render);
+});
+
+// a variable to let know to other pages if the game was a win or a loose
+export let winGame: boolean = false;
+
+socket.on('gameOverWin', () => {
+	console.log('Victoire !');
+	socket.disconnect();
+	winGame = true;
+	router.navigate('/endingGamePage');
 });

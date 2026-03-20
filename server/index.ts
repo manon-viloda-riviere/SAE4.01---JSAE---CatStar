@@ -84,9 +84,18 @@ io.on('connection', socket => {
 		'hitEnemy',
 		(data: { enemyId: number; playerId: number; damage: number }) => {
 			// damaged handled in game class
-			gameInstance.handleEnemyHit(data.enemyId, data.playerId, data.damage);
-			//broadcast updated with enemy updated
-			io.emit('game', gameData);
+			const gameOver = gameInstance.handleEnemyHit(
+				data.enemyId,
+				data.playerId,
+				data.damage
+			);
+
+			if (gameOver) {
+				io.emit('gameOverWin');
+			} else {
+				//broadcast updated with enemy updated
+				io.emit('game', gameData);
+			}
 		}
 	);
 	socket.on('disconnect', () => {

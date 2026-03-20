@@ -109,6 +109,9 @@ const endingGamePage: Route = {
 	file_path: '/views/endingGamePage.html',
 	path: '/endingGamePage',
 	navigatorButtonClass: ['.debug'],
+	script: () => {
+		import('./pages/endingGamePage').then(m => m.initEndingPage());
+	},
 };
 
 // need to push all page to route for navigate
