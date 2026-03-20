@@ -24,7 +24,7 @@ function spawnEnemies(numberOfEnemies: number) {
 		});
 		enemies.push(newEnemy);
 	}
-	console.log(`${numberOfEnemies} ennemis generated`);
+	console.log(`${numberOfEnemies} ennemis genérés`);
 }
 
 // default: 3 enemies on the map: to change with the difficulty or the level
@@ -80,12 +80,15 @@ io.on('connection', socket => {
 		// when player move, send new game state to all clients
 		io.emit('game', gameData);
 	});
-	socket.on('hitEnemy', (data: { enemyId: number, playerId: number, damage: number }) => {
-		// damaged handled in game class
-		gameInstance.handleEnemyHit(data.enemyId, data.playerId, data.damage);
-		//broadcast updated with enemy updated
-		io.emit('game', gameData); 
-	});
+	socket.on(
+		'hitEnemy',
+		(data: { enemyId: number; playerId: number; damage: number }) => {
+			// damaged handled in game class
+			gameInstance.handleEnemyHit(data.enemyId, data.playerId, data.damage);
+			//broadcast updated with enemy updated
+			io.emit('game', gameData);
+		}
+	);
 	socket.on('disconnect', () => {
 		// Remove the player from the list
 		const index = players.findIndex(p => p.getId === newPlayer.getId);

@@ -26,9 +26,25 @@ export class Enemy extends Character implements Entity {
 		super(stats, spriteSource, width, height);
 		this.id = Enemy.counter++;
 
-		//pour l'instant, l'ennemy peut apparaitre dans un mur
-		this.posX = Math.random() * 500;
-		this.posY = Math.random() * 500;
+		//calculations map size
+		const mapWidthPixels = defaultMap.arenaMap[0].length * defaultMap.TILE_SIZE;
+		const mapHeightPixels = defaultMap.arenaMap.length * defaultMap.TILE_SIZE;
+
+		do {
+			//generating new position
+			this.posX = Math.random() * (mapWidthPixels - this.width);
+			this.posY = Math.random() * (mapHeightPixels - this.height);
+
+			//do it while the enemy is in an impossible place
+		} while (
+			checkMapCollision(
+				this.posX,
+				this.posY,
+				this.width,
+				this.height,
+				defaultMap
+			)
+		);
 	}
 	doDamage(entity: Player) {
 		entity.takeDamage(this.stats.damage);
