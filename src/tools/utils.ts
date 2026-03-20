@@ -1,5 +1,5 @@
 import type { Player } from '../../shared/characters/player/Player.ts';
-import { type Map } from '../../shared/map.ts';
+import { type Map, TILE_TYPES } from '../../shared/map.ts';
 
 export function checkMapCollision(
 	newX: number,
@@ -27,7 +27,7 @@ export function checkMapCollision(
 	// On vérifie toutes les cases que le joueur chevauche
 	for (let y = topTile; y <= bottomTile; y++) {
 		for (let x = leftTile; x <= rightTile; x++) {
-			if (map.arenaMap[y][x] === 1 || map.arenaMap[y][x] === 2) {
+			if (map.arenaMap[y][x] === TILE_TYPES.WALL || map.arenaMap[y][x] === TILE_TYPES.WATER ) {
 				return true; // collision
 			}
 		}
