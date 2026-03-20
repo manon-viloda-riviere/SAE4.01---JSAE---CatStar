@@ -20,8 +20,8 @@ export class Enemy extends Character implements Entity {
 	constructor(
 		stats: Stats,
 		spriteSource: string = defaultEnemySource,
-		width: number = 64,
-		height: number = 64
+		width: number = 40,
+		height: number = 40
 	) {
 		super(stats, spriteSource, width, height);
 		this.id = Enemy.counter++;
