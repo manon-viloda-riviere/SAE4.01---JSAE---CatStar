@@ -5,21 +5,33 @@ import { Enemy } from '../shared/characters/entity/enemy/enemy.ts';
 import { Player } from '../shared/characters/player/Player.ts';
 import type { MoveEvent, SharedSocketElements } from '../shared/types.ts';
 import { defaultMap } from '../shared/map.ts';
+import { Game } from './Game.ts';
+
 const PORT = process.env.PORT || '8080';
 
 const enemies: Enemy[] = [];
 const players: Player[] = [];
 // init ennemies
 
-const enemy1 = new Enemy({
-	health: 100,
-	damage: 10,
-	score: 50,
-	level: 1,
-	speed: 10,
-});
-enemies.push(enemy1);
+function spawnEnemies(numberOfEnemies: number) {
+	for (let i = 0; i < numberOfEnemies; i++) {
+		const newEnemy = new Enemy({
+			health: 100,
+			damage: 10,
+			score: 50,
+			level: 1,
+			speed: 10,
+		});
+		enemies.push(newEnemy);
+	}
+	console.log(`${numberOfEnemies} ennemis genérés`);
+}
+
+// default: 3 enemies on the map: to change with the difficulty or the level
+spawnEnemies(3);
+
 const map = defaultMap;
+const gameInstance = new Game(players, enemies);
 const httpServer = http.createServer((_req, res) => {
 	res.statusCode = 200;
 	res.setHeader('Content-Type', 'text/plain');
@@ -68,6 +80,15 @@ io.on('connection', socket => {
 		// when player move, send new game state to all clients
 		io.emit('game', gameData);
 	});
+	socket.on(
+		'hitEnemy',
+		(data: { enemyId: number; playerId: number; damage: number }) => {
+			// damaged handled in game class
+			gameInstance.handleEnemyHit(data.enemyId, data.playerId, data.damage);
+			//broadcast updated with enemy updated
+			io.emit('game', gameData);
+		}
+	);
 	socket.on('disconnect', () => {
 		// Remove the player from the list
 		const index = players.findIndex(p => p.getId === newPlayer.getId);
