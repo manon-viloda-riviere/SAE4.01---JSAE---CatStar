@@ -1,15 +1,9 @@
-import { defaultMap } from '../shared/map';
+import { defaultMap, TILE_TYPES } from '../shared/map.ts';
 
 // Canvas settings
 const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
 	context = canvas.getContext('2d')!;
 
-export enum TILE_TYPES {
-	PATH, //0
-	WALL, //1
-	WATER, //2
-	GRASS, //3
-}
 
 export type Map = {
 	TILE_SIZE: number;

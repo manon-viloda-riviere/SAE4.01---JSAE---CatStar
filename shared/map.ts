@@ -1,4 +1,10 @@
-import { TILE_TYPES } from "../src/map";
+
+export const TILE_TYPES = {
+    PATH: 0,
+    WALL: 1,
+    WATER: 2,
+    GRASS: 3,
+} as const;
 
 export const defaultMap: Map = {
 	TILE_SIZE: 25,
