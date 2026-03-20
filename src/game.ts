@@ -1,6 +1,6 @@
 import { isUp, isDown, isLeft, isRight } from './tools/keyboard';
 import { Player } from '../shared/characters/player/Player';
-import { Enemy } from '../shared/entity/enemy/enemy';
+import { Enemy } from '../shared/characters/entity/enemy/enemy';
 import { drawMap } from './map';
 
 import { checkMapCollision, displayStats } from './tools/utils';
