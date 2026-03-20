@@ -304,6 +304,11 @@ socket.on('assignPlayer', (data: { playerId: number }) => {
 socket.on('game', (game: SharedSocketElements) => {
 	serverEnemies = game.enemies;
 	serverPlayers = game.players;
+
+	const myServerData = serverPlayers.find(p => p.id === localPlayerId);
+	if (myServerData) {
+		player.getStats.score = myServerData.stats.score;
+	}
 	displayStats(player);
 });
 
