@@ -6,12 +6,19 @@
 	/>
 </div>
 <div class ="flex items-center w-full p-6">
-	<div class="w-1/2 flex items-center justify-start h-full">
+	<div class="w-1/2 flex-col items-center justify-start h-full">
 		<img
 		class="Charater "
 		src="../public/images/sprites/default/frontLeft.png"
 		width="300px"
 		/>
+		<div class="mode">
+			<input type="radio" id="mouse" name="mode" value="mouseTraking">
+			<label for="mouse"> Mouse Traking</label><br>
+			<input type="radio" id="keyboard" name="mode" value="keyboard">
+			<label for="keyboard">Keyboard</label>
+		</div>
+		
 	</div>
 	<div class ="w-1/2 flex justify-center">
 		<form
