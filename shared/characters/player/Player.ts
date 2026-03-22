@@ -1,5 +1,8 @@
 import { Character } from '../character.ts';
 import { defaultStats } from '../type.ts';
+import { defaultMap } from '../../../shared/map.ts';
+import { checkMapCollision } from '../../../src/tools/utils.ts';
+
 
 //need to change the default sprite source by the upview.png image for the mouse deplacement
 const defaultPlayerSpriteSource = '../images/sprites/default/upView.png';
@@ -10,7 +13,7 @@ export class Player extends Character {
 	pseudo: string;
 
 	constructor(pseudo: string) {
-		super(defaultStats, defaultPlayerSpriteSource, 40, 80);
+		super(defaultStats, defaultPlayerSpriteSource, 30, 50);
 
 		this.id = Player.counter;
 		Player.counter++;

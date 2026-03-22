@@ -7,6 +7,7 @@ import { displayStats } from './tools/utils';
 import { displayEnemy } from './characters/entity/enemy';
 import { io } from 'socket.io-client';
 import type { SharedSocketElements, MoveEvent } from '@/shared/types';
+import { Missile } from './missile';
 
 const socket = io('http://localhost:8080', {
 	autoConnect: true,
@@ -24,6 +25,8 @@ function resampleCanvas() {
 	canvas.height = canvas.clientHeight;
 }
 
+const missiles: Missile[] = [];
+
 //mouse region
 let mouseX = 0;
 let mouseY = 0;
@@ -32,6 +35,17 @@ canvas.addEventListener('mousemove', event => {
 	const rect = canvas.getBoundingClientRect();
 	mouseX = event.clientX - rect.left;
 	mouseY = event.clientY - rect.top;
+});
+
+canvas.addEventListener('mousedown', () => {
+	const playerCenterX = player.posX + player.width / 2;
+	const playerCenterY = player.posY + player.height / 2;
+
+	const dx = mouseX - playerCenterX;
+	const dy = mouseY - playerCenterY;
+	const angle = Math.atan2(dy, dx);
+
+	missiles.push(new Missile(playerCenterX, playerCenterY, angle));
 });
 
 // Game state received from server
@@ -66,9 +80,32 @@ function updateGameKeyboard() {
 		player.angle = Math.atan2(dy, dx);
 		sendMoveEvent(player.angle);
 	}
+
+	if (
+		!checkMapCollision(
+			player.posX + dx,
+			player.posY,
+			player.width,
+			player.height,
+			defaultMap
+		)
+	) {
+		player.posX += dx;
+	}
+	if (
+		!checkMapCollision(
+			player.posX,
+			player.posY + dy,
+			player.width,
+			player.height,
+			defaultMap
+		)
+	) {
+		player.posY += dy;
+	}
+
+	updateMissiles();
 }
-// just for build
-console.log(updateGameKeyboard);
 
 function updateGameMouse() {
 	const playerCenterX = player.posX + player.width / 2;
@@ -81,6 +118,57 @@ function updateGameMouse() {
 	if (distance > player.stats.speed) {
 		player.angle = Math.atan2(dy, dx);
 		sendMoveEvent(player.angle);
+
+		const speedX = Math.cos(player.angle) * player.getStats.speed;
+		const speedY = Math.sin(player.angle) * player.getStats.speed;
+
+		if (
+			!checkMapCollision(
+				player.posX + speedX,
+				player.posY,
+				player.width,
+				player.height,
+				defaultMap
+			)
+		) {
+			player.posX += speedX;
+		}
+		if (
+			!checkMapCollision(
+				player.posX,
+				player.posY + speedY,
+				player.width,
+				player.height,
+				defaultMap
+			)
+		) {
+			player.posY += speedY;
+		}
+	}
+
+	updateMissiles();
+}
+
+function updateMissiles() {
+	//missiles update
+	for (let i = missiles.length - 1; i >= 0; i--) {
+		const missile = missiles[i];
+
+		//updating position of every missiles
+		missile.update();
+
+		//checking if the missile need to be destroyed
+		if (
+			checkMapCollision(
+				missile.posX,
+				missile.posY,
+				missile.size,
+				missile.size,
+				defaultMap
+			)
+		) {
+			missiles.splice(i, 1);
+		}
 	}
 }
 
@@ -123,6 +211,16 @@ function render() {
 
 	drawMap();
 
+	//drawing missiles
+	context.fillStyle = '#de3f1b'; // Couleur jaune/orange pour le missile
+	for (const missile of missiles) {
+		context.beginPath();
+		// missile design: circles (can be changed)
+		context.arc(missile.posX, missile.posY, missile.size, 0, Math.PI * 2);
+		context.fill();
+		context.closePath();
+	}
+
 	// Render local player
 	if (sprite.complete) {
 		context.save();
@@ -149,11 +247,38 @@ function render() {
 	}
 
 	// Render enemies from server
-	for (const enemy of serverEnemies) {
-		displayEnemy(enemy);
+	for (let i = serverEnemies.length - 1; i >= 0; i--) {
+		const enemy = serverEnemies[i];
+		if (checkingCollision(enemy)) {
+			socket.emit('hitEnemy', {
+				enemyId: enemy.id,
+				playerId: player.getId,
+				damage: player.getStats.damage
+			});
+		} else {
+			displayEnemy(enemy);
+		}
 	}
 
 	requestAnimationFrame(render);
+}
+
+function checkingCollision(enemy: Enemy): boolean {
+	for (let i = missiles.length - 1; i >= 0; i--) {
+		const missile = missiles[i];
+
+		if (
+			missile.posX >= enemy.posX &&
+			missile.posX <= enemy.posX + enemy.width &&
+			missile.posY >= enemy.posY &&
+			missile.posY <= enemy.posY + enemy.height
+		) {
+			//missile is touched by an enemy
+			missiles.splice(i, 1);
+			return true;
+		}
+	}
+	return false;
 }
 
 export function main() {
@@ -184,6 +309,11 @@ socket.on('game', (game: SharedSocketElements) => {
 		}
 	}
 
+
+	const myServerData = serverPlayers.find(p => p.id === localPlayerId);
+	if (myServerData) {
+		player.getStats.score = myServerData.stats.score;
+	}
 	displayStats(player);
 });
 

@@ -11,6 +11,6 @@ export const defaultStats: Stats = {
 	score: 0,
 	level: 1,
 	damage: 10,
-	speed: 5,
+	speed: 4,
 	health: 10,
 };

@@ -8,10 +8,16 @@
     --ardoise-field: ;
     --warm-paws: ;
 	--light-green: #5CB276;
+	--bg-image: url('../images/bg-high_quality.jpg'); 
 }
 
 body {
     background-color: var(--contric-blue);
+	background-image: var(--bg-image);
+	background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
     color: white;
 }
 
@@ -51,12 +57,13 @@ button:hover {
 	opacity: 60%;
 }
 
-form button.createACountButton {
+/*form button.createACountButton {
     background-color:var(--contric-blue);
-}
+}*/
 
 form button.submitButton {
 	background-color: var(--light-green);
+	margin-right: 2em ;
 }
 
 
