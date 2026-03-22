@@ -8,6 +8,7 @@ import { displayEnemy } from './characters/entity/enemy';
 import { io } from 'socket.io-client';
 import type { SharedSocketElements, MoveEvent } from '@/shared/types';
 import { Missile } from './missile';
+import { checkMapCollision, defaultMap } from '../shared/map';
 
 const socket = io('http://localhost:8080', {
 	autoConnect: true,
@@ -119,8 +120,8 @@ function updateGameMouse() {
 		player.angle = Math.atan2(dy, dx);
 		sendMoveEvent(player.angle);
 
-		const speedX = Math.cos(player.angle) * player.getStats.speed;
-		const speedY = Math.sin(player.angle) * player.getStats.speed;
+		const speedX = Math.cos(player.angle) * player.stats.speed;
+		const speedY = Math.sin(player.angle) * player.stats.speed;
 
 		if (
 			!checkMapCollision(
@@ -252,8 +253,8 @@ function render() {
 		if (checkingCollision(enemy)) {
 			socket.emit('hitEnemy', {
 				enemyId: enemy.id,
-				playerId: player.getId,
-				damage: player.getStats.damage
+				playerId: player.id,
+				damage: player.stats.damage,
 			});
 		} else {
 			displayEnemy(enemy);
@@ -309,10 +310,9 @@ socket.on('game', (game: SharedSocketElements) => {
 		}
 	}
 
-
 	const myServerData = serverPlayers.find(p => p.id === localPlayerId);
 	if (myServerData) {
-		player.getStats.score = myServerData.stats.score;
+		player.stats.score = myServerData.stats.score;
 	}
 	displayStats(player);
 });

@@ -31,7 +31,7 @@ function spawnEnemies(numberOfEnemies: number) {
 spawnEnemies(3);
 
 const map = defaultMap;
-const gameInstance = new Game(players, enemies);
+const gameInstance = new Game(players, enemies, map);
 const httpServer = http.createServer((_req, res) => {
 	res.statusCode = 200;
 	res.setHeader('Content-Type', 'text/plain');
