@@ -20,7 +20,7 @@ function spawnEnemies(numberOfEnemies: number) {
 			damage: 10,
 			score: 50,
 			level: 1,
-			speed: 10,
+			speed: 1,
 		});
 		enemies.push(newEnemy);
 	}
@@ -45,6 +45,7 @@ const game = new Game(players, enemies, map);
 setInterval(() => {
 	game.enemies.forEach(e => {
 		if (game.players.length <= 0) {
+			// admit canvac 3K X 3K (impossible xd)
 			e.randomMove(3000, 3000);
 			return;
 		}
