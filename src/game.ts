@@ -82,29 +82,6 @@ function updateGameKeyboard() {
 		sendMoveEvent(player.angle);
 	}
 
-	if (
-		!checkMapCollision(
-			player.posX + dx,
-			player.posY,
-			player.width,
-			player.height,
-			defaultMap
-		)
-	) {
-		player.posX += dx;
-	}
-	if (
-		!checkMapCollision(
-			player.posX,
-			player.posY + dy,
-			player.width,
-			player.height,
-			defaultMap
-		)
-	) {
-		player.posY += dy;
-	}
-
 	updateMissiles();
 }
 
@@ -119,34 +96,7 @@ function updateGameMouse() {
 	if (distance > player.stats.speed) {
 		player.angle = Math.atan2(dy, dx);
 		sendMoveEvent(player.angle);
-
-		const speedX = Math.cos(player.angle) * player.stats.speed;
-		const speedY = Math.sin(player.angle) * player.stats.speed;
-
-		if (
-			!checkMapCollision(
-				player.posX + speedX,
-				player.posY,
-				player.width,
-				player.height,
-				defaultMap
-			)
-		) {
-			player.posX += speedX;
-		}
-		if (
-			!checkMapCollision(
-				player.posX,
-				player.posY + speedY,
-				player.width,
-				player.height,
-				defaultMap
-			)
-		) {
-			player.posY += speedY;
-		}
 	}
-
 	updateMissiles();
 }
 

@@ -1,7 +1,5 @@
 import { Character } from '../character.ts';
 import { defaultStats } from '../type.ts';
-import { defaultMap } from '../../../shared/map.ts';
-import { checkMapCollision } from '../../../src/tools/utils.ts';
 
 
 //need to change the default sprite source by the upview.png image for the mouse deplacement
