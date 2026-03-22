@@ -1,239 +1,87 @@
-import { TILE_TYPES } from "../src/map";
 
-export const defaultMap: Map = {
-	TILE_SIZE: 25,
-	arenaMap: [
-		[
-			TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL,
-			TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, 0, 0, 0,
-			0, 0, 0, 0, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, 0, 0, 0,
-			0, 0, 0, 0, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, 0, 0, 0,
-			0, 0, 0, 0, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS,
-			TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS,
-			TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.WATER, TILE_TYPES.WATER,
-			TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.WATER, TILE_TYPES.WATER,
-			TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.WATER, TILE_TYPES.WATER,
-			TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS,
-			TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS,
-			TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, 0, 0, 0,
-			0, 0, 0, 0, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, 0, 0, 0,
-			0, 0, 0, 0, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, 0, 0, 0,
-			0, 0, 0, 0, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.WATER, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, TILE_TYPES.GRASS, 0, 0, 0, 0, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-			TILE_TYPES.WALL,
-		],
-		[
-			TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL,
-			TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL, TILE_TYPES.WALL,
-			TILE_TYPES.WALL,
-		],
-	],
+export const TILE_TYPES = {
+    PATH: 0,
+    WALL: 1,
+    WATER: 2,
+    GRASS: 3,
+} as const;
+
+// Définition des ty0es de tuiles
+export const TILE = {
+    PATH: 0,
+    WALL: 1,
+    WATER: 2,
+    GRASS: 3,
+};
+
+const W = TILE.WALL;
+const E = TILE.WATER;
+const H = TILE.GRASS;
+
+export const defaultMap = {
+    TILE_SIZE: 20,
+    arenaMap: [
+        [W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W],
+        [W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W],
+        [W, 0, H, H, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, H, H, 0, W],
+        [W, 0, H, H, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, H, H, 0, W],
+        [W, 0, H, H, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, H, H, 0, W],
+        [W, 0, 0, 0, 0, W, W, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, W, W, 0, 0, 0, 0, W],
+        [W, 0, 0, 0, 0, W, W, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, W, W, 0, 0, 0, 0, W],
+        [W, 0, 0, 0, 0, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, 0, 0, 0, 0, W],
+        [W, 0, 0, 0, 0, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, H, H, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, H, H, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, 0, 0, 0, 0, W],
+        [W, 0, 0, 0, 0, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, H, H, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, H, H, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, 0, 0, 0, 0, W],
+        [W, 0, 0, 0, 0, 0, 0, 0, W, 0, 0, 0, W, W, W, 0, 0, 0, 0, 0, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, 0, 0, 0, 0, 0, W, W, W, 0, 0, 0, W, 0, 0, 0, 0, 0, 0, 0, W],
+        [W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, W, H, H, H, H, 0, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, 0, H, H, H, H, W, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W],
+        [W, 0, 0, 0, 0, 0, 0, 0, H, H, 0, 0, W, W, W, H, H, H, H, 0, 0, 0, 0, 0, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, 0, 0, 0, 0, 0, H, H, H, H, W, W, W, 0, 0, H, H, 0, 0, 0, 0, 0, 0, 0, W],
+        [W, 0, 0, 0, 0, 0, 0, 0, H, H, 0, 0, 0, 0, 0, H, H, H, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, H, H, H, 0, 0, 0, 0, 0, H, H, 0, 0, 0, 0, 0, 0, 0, W],
+        [W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, H, H, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, 0, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, H, H, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W],
+        [W, 0, 0, H, H, H, H, 0, 0, 0, 0, H, H, H, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, 0, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, H, H, H, 0, 0, 0, 0, H, H, H, H, 0, 0, W],
+        [W, 0, 0, H, E, E, H, 0, 0, 0, 0, H, E, E, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, 0, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, E, E, H, 0, 0, 0, 0, H, E, E, H, 0, 0, W],
+        [W, 0, 0, H, E, E, H, 0, 0, 0, 0, H, E, E, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, 0, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, E, E, H, 0, 0, 0, 0, H, E, E, H, 0, 0, W],
+        [W, 0, 0, H, E, E, H, 0, 0, 0, 0, H, H, H, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, W, W, W, W, 0, W, W, W, W, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, H, H, H, 0, 0, 0, 0, H, E, E, H, 0, 0, W],
+        [W, 0, 0, H, E, E, H, 0, 0, 0, 0, 0, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, W, W, W, 0, 0, 0, W, W, W, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, 0, 0, 0, 0, 0, H, E, E, H, 0, 0, W],
+        [W, 0, 0, H, E, E, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, E, E, H, 0, 0, W],
+        [W, 0, 0, H, E, E, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, E, E, H, 0, 0, W],
+        [W, 0, 0, H, E, E, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, H, H, H, H, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, H, H, H, H, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, E, E, H, 0, 0, W],
+        [W, 0, 0, H, E, E, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, E, E, E, E, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, E, E, E, E, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, E, E, H, 0, 0, W],
+        [W, 0, 0, H, H, H, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, E, E, E, E, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, E, E, E, E, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, H, H, H, 0, 0, W],
+        [W, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, 0, 0, 0, 0, 0, 0, 0, H, H, H, H, H, H, 0, 0, 0, 0, H, H, H, H, H, 0, 0, 0, 0, H, H, H, H, H, H, 0, 0, 0, 0, 0, 0, 0, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, W],
+        [W, 0, H, H, H, H, H, H, 0, 0, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, E, E, E, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, 0, 0, H, H, H, H, H, H, 0, W],
+        [W, 0, H, H, H, H, H, H, 0, 0, 0, 0, 0, H, H, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, E, E, E, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, H, H, 0, 0, 0, 0, 0, H, H, H, H, H, H, 0, W],
+        [W, 0, H, H, H, H, H, H, 0, 0, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, E, E, E, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, 0, 0, H, H, H, H, H, H, 0, W],
+        [W, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, 0, 0, 0, 0, 0, 0, 0, H, H, H, H, H, H, 0, 0, 0, 0, H, H, H, H, H, 0, 0, 0, 0, H, H, H, H, H, H, 0, 0, 0, 0, 0, 0, 0, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, W],
+        [W, 0, 0, H, H, H, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, E, E, E, E, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, E, E, E, E, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, H, H, H, 0, 0, W],
+        [W, 0, 0, H, E, E, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, E, E, E, E, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, E, E, E, E, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, E, E, H, 0, 0, W],
+        [W, 0, 0, H, E, E, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, H, H, H, H, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, H, H, H, H, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, E, E, H, 0, 0, W],
+        [W, 0, 0, H, E, E, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, E, E, H, 0, 0, W],
+        [W, 0, 0, H, E, E, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, E, E, H, 0, 0, W],
+        [W, 0, 0, H, E, E, H, 0, 0, 0, 0, 0, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, W, W, W, 0, 0, 0, W, W, W, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, 0, 0, 0, 0, 0, H, E, E, H, 0, 0, W],
+        [W, 0, 0, H, E, E, H, 0, 0, 0, 0, H, H, H, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, W, W, W, W, 0, W, W, W, W, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, H, H, H, 0, 0, 0, 0, H, E, E, H, 0, 0, W],
+        [W, 0, 0, H, E, E, H, 0, 0, 0, 0, H, E, E, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, 0, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, E, E, H, 0, 0, 0, 0, H, E, E, H, 0, 0, W],
+        [W, 0, 0, H, E, E, H, 0, 0, 0, 0, H, E, E, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, 0, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, E, E, H, 0, 0, 0, 0, H, E, E, H, 0, 0, W],
+        [W, 0, 0, H, H, H, H, 0, 0, 0, 0, H, H, H, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, 0, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, H, H, H, 0, 0, 0, 0, H, H, H, H, 0, 0, W],
+        [W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, H, H, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, 0, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, H, H, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W],
+        [W, 0, 0, 0, 0, 0, 0, 0, H, H, 0, 0, 0, 0, 0, H, H, H, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, H, H, H, 0, 0, 0, 0, 0, H, H, 0, 0, 0, 0, 0, 0, 0, W],
+        [W, 0, 0, 0, 0, 0, 0, 0, H, H, 0, 0, W, W, W, H, H, H, H, 0, 0, 0, 0, 0, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, 0, 0, 0, 0, 0, H, H, H, H, W, W, W, 0, 0, H, H, 0, 0, 0, 0, 0, 0, 0, W],
+        [W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, W, H, H, H, H, 0, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, 0, H, H, H, H, W, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W],
+        [W, 0, 0, 0, 0, 0, 0, 0, W, 0, 0, 0, W, W, W, 0, 0, 0, 0, 0, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, 0, 0, 0, 0, 0, W, W, W, 0, 0, 0, W, 0, 0, 0, 0, 0, 0, 0, W],
+        [W, 0, 0, 0, 0, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, H, H, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, H, H, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, 0, 0, 0, 0, W],
+        [W, 0, 0, 0, 0, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, H, H, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, H, H, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, 0, 0, 0, 0, W],
+        [W, 0, 0, 0, 0, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, 0, 0, 0, 0, W],
+        [W, 0, 0, 0, 0, W, W, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, W, W, 0, 0, 0, 0, W],
+        [W, 0, 0, 0, 0, W, W, W, W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W, W, W, W, 0, 0, 0, 0, W],
+        [W, 0, H, H, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, H, H, 0, W],
+        [W, 0, H, H, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, H, H, 0, W],
+        [W, 0, H, H, H, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, H, H, H, 0, W],
+        [W, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, W],
+        [W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W, W],
+    ]
 };
 export type Map = {
 	TILE_SIZE: number;
 	arenaMap: number[][];
-	// 0 is a path
+	// 0 is a 0ath
 	// TILE_TYPES.WALL is a wall
 	// TILE_TYPES.WATER is water
 	// TILE_TYPES.GRASS is green

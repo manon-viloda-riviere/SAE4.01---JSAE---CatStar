@@ -10,6 +10,35 @@ export class Game {
 		this.enemies = enemys;
 		this.players = players;
 	}
+
+	/**
+	 * Gère les dégâts infligés à un ennemi
+	 */
+	handleEnemyHit(enemyId: number, playerId: number, damage: number) {
+		const enemyIndex = this.enemies.findIndex(currentEnemy => currentEnemy.id === enemyId);
+		
+		//enemy already killed
+		if (enemyIndex === -1) {
+			return; 
+		}
+
+		const enemy = this.enemies[enemyIndex];
+		
+		// taking damage
+		enemy.stats.health -= damage;
+
+		// enemy is dead
+		if (enemy.stats.health <= 0) {
+			// applying the score to the right player
+			const player = this.players.find(p => p.getId === playerId);
+			if (player) {
+				player.addScore(enemy.stats.score);
+			}
+			this.enemies.splice(enemyIndex, 1);
+			console.log("ennemy killed !");
+		}
+	}
+
 	/**
 	 *
 	 * @param enemy
