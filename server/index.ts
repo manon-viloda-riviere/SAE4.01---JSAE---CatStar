@@ -7,6 +7,7 @@ import type { MoveEvent } from '../shared/types.ts';
 import { defaultMap } from '../shared/map.ts';
 import { Game } from './Game.ts';
 
+
 const PORT = process.env.PORT || '8080';
 
 const enemies: Enemy[] = [];
@@ -85,9 +86,18 @@ io.on('connection', socket => {
 		'hitEnemy',
 		(data: { enemyId: number; playerId: number; damage: number }) => {
 			// damaged handled in game class
-			gameInstance.handleEnemyHit(data.enemyId, data.playerId, data.damage);
-			//broadcast updated with enemy updated
-			io.emit('game', game.getGameState());
+			const gameOver = gameInstance.handleEnemyHit(
+				data.enemyId,
+				data.playerId,
+			);
+
+			if (gameOver) {
+				console.log('Victoire !');
+				io.emit('gameOverWin');
+			} else {
+				//broadcast updated with enemy updated
+				io.emit('game', game.getGameState());
+			}
 		}
 	);
 	socket.on('disconnect', () => {
@@ -100,6 +110,7 @@ io.on('connection', socket => {
 		// Broadcast updated state so remaining clients see the player removed
 		io.emit('game', game.getGameState());
 	});
+
 });
 httpServer.listen(PORT, () => {
 	log(`listening on ${PORT}`);

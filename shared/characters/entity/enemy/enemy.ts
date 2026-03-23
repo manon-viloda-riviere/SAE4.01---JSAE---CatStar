@@ -5,7 +5,7 @@ import type { Entity } from '../entity.ts';
 import { checkMapCollision } from '../../../../src/tools/utils.ts';
 import { defaultMap } from '../../../../shared/map.ts';
 
-const defaultEnemySource = '../images/sprites/default/back.png';
+const defaultEnemySource = '../images/sprites/entity/enemy/commando-souris.png';
 /**
  * Score of an enemy represent score given to player
  */
@@ -18,7 +18,7 @@ export class Enemy extends Character implements Entity {
 	constructor(
 		stats: Stats,
 		spriteSource: string = defaultEnemySource,
-		width: number = 40,
+		width: number = 25,
 		height: number = 40
 	) {
 		super(stats, spriteSource, width, height);

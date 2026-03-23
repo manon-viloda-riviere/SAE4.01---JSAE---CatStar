@@ -2,6 +2,7 @@ import { Player } from '../shared/characters/player/Player.ts';
 import { Enemy } from '../shared/characters/entity/enemy/enemy.ts';
 import { checkMapCollision, type Map } from '../shared/map.ts';
 import type { SharedSocketElements } from '@/shared/types.ts';
+
 /**
  * @deprecated use map instead
  */
@@ -9,6 +10,10 @@ export class Game {
 	players: Player[];
 	enemies: Enemy[];
 	map: Map;
+
+	// a variable to let know to other pages if the game was a win or a loose
+	winGame: boolean = false;
+
 	constructor(players: Player[], enemys: Enemy[], map: Map) {
 		this.enemies = enemys;
 		this.players = players;
@@ -18,20 +23,25 @@ export class Game {
 	/**
 	 * Gère les dégâts infligés à un ennemi
 	 */
-	handleEnemyHit(enemyId: number, playerId: number, damage: number) {
+	handleEnemyHit(enemyId: number, playerId: number) {
 		const enemyIndex = this.enemies.findIndex(
 			currentEnemy => currentEnemy.id === enemyId
 		);
 
+		const player = this.players.find(
+			curentPLayer => curentPLayer.id === playerId
+		);
+
+
 		//enemy already killed
 		if (enemyIndex === -1) {
-			return;
+			return false;
 		}
 
 		const enemy = this.enemies[enemyIndex];
 
 		// taking damage
-		enemy.stats.health -= damage;
+		player!.doDamage(enemy!);
 
 		// enemy is dead
 		if (enemy.stats.health <= 0) {
@@ -42,7 +52,12 @@ export class Game {
 			}
 			this.enemies.splice(enemyIndex, 1);
 			console.log('ennemy killed !');
+
+			if (this.enemies.length === 0) {
+				return true;
+			}
 		}
+		return false;
 	}
 
 	/**

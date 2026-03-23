@@ -1,4 +1,4 @@
-import { Enemy } from '../../../shared/entity/enemy/enemy';
+import { Enemy } from '../../../shared/characters/entity/enemy/enemy';
 
 const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
 	context = canvas.getContext('2d')!;

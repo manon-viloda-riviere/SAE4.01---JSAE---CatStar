@@ -1,6 +1,6 @@
 import { isUp, isDown, isLeft, isRight } from './tools/keyboard';
 import { Player } from '../shared/characters/player/Player';
-import { Enemy } from '../shared/entity/enemy/enemy';
+import { Enemy } from '../shared/characters/entity/enemy/enemy';
 import { drawMap } from './map';
 
 import { displayStats } from './tools/utils';
@@ -8,6 +8,7 @@ import { displayEnemy } from './characters/entity/enemy';
 import { io } from 'socket.io-client';
 import type { SharedSocketElements, MoveEvent } from '@/shared/types';
 import { Missile } from './missile';
+import { router } from './router';
 import { checkMapCollision, defaultMap } from '../shared/map';
 
 const socket = io('http://localhost:8080', {
@@ -272,3 +273,9 @@ socket.on('connect', () => {
 	console.log('Connected to server');
 	requestAnimationFrame(render);
 });
+
+socket.on("gameOverWin",() => {
+	socket.disconnect();
+	router.navigate('/winGamePage');
+} )
+
