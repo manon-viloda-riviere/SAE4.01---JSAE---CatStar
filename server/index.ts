@@ -10,8 +10,14 @@ import { Game } from './Game.ts';
 
 const PORT = process.env.PORT || '8080';
 
-const enemies: Enemy[] = [];
-const players: Player[] = [];
+
+let difficulty = 1; //easy
+
+//let enemies: Enemy[] = [];
+//let players: Player[] = [];
+const map = defaultMap;
+const game = new Game([], [], map);
+
 // init ennemies
 
 function spawnEnemies(numberOfEnemies: number) {
@@ -23,23 +29,36 @@ function spawnEnemies(numberOfEnemies: number) {
 			level: 1,
 			speed: 1,
 		});
-		enemies.push(newEnemy);
+		game.enemies.push(newEnemy);
 	}
 	console.log(`${numberOfEnemies} ennemis genérés`);
 }
 
-// default: 3 enemies on the map: to change with the difficulty or the level
-spawnEnemies(3);
+function initAGame(difficulty: number) {
+	game.enemies = [];
+	game.missiles = [];
+	game.players = [];
 
-const map = defaultMap;
+	let numberOfEnemies:number = 3; //default number
+	if (difficulty === 1) {
+		numberOfEnemies = 3;
+	} else if (difficulty === 2) {
+		numberOfEnemies = 6;
+	} else {
+		numberOfEnemies = 10;
+	}
+	spawnEnemies(numberOfEnemies);
+	console.log(`\n=== DÉBUT DU NIVEAU ${difficulty} ===`);
+}
+
+initAGame(1);
+
 const httpServer = http.createServer((_req, res) => {
 	res.statusCode = 200;
 	res.setHeader('Content-Type', 'text/plain');
 	res.end('Hello World');
 });
 const io = new IOServer(httpServer, { cors: { origin: true } });
-
-const game = new Game(players, enemies, map);
 
 // 60s
 setInterval(() => {
@@ -107,6 +126,12 @@ io.on('connection', socket => {
 	);
 	socket.on('shoot', (angle: number) => {
 		game.playerShoot(newPlayer.id, angle);
+	});
+	socket.on('startNewGame', (choixDifficulte: number) => {
+		difficulty = choixDifficulte;
+		initAGame(difficulty);
+		
+		io.emit('game', game.getGameState());
 	});
 	socket.on('disconnect', () => {
 		// Remove the player from the list
