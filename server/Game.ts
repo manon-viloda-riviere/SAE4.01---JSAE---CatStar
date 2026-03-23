@@ -24,7 +24,7 @@ export class Game {
 			currentEnemy => currentEnemy.id === enemyId
 		);
 
-		const playerIndex = this.players.findIndex(
+		const player = this.players.find(
 			curentPLayer => curentPLayer.id === playerId
 		);
 
@@ -35,7 +35,6 @@ export class Game {
 		}
 
 		const enemy = this.enemies[enemyIndex];
-		const player = this.players[playerIndex];
 
 		// taking damage
 		player!.doDamage(enemy!);
