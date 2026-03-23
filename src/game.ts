@@ -10,59 +10,20 @@ import type { SharedSocketElements, MoveEvent } from '../shared/types';
 import { Missile } from '../shared/missile';
 import { router } from './router';
 
-// Game state
-let canvas: HTMLCanvasElement;
-let context: CanvasRenderingContext2D;
-
 // Persistent state across navigations
 let socket: Socket | null = null;
 let gameLoopInterval: ReturnType<typeof setInterval> | null = null;
 let renderLoopId: number | null = null;
 let canvasResizeObserver: ResizeObserver | null = null;
 
-socket = io('http://localhost:8080', {
-	autoConnect: true,
-});
-
-// Canvas settings
-canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
-	context = canvas.getContext('2d')!;
-
-canvasResizeObserver = new ResizeObserver(() => resampleCanvas());
-canvasResizeObserver.observe(canvas);
-
-function resampleCanvas() {
-	canvas.width = canvas.clientWidth;
-	canvas.height = canvas.clientHeight;
-}
-
-//mouse region
+// Game state
+let canvas: HTMLCanvasElement;
+let context: CanvasRenderingContext2D;
 let mouseX = 0;
 let mouseY = 0;
-
-canvas.addEventListener('mousemove', event => {
-	const rect = canvas.getBoundingClientRect();
-	mouseX = event.clientX - rect.left;
-	mouseY = event.clientY - rect.top;
-});
-
-canvas.addEventListener('mousedown', () => {
-	const playerCenterX = player.posX + player.width / 2;
-	const playerCenterY = player.posY + player.height / 2;
-
-	const dx = mouseX - playerCenterX;
-	const dy = mouseY - playerCenterY;
-	const angle = Math.atan2(dy, dx);
-
-	socket?.emit('shoot', angle);
-});
-
-// Game state received from server
 let serverEnemies: Enemy[] = [];
 let serverPlayers: Player[] = [];
 let serverMissiles: Missile[] = [];
-
-// todo: ask for name
 const player: Player = new Player('test');
 let localPlayerId: number = player.id;
 const sprite = new Image();
@@ -117,7 +78,6 @@ function updateGameMouse() {
 		player.angle = Math.atan2(dy, dx);
 		sendMoveEvent(player.angle);
 	}
-
 }
 
 function renderPlayer(p: Player) {
@@ -187,24 +147,19 @@ function render() {
 	renderLoopId = requestAnimationFrame(render);
 }
 
-
 function cleanup() {
-	// Stop game loop
 	if (gameLoopInterval) {
 		clearInterval(gameLoopInterval);
 		gameLoopInterval = null;
 	}
-	// Stop render loop
 	if (renderLoopId) {
 		cancelAnimationFrame(renderLoopId);
 		renderLoopId = null;
 	}
-	// Stop observing canvas size
 	if (canvasResizeObserver) {
 		canvasResizeObserver.disconnect();
 		canvasResizeObserver = null;
 	}
-	// Remove socket listeners (but keep the connection alive)
 	if (socket) {
 		socket.off('assignPlayer');
 		socket.off('game');
@@ -216,8 +171,6 @@ function cleanup() {
 export function main() {
 	console.log('Game started');
 
-// Listen for game state updates from the server
-socket?.on('game', (game: SharedSocketElements) => {
 	cleanup();
 
 	// Re-query DOM elements (new ones created by the router)
@@ -231,6 +184,24 @@ socket?.on('game', (game: SharedSocketElements) => {
 	}
 	canvasResizeObserver = new ResizeObserver(() => resampleCanvas());
 	canvasResizeObserver.observe(canvas);
+
+	// Mouse events
+	canvas.addEventListener('mousemove', event => {
+		const rect = canvas.getBoundingClientRect();
+		mouseX = event.clientX - rect.left;
+		mouseY = event.clientY - rect.top;
+	});
+
+	canvas.addEventListener('mousedown', () => {
+		const playerCenterX = player.posX + player.width / 2;
+		const playerCenterY = player.posY + player.height / 2;
+
+		const dx = mouseX - playerCenterX;
+		const dy = mouseY - playerCenterY;
+		const angle = Math.atan2(dy, dx);
+
+		socket?.emit('shoot', angle);
+	});
 
 	// Create or reconnect socket
 	if (!socket) {
@@ -249,6 +220,7 @@ socket?.on('game', (game: SharedSocketElements) => {
 	socket.on('game', (game: SharedSocketElements) => {
 		serverEnemies = game.enemies;
 		serverPlayers = game.players;
+		serverMissiles = game.missiles;
 
 		// Sync local player with server-authoritative state
 		const serverSelf = serverPlayers.find(p => p.id === localPlayerId);
@@ -288,5 +260,4 @@ socket?.on('game', (game: SharedSocketElements) => {
 	gameLoopInterval = setInterval(updateGameMouse, 1000 / 60);
 
 	displayStats(player);
-
-})}
+}
