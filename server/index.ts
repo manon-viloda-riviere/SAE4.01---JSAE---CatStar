@@ -3,7 +3,7 @@ import http from 'http';
 import { Server as IOServer } from 'socket.io';
 import { Enemy } from '../shared/characters/entity/enemy/enemy.ts';
 import { Player } from '../shared/characters/player/Player.ts';
-import type { MoveEvent, SharedSocketElements } from '../shared/types.ts';
+import type { MoveEvent } from '../shared/types.ts';
 import { defaultMap } from '../shared/map.ts';
 import { Game } from './Game.ts';
 
@@ -21,7 +21,7 @@ function spawnEnemies(numberOfEnemies: number) {
 			damage: 10,
 			score: 50,
 			level: 1,
-			speed: 10,
+			speed: 1,
 		});
 		enemies.push(newEnemy);
 	}
@@ -32,27 +32,27 @@ function spawnEnemies(numberOfEnemies: number) {
 spawnEnemies(3);
 
 const map = defaultMap;
-const gameInstance = new Game(players, enemies);
+const gameInstance = new Game(players, enemies, map);
 const httpServer = http.createServer((_req, res) => {
 	res.statusCode = 200;
 	res.setHeader('Content-Type', 'text/plain');
 	res.end('Hello World');
 });
-
 const io = new IOServer(httpServer, { cors: { origin: true } });
 
-//  move enemies and send game state to clients
-const gameData: SharedSocketElements = {
-	enemies: enemies,
-	players: players,
-	map,
-};
+const game = new Game(players, enemies, map);
+
 // 60s
 setInterval(() => {
-	enemies.forEach(e => {
-		e.randomMove(500, 500);
+	game.enemies.forEach(e => {
+		if (game.players.length <= 0) {
+			// admit canvac 3K X 3K (impossible xd)
+			e.randomMove(3000, 3000);
+			return;
+		}
+		e.moveToPlayer(game.players[0], 3000, 3000);
 	});
-	io.emit('game', gameData);
+	io.emit('game', game.getGameState());
 }, 1000 / 60);
 
 io.on('connection', socket => {
@@ -60,26 +60,27 @@ io.on('connection', socket => {
 
 	// Create a new Player for this client
 	const newPlayer = new Player(socket.id);
-	players.push(newPlayer);
-	console.log(`Joueur créé: ${newPlayer.getPseudo} (id: ${newPlayer.getId})`);
+	game.players.push(newPlayer);
+	console.log(`Joueur créé: ${newPlayer.pseudo} (id: ${newPlayer.id})`);
 
 	// Send player assigned id + current game state
-	socket.emit('assignPlayer', { playerId: newPlayer.getId });
-	socket.emit('game', gameData);
+	socket.emit('assignPlayer', { playerId: newPlayer.id });
+	socket.emit('game', game.getGameState());
 
 	// default messages
 	socket.on('message', message => {
 		log('new message: ' + message);
 	});
 	socket.on('move', (moveEvent: MoveEvent) => {
-		const currentPlayer = players.find(e => e.getId == moveEvent.player.id);
-		// no p found
-		if (!currentPlayer) {
+		// moveEvent.player is a plain object from socket.io, not a Player instance
+		const player = game.players.find(p => p.id === moveEvent.player.id);
+		if (!player) {
+			log(`Player with id ${moveEvent.player.id} not found`);
 			return;
 		}
-		currentPlayer.move(moveEvent.directionAngle);
+		game.movePlayer(player, moveEvent.directionAngle);
 		// when player move, send new game state to all clients
-		io.emit('game', gameData);
+		io.emit('game', game.getGameState());
 	});
 	socket.on(
 		'hitEnemy',
@@ -95,19 +96,19 @@ io.on('connection', socket => {
 				io.emit('gameOverWin');
 			} else {
 				//broadcast updated with enemy updated
-				io.emit('game', gameData);
+				io.emit('game', game.getGameState());
 			}
 		}
 	);
 	socket.on('disconnect', () => {
 		// Remove the player from the list
-		const index = players.findIndex(p => p.getId === newPlayer.getId);
+		const index = game.players.findIndex(p => p.id === newPlayer.id);
 		if (index !== -1) {
-			players.splice(index, 1);
+			game.players.splice(index, 1);
 		}
 		console.log(`Déconnexion du client ${socket.id}, joueur retiré`);
 		// Broadcast updated state so remaining clients see the player removed
-		io.emit('game', gameData);
+		io.emit('game', game.getGameState());
 	});
 
 });

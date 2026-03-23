@@ -12,8 +12,6 @@ const defaultEnemySource = '../images/sprites/entity/enemy/commando-souris.png';
 export class Enemy extends Character implements Entity {
 	static counter: number = 0;
 	id: number;
-	posX: number;
-	posY: number;
 	moveTick: number = 0;
 	// angle de mouv
 	moveAngle: number = Math.random();
@@ -88,5 +86,12 @@ export class Enemy extends Character implements Entity {
 		// keep enemy in canvas
 		this.posX = Math.max(0, Math.min(this.posX, canvasWidth - this.width));
 		this.posY = Math.max(0, Math.min(this.posY, canvasHeight - this.height));
+	}
+	moveToPlayer(player: Player, canvasWidth: number, canvasHeight: number) {
+		// get angle to move
+		const dx = player.posX - this.posX;
+		const dy = player.posY - this.posY;
+		const directionAngle = Math.atan2(dy, dx);
+		this.move(directionAngle, canvasWidth, canvasHeight);
 	}
 }

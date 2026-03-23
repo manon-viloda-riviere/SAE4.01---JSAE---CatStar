@@ -3,13 +3,13 @@ import { Player } from '../shared/characters/player/Player';
 import { Enemy } from '../shared/characters/entity/enemy/enemy';
 import { drawMap } from './map';
 
-import { checkMapCollision, displayStats } from './tools/utils';
+import { displayStats } from './tools/utils';
 import { displayEnemy } from './characters/entity/enemy';
-import { defaultMap } from '../shared/map';
 import { io } from 'socket.io-client';
 import type { SharedSocketElements, MoveEvent } from '@/shared/types';
 import { Missile } from './missile';
 import { router } from './router';
+import { checkMapCollision, defaultMap } from '../shared/map';
 
 const socket = io('http://localhost:8080', {
 	autoConnect: true,
@@ -55,7 +55,7 @@ let serverEnemies: Enemy[] = [];
 let serverPlayers: Player[] = [];
 // todo: ask for name
 const player: Player = new Player('test');
-let localPlayerId: number = player.getId;
+let localPlayerId: number = player.id;
 
 const sprite = new Image();
 sprite.src = player.getSprite();
@@ -72,44 +72,15 @@ function updateGameKeyboard() {
 	let dx = 0;
 	let dy = 0;
 
-	if (isRight() && player.posX + player.width < canvas.width) {
-		dx += player.getStats.speed;
-	} else if (isLeft() && player.posX > 0) {
-		dx -= player.getStats.speed;
-	}
+	if (isRight()) dx += 1;
+	else if (isLeft()) dx -= 1;
 
-	if (isUp() && player.posY > 0) {
-		dy -= player.getStats.speed;
-	} else if (isDown() && player.posY + player.height < canvas.height) {
-		dy += player.getStats.speed;
-	}
+	if (isUp()) dy -= 1;
+	else if (isDown()) dy += 1;
 
 	if (dx !== 0 || dy !== 0) {
 		player.angle = Math.atan2(dy, dx);
 		sendMoveEvent(player.angle);
-	}
-
-	if (
-		!checkMapCollision(
-			player.posX + dx,
-			player.posY,
-			player.width,
-			player.height,
-			defaultMap
-		)
-	) {
-		player.posX += dx;
-	}
-	if (
-		!checkMapCollision(
-			player.posX,
-			player.posY + dy,
-			player.width,
-			player.height,
-			defaultMap
-		)
-	) {
-		player.posY += dy;
 	}
 
 	updateMissiles();
@@ -123,37 +94,10 @@ function updateGameMouse() {
 	const dy = mouseY - playerCenterY;
 	const distance = Math.hypot(dx, dy);
 
-	if (distance > player.getStats.speed) {
+	if (distance > player.stats.speed) {
 		player.angle = Math.atan2(dy, dx);
 		sendMoveEvent(player.angle);
-
-		const speedX = Math.cos(player.angle) * player.getStats.speed;
-		const speedY = Math.sin(player.angle) * player.getStats.speed;
-
-		if (
-			!checkMapCollision(
-				player.posX + speedX,
-				player.posY,
-				player.width,
-				player.height,
-				defaultMap
-			)
-		) {
-			player.posX += speedX;
-		}
-		if (
-			!checkMapCollision(
-				player.posX,
-				player.posY + speedY,
-				player.width,
-				player.height,
-				defaultMap
-			)
-		) {
-			player.posY += speedY;
-		}
 	}
-
 	updateMissiles();
 }
 
@@ -260,8 +204,8 @@ function render() {
 		if (checkingCollision(enemy)) {
 			socket.emit('hitEnemy', {
 				enemyId: enemy.id,
-				playerId: player.getId,
-				damage: player.getStats.damage,
+				playerId: player.id,
+				damage: player.stats.damage,
 			});
 		} else {
 			displayEnemy(enemy);
@@ -306,9 +250,20 @@ socket.on('game', (game: SharedSocketElements) => {
 	serverEnemies = game.enemies;
 	serverPlayers = game.players;
 
+	// Sync local player with server-authoritative state
+	const serverSelf = serverPlayers.find(p => p.id === localPlayerId);
+	if (serverSelf) {
+		player.posX = serverSelf.posX;
+		player.posY = serverSelf.posY;
+		player.angle = serverSelf.angle;
+		if (serverSelf.stats) {
+			player.stats = serverSelf.stats;
+		}
+	}
+
 	const myServerData = serverPlayers.find(p => p.id === localPlayerId);
 	if (myServerData) {
-		player.getStats.score = myServerData.stats.score;
+		player.stats.score = myServerData.stats.score;
 	}
 	displayStats(player);
 });
