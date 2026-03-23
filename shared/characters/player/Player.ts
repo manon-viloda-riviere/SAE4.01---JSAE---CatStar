@@ -16,6 +16,8 @@ export class Player extends Character {
 		this.id = Player.counter;
 		Player.counter++;
 		this.pseudo = pseudo;
+
+		this.stats.score=0; //reinitialize the score for every new player in game
 	}
 
 	// //getters

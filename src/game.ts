@@ -5,11 +5,10 @@ import { drawMap } from './map';
 
 import { displayStats } from './tools/utils';
 import { displayEnemy } from './characters/entity/enemy';
-import { io, type Socket } from 'socket.io-client';
-import type { SharedSocketElements, MoveEvent } from '@/shared/types';
-import { Missile } from './missile';
+import { io } from 'socket.io-client';
+import type { SharedSocketElements, MoveEvent } from '../shared/types';
+import { Missile } from '../shared/missile';
 import { router } from './router';
-import { checkMapCollision, defaultMap } from '../shared/map';
 
 // Persistent state across navigations
 let socket: Socket | null = null;
@@ -17,14 +16,33 @@ let gameLoopInterval: ReturnType<typeof setInterval> | null = null;
 let renderLoopId: number | null = null;
 let canvasResizeObserver: ResizeObserver | null = null;
 
-// Game state
-let canvas: HTMLCanvasElement;
-let context: CanvasRenderingContext2D;
-const missiles: Missile[] = [];
+//mouse region
 let mouseX = 0;
 let mouseY = 0;
+
+canvas.addEventListener('mousemove', event => {
+	const rect = canvas.getBoundingClientRect();
+	mouseX = event.clientX - rect.left;
+	mouseY = event.clientY - rect.top;
+});
+
+canvas.addEventListener('mousedown', () => {
+	const playerCenterX = player.posX + player.width / 2;
+	const playerCenterY = player.posY + player.height / 2;
+
+	const dx = mouseX - playerCenterX;
+	const dy = mouseY - playerCenterY;
+	const angle = Math.atan2(dy, dx);
+
+	socket.emit('shoot', angle);
+});
+
+// Game state received from server
 let serverEnemies: Enemy[] = [];
 let serverPlayers: Player[] = [];
+let serverMissiles: Missile[] = [];
+
+// todo: ask for name
 const player: Player = new Player('test');
 let localPlayerId: number = player.id;
 const sprite = new Image();
@@ -65,8 +83,6 @@ function updateGameKeyboard() {
 		player.angle = Math.atan2(dy, dx);
 		sendMoveEvent(player.angle);
 	}
-
-	updateMissiles();
 }
 
 function updateGameMouse() {
@@ -81,30 +97,7 @@ function updateGameMouse() {
 		player.angle = Math.atan2(dy, dx);
 		sendMoveEvent(player.angle);
 	}
-	updateMissiles();
-}
 
-function updateMissiles() {
-	//missiles update
-	for (let i = missiles.length - 1; i >= 0; i--) {
-		const missile = missiles[i];
-
-		//updating position of every missiles
-		missile.update();
-
-		//checking if the missile need to be destroyed
-		if (
-			checkMapCollision(
-				missile.posX,
-				missile.posY,
-				missile.size,
-				missile.size,
-				defaultMap
-			)
-		) {
-			missiles.splice(i, 1);
-		}
-	}
 }
 
 function renderPlayer(p: Player) {
@@ -132,7 +125,7 @@ function render() {
 
 	//drawing missiles
 	context.fillStyle = '#de3f1b'; // Couleur jaune/orange pour le missile
-	for (const missile of missiles) {
+	for (const missile of serverMissiles) {
 		context.beginPath();
 		// missile design: circles (can be changed)
 		context.arc(missile.posX, missile.posY, missile.size, 0, Math.PI * 2);
@@ -168,15 +161,7 @@ function render() {
 	// Render enemies from server
 	for (let i = serverEnemies.length - 1; i >= 0; i--) {
 		const enemy = serverEnemies[i];
-		if (checkingCollision(enemy)) {
-			socket?.emit('hitEnemy', {
-				enemyId: enemy.id,
-				playerId: player.id,
-				damage: player.stats.damage,
-			});
-		} else {
-			displayEnemy(enemy, context);
-		}
+		displayEnemy(enemy);
 	}
 
 	renderLoopId = requestAnimationFrame(render);
@@ -228,8 +213,11 @@ function cleanup() {
 export function main() {
 	console.log('Game started');
 
-	// Clean up any previous game session
-	cleanup();
+// Listen for game state updates from the server
+socket.on('game', (game: SharedSocketElements) => {
+	serverEnemies = game.enemies;
+	serverPlayers = game.players;
+	serverMissiles = game.missiles;
 
 	// Re-query DOM elements (new ones created by the router)
 	canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!;
