@@ -55,21 +55,17 @@ export class Game {
 			}
 
 			//with enemies
-			for (let j = this.enemies.length - 1; j >= 0; j--) {
-				const enemy = this.enemies[j];
-				if (
-					missile.posX >= enemy.posX &&
-					missile.posX <= enemy.posX + enemy.width &&
-					missile.posY >= enemy.posY &&
-					missile.posY <= enemy.posY + enemy.height
-				) {
-					//missile is touched by an enemy
-					const endingGame = this.handleEnemyHit(enemy.id, missile.playerId);
-					if (endingGame) {
-						return true;
-					}
-					this.missiles.splice(i, 1);
-				}
+			const hitEnemies = this.enemies.filter(enemy =>
+			missile.posX >= enemy.posX &&
+			missile.posX <= enemy.posX + enemy.width &&
+			missile.posY >= enemy.posY &&
+			missile.posY <= enemy.posY + enemy.height);
+
+			if (hitEnemies.length > 0) {
+				const endingGame = this.handleEnemyHit(hitEnemies[0].id, missile.playerId);
+				if (endingGame) return true;
+
+				this.missiles.splice(i, 1);
 			}
 		}
 		return isGameOver;
