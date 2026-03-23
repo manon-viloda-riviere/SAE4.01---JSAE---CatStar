@@ -1,11 +1,16 @@
 import { Player } from '../shared/characters/player/Player.ts';
 import { Enemy } from '../shared/characters/entity/enemy/enemy.ts';
+
 /**
  * @deprecated use map instead
  */
 export class Game {
 	players: Player[];
 	enemies: Enemy[];
+
+	// a variable to let know to other pages if the game was a win or a loose
+	winGame: boolean = false;
+
 	constructor(players: Player[], enemys: Enemy[]) {
 		this.enemies = enemys;
 		this.players = players;
@@ -14,10 +19,15 @@ export class Game {
 	/**
 	 * Gère les dégâts infligés à un ennemi
 	 */
-	handleEnemyHit(enemyId: number, playerId: number, damage: number) {
+	handleEnemyHit(enemyId: number, playerId: number) {
 		const enemyIndex = this.enemies.findIndex(
 			currentEnemy => currentEnemy.id === enemyId
 		);
+
+		const playerIndex = this.players.findIndex(
+			curentPLayer => curentPLayer.id === playerId
+		);
+
 
 		//enemy already killed
 		if (enemyIndex === -1) {
@@ -25,9 +35,10 @@ export class Game {
 		}
 
 		const enemy = this.enemies[enemyIndex];
+		const player = this.players[playerIndex];
 
 		// taking damage
-		enemy.stats.health -= damage;
+		player!.doDamage(enemy!);
 
 		// enemy is dead
 		if (enemy.stats.health <= 0) {

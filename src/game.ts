@@ -319,12 +319,8 @@ socket.on('connect', () => {
 	requestAnimationFrame(render);
 });
 
-// a variable to let know to other pages if the game was a win or a loose
-export let winGame: boolean = false;
-
-socket.on('gameOverWin', () => {
-	console.log('Victoire !');
+socket.on("endGame",() => {
 	socket.disconnect();
-	winGame = true;
 	router.navigate('/endingGamePage');
-});
+} )
+

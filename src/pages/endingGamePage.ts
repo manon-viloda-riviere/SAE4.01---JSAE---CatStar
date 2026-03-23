@@ -1,4 +1,4 @@
-import { winGame } from "../game.ts";
+import { winGame } from "@/server";
 
 export function initEndingPage() {
     const winGameHTML = document.querySelector("h1")!;
