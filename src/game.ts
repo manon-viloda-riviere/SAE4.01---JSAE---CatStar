@@ -10,21 +10,11 @@ import type { SharedSocketElements, MoveEvent } from '../shared/types';
 import { Missile } from '../shared/missile';
 import { router } from './router';
 
-const socket = io('http://localhost:8080', {
-	autoConnect: true,
-});
-
-// Canvas settings
-const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
-	context = canvas.getContext('2d')!;
-
-const canvasResizeObserver = new ResizeObserver(() => resampleCanvas());
-canvasResizeObserver.observe(canvas);
-
-function resampleCanvas() {
-	canvas.width = canvas.clientWidth;
-	canvas.height = canvas.clientHeight;
-}
+// Persistent state across navigations
+let socket: Socket | null = null;
+let gameLoopInterval: ReturnType<typeof setInterval> | null = null;
+let renderLoopId: number | null = null;
+let canvasResizeObserver: ResizeObserver | null = null;
 
 //mouse region
 let mouseX = 0;
@@ -55,16 +45,28 @@ let serverMissiles: Missile[] = [];
 // todo: ask for name
 const player: Player = new Player('test');
 let localPlayerId: number = player.id;
-
 const sprite = new Image();
 sprite.src = player.getSprite();
+
+// Sprite cache to avoid creating new Image objects every frame
+const spriteCache = new Map<string, HTMLImageElement>();
+
+function getCachedSprite(src: string): HTMLImageElement {
+	let img = spriteCache.get(src);
+	if (!img) {
+		img = new Image();
+		img.src = src;
+		spriteCache.set(src, img);
+	}
+	return img;
+}
 
 function sendMoveEvent(angle: number) {
 	const moveEvent: MoveEvent = {
 		directionAngle: angle,
 		player: player,
 	};
-	socket.emit('move', moveEvent);
+	socket?.emit('move', moveEvent);
 }
 
 function updateGameKeyboard() {
@@ -98,22 +100,6 @@ function updateGameMouse() {
 
 }
 
-// change to updateGameMouse or updateGameKeyboard
-setInterval(updateGameMouse, 1000 / 60);
-
-// Sprite cache to avoid creating new Image objects every frame
-const spriteCache = new Map<string, HTMLImageElement>();
-
-function getCachedSprite(src: string): HTMLImageElement {
-	let img = spriteCache.get(src);
-	if (!img) {
-		img = new Image();
-		img.src = src;
-		spriteCache.set(src, img);
-	}
-	return img;
-}
-
 function renderPlayer(p: Player) {
 	const playerSprite = getCachedSprite(p.spriteSource);
 	if (playerSprite.complete) {
@@ -135,7 +121,7 @@ function renderPlayer(p: Player) {
 function render() {
 	context.clearRect(0, 0, canvas.width, canvas.height);
 
-	drawMap();
+	drawMap(context);
 
 	//drawing missiles
 	context.fillStyle = '#de3f1b'; // Couleur jaune/orange pour le missile
@@ -178,20 +164,54 @@ function render() {
 		displayEnemy(enemy);
 	}
 
-	requestAnimationFrame(render);
+	renderLoopId = requestAnimationFrame(render);
+}
+
+function checkingCollision(enemy: Enemy): boolean {
+	for (let i = missiles.length - 1; i >= 0; i--) {
+		const missile = missiles[i];
+
+		if (
+			missile.posX >= enemy.posX &&
+			missile.posX <= enemy.posX + enemy.width &&
+			missile.posY >= enemy.posY &&
+			missile.posY <= enemy.posY + enemy.height
+		) {
+			//missile is touched by an enemy
+			missiles.splice(i, 1);
+			return true;
+		}
+	}
+	return false;
+}
+
+function cleanup() {
+	// Stop game loop
+	if (gameLoopInterval) {
+		clearInterval(gameLoopInterval);
+		gameLoopInterval = null;
+	}
+	// Stop render loop
+	if (renderLoopId) {
+		cancelAnimationFrame(renderLoopId);
+		renderLoopId = null;
+	}
+	// Stop observing canvas size
+	if (canvasResizeObserver) {
+		canvasResizeObserver.disconnect();
+		canvasResizeObserver = null;
+	}
+	// Remove socket listeners (but keep the connection alive)
+	if (socket) {
+		socket.off('assignPlayer');
+		socket.off('game');
+		socket.off('connect');
+		socket.off('gameOverWin');
+	}
 }
 
 export function main() {
 	console.log('Game started');
-	displayStats(player);
-}
-
-// Receive the player id assigned by the server
-socket.on('assignPlayer', (data: { playerId: number }) => {
-	localPlayerId = data.playerId;
-	player.id = data.playerId;
-	console.log('Assigned player id:', localPlayerId);
-});
 
 // Listen for game state updates from the server
 socket.on('game', (game: SharedSocketElements) => {
@@ -199,32 +219,90 @@ socket.on('game', (game: SharedSocketElements) => {
 	serverPlayers = game.players;
 	serverMissiles = game.missiles;
 
-	// Sync local player with server-authoritative state
-	const serverSelf = serverPlayers.find(p => p.id === localPlayerId);
-	if (serverSelf) {
-		player.posX = serverSelf.posX;
-		player.posY = serverSelf.posY;
-		player.angle = serverSelf.angle;
-		if (serverSelf.stats) {
-			player.stats = serverSelf.stats;
+	// Re-query DOM elements (new ones created by the router)
+	canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!;
+	context = canvas.getContext('2d')!;
+
+	// Canvas resize
+	function resampleCanvas() {
+		canvas.width = canvas.clientWidth;
+		canvas.height = canvas.clientHeight;
+	}
+	canvasResizeObserver = new ResizeObserver(() => resampleCanvas());
+	canvasResizeObserver.observe(canvas);
+
+	// Mouse events
+	canvas.addEventListener('mousemove', event => {
+		const rect = canvas.getBoundingClientRect();
+		mouseX = event.clientX - rect.left;
+		mouseY = event.clientY - rect.top;
+	});
+
+	canvas.addEventListener('mousedown', () => {
+		const playerCenterX = player.posX + player.width / 2;
+		const playerCenterY = player.posY + player.height / 2;
+
+		const dx = mouseX - playerCenterX;
+		const dy = mouseY - playerCenterY;
+		const angle = Math.atan2(dy, dx);
+
+		missiles.push(new Missile(playerCenterX, playerCenterY, angle));
+	});
+
+	// Create or reconnect socket
+	if (!socket) {
+		socket = io('http://localhost:8080', { autoConnect: true });
+	} else if (socket.disconnected) {
+		socket.connect();
+	}
+
+	// Socket event handlers
+	socket.on('assignPlayer', (data: { playerId: number }) => {
+		localPlayerId = data.playerId;
+		player.id = data.playerId;
+		console.log('Assigned player id:', localPlayerId);
+	});
+
+	socket.on('game', (game: SharedSocketElements) => {
+		serverEnemies = game.enemies;
+		serverPlayers = game.players;
+
+		// Sync local player with server-authoritative state
+		const serverSelf = serverPlayers.find(p => p.id === localPlayerId);
+		if (serverSelf) {
+			player.posX = serverSelf.posX;
+			player.posY = serverSelf.posY;
+			player.angle = serverSelf.angle;
+			if (serverSelf.stats) {
+				player.stats = serverSelf.stats;
+			}
 		}
+
+		const myServerData = serverPlayers.find(p => p.id === localPlayerId);
+		if (myServerData) {
+			player.stats.score = myServerData.stats.score;
+		}
+		displayStats(player);
+	});
+
+	socket.on('connect', () => {
+		console.log('Connected to server');
+		renderLoopId = requestAnimationFrame(render);
+	});
+
+	socket.on('gameOverWin', () => {
+		cleanup();
+		socket?.disconnect();
+		router.navigate('/winGamePage');
+	});
+
+	// If already connected (reconnecting to same socket), start render immediately
+	if (socket.connected) {
+		renderLoopId = requestAnimationFrame(render);
 	}
 
-	const myServerData = serverPlayers.find(p => p.id === localPlayerId);
-	if (myServerData) {
-		player.stats.score = myServerData.stats.score;
-	}
+	// Start game update loop
+	gameLoopInterval = setInterval(updateGameMouse, 1000 / 60);
+
 	displayStats(player);
-});
-
-// Start render loop once connected
-socket.on('connect', () => {
-	console.log('Connected to server');
-	requestAnimationFrame(render);
-});
-
-socket.on("gameOverWin",() => {
-	socket.disconnect();
-	router.navigate('/winGamePage');
-} )
-
+}

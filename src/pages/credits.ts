@@ -1,5 +1,4 @@
 // must match with credits.html div
-const devsContainer = document.querySelector('.dev-list');
 
 type DevInfos = {
 	prenom: string;
@@ -37,6 +36,7 @@ const devs: DevInfos[] = [
 ];
 
 export function renderDevs() {
+	const devsContainer = document.querySelector('.dev-list');
 	if (!devsContainer) return;
 	devsContainer.innerHTML = '';
 	devs.forEach(dev => {
