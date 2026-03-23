@@ -51,7 +51,7 @@ function initAGame(difficulty: number) {
 	console.log(`\n=== DÉBUT DU NIVEAU ${difficulty} ===`);
 }
 
-initAGame(1);
+//initAGame(1);
 
 const httpServer = http.createServer((_req, res) => {
 	res.statusCode = 200;
