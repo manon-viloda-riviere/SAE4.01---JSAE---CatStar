@@ -1,11 +1,8 @@
 import { Enemy } from '../../../shared/characters/entity/enemy/enemy';
 
-const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
-	context = canvas.getContext('2d')!;
-
 const enemySpriteCache = new Map<string, HTMLImageElement>();
 
-export function displayEnemy(enemy: Enemy) {
+export function displayEnemy(enemy: Enemy, context: CanvasRenderingContext2D) {
 	let enemySprite = enemySpriteCache.get(enemy.spriteSource);
 	if (!enemySprite) {
 		enemySprite = new Image();

@@ -5,67 +5,50 @@ import { drawMap } from './map';
 
 import { displayStats } from './tools/utils';
 import { displayEnemy } from './characters/entity/enemy';
-import { io } from 'socket.io-client';
+import { io, type Socket } from 'socket.io-client';
 import type { SharedSocketElements, MoveEvent } from '@/shared/types';
 import { Missile } from './missile';
 import { router } from './router';
 import { checkMapCollision, defaultMap } from '../shared/map';
 
-const socket = io('http://localhost:8080', {
-	autoConnect: true,
-});
+// Persistent state across navigations
+let socket: Socket | null = null;
+let gameLoopInterval: ReturnType<typeof setInterval> | null = null;
+let renderLoopId: number | null = null;
+let canvasResizeObserver: ResizeObserver | null = null;
 
-// Canvas settings
-const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
-	context = canvas.getContext('2d')!;
-
-const canvasResizeObserver = new ResizeObserver(() => resampleCanvas());
-canvasResizeObserver.observe(canvas);
-
-function resampleCanvas() {
-	canvas.width = canvas.clientWidth;
-	canvas.height = canvas.clientHeight;
-}
-
+// Game state
+let canvas: HTMLCanvasElement;
+let context: CanvasRenderingContext2D;
 const missiles: Missile[] = [];
-
-//mouse region
 let mouseX = 0;
 let mouseY = 0;
-
-canvas.addEventListener('mousemove', event => {
-	const rect = canvas.getBoundingClientRect();
-	mouseX = event.clientX - rect.left;
-	mouseY = event.clientY - rect.top;
-});
-
-canvas.addEventListener('mousedown', () => {
-	const playerCenterX = player.posX + player.width / 2;
-	const playerCenterY = player.posY + player.height / 2;
-
-	const dx = mouseX - playerCenterX;
-	const dy = mouseY - playerCenterY;
-	const angle = Math.atan2(dy, dx);
-
-	missiles.push(new Missile(playerCenterX, playerCenterY, angle));
-});
-
-// Game state received from server
 let serverEnemies: Enemy[] = [];
 let serverPlayers: Player[] = [];
-// todo: ask for name
 const player: Player = new Player('test');
 let localPlayerId: number = player.id;
-
 const sprite = new Image();
 sprite.src = player.getSprite();
+
+// Sprite cache to avoid creating new Image objects every frame
+const spriteCache = new Map<string, HTMLImageElement>();
+
+function getCachedSprite(src: string): HTMLImageElement {
+	let img = spriteCache.get(src);
+	if (!img) {
+		img = new Image();
+		img.src = src;
+		spriteCache.set(src, img);
+	}
+	return img;
+}
 
 function sendMoveEvent(angle: number) {
 	const moveEvent: MoveEvent = {
 		directionAngle: angle,
 		player: player,
 	};
-	socket.emit('move', moveEvent);
+	socket?.emit('move', moveEvent);
 }
 
 function updateGameKeyboard() {
@@ -124,22 +107,6 @@ function updateMissiles() {
 	}
 }
 
-// change to updateGameMouse or updateGameKeyboard
-setInterval(updateGameMouse, 1000 / 60);
-
-// Sprite cache to avoid creating new Image objects every frame
-const spriteCache = new Map<string, HTMLImageElement>();
-
-function getCachedSprite(src: string): HTMLImageElement {
-	let img = spriteCache.get(src);
-	if (!img) {
-		img = new Image();
-		img.src = src;
-		spriteCache.set(src, img);
-	}
-	return img;
-}
-
 function renderPlayer(p: Player) {
 	const playerSprite = getCachedSprite(p.spriteSource);
 	if (playerSprite.complete) {
@@ -161,7 +128,7 @@ function renderPlayer(p: Player) {
 function render() {
 	context.clearRect(0, 0, canvas.width, canvas.height);
 
-	drawMap();
+	drawMap(context);
 
 	//drawing missiles
 	context.fillStyle = '#de3f1b'; // Couleur jaune/orange pour le missile
@@ -202,17 +169,17 @@ function render() {
 	for (let i = serverEnemies.length - 1; i >= 0; i--) {
 		const enemy = serverEnemies[i];
 		if (checkingCollision(enemy)) {
-			socket.emit('hitEnemy', {
+			socket?.emit('hitEnemy', {
 				enemyId: enemy.id,
 				playerId: player.id,
 				damage: player.stats.damage,
 			});
 		} else {
-			displayEnemy(enemy);
+			displayEnemy(enemy, context);
 		}
 	}
 
-	requestAnimationFrame(render);
+	renderLoopId = requestAnimationFrame(render);
 }
 
 function checkingCollision(enemy: Enemy): boolean {
@@ -233,49 +200,121 @@ function checkingCollision(enemy: Enemy): boolean {
 	return false;
 }
 
-export function main() {
-	console.log('Game started');
-	displayStats(player);
+function cleanup() {
+	// Stop game loop
+	if (gameLoopInterval) {
+		clearInterval(gameLoopInterval);
+		gameLoopInterval = null;
+	}
+	// Stop render loop
+	if (renderLoopId) {
+		cancelAnimationFrame(renderLoopId);
+		renderLoopId = null;
+	}
+	// Stop observing canvas size
+	if (canvasResizeObserver) {
+		canvasResizeObserver.disconnect();
+		canvasResizeObserver = null;
+	}
+	// Remove socket listeners (but keep the connection alive)
+	if (socket) {
+		socket.off('assignPlayer');
+		socket.off('game');
+		socket.off('connect');
+		socket.off('gameOverWin');
+	}
 }
 
-// Receive the player id assigned by the server
-socket.on('assignPlayer', (data: { playerId: number }) => {
-	localPlayerId = data.playerId;
-	player.id = data.playerId;
-	console.log('Assigned player id:', localPlayerId);
-});
+export function main() {
+	console.log('Game started');
 
-// Listen for game state updates from the server
-socket.on('game', (game: SharedSocketElements) => {
-	serverEnemies = game.enemies;
-	serverPlayers = game.players;
+	// Clean up any previous game session
+	cleanup();
 
-	// Sync local player with server-authoritative state
-	const serverSelf = serverPlayers.find(p => p.id === localPlayerId);
-	if (serverSelf) {
-		player.posX = serverSelf.posX;
-		player.posY = serverSelf.posY;
-		player.angle = serverSelf.angle;
-		if (serverSelf.stats) {
-			player.stats = serverSelf.stats;
+	// Re-query DOM elements (new ones created by the router)
+	canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!;
+	context = canvas.getContext('2d')!;
+
+	// Canvas resize
+	function resampleCanvas() {
+		canvas.width = canvas.clientWidth;
+		canvas.height = canvas.clientHeight;
+	}
+	canvasResizeObserver = new ResizeObserver(() => resampleCanvas());
+	canvasResizeObserver.observe(canvas);
+
+	// Mouse events
+	canvas.addEventListener('mousemove', event => {
+		const rect = canvas.getBoundingClientRect();
+		mouseX = event.clientX - rect.left;
+		mouseY = event.clientY - rect.top;
+	});
+
+	canvas.addEventListener('mousedown', () => {
+		const playerCenterX = player.posX + player.width / 2;
+		const playerCenterY = player.posY + player.height / 2;
+
+		const dx = mouseX - playerCenterX;
+		const dy = mouseY - playerCenterY;
+		const angle = Math.atan2(dy, dx);
+
+		missiles.push(new Missile(playerCenterX, playerCenterY, angle));
+	});
+
+	// Create or reconnect socket
+	if (!socket) {
+		socket = io('http://localhost:8080', { autoConnect: true });
+	} else if (socket.disconnected) {
+		socket.connect();
+	}
+
+	// Socket event handlers
+	socket.on('assignPlayer', (data: { playerId: number }) => {
+		localPlayerId = data.playerId;
+		player.id = data.playerId;
+		console.log('Assigned player id:', localPlayerId);
+	});
+
+	socket.on('game', (game: SharedSocketElements) => {
+		serverEnemies = game.enemies;
+		serverPlayers = game.players;
+
+		// Sync local player with server-authoritative state
+		const serverSelf = serverPlayers.find(p => p.id === localPlayerId);
+		if (serverSelf) {
+			player.posX = serverSelf.posX;
+			player.posY = serverSelf.posY;
+			player.angle = serverSelf.angle;
+			if (serverSelf.stats) {
+				player.stats = serverSelf.stats;
+			}
 		}
+
+		const myServerData = serverPlayers.find(p => p.id === localPlayerId);
+		if (myServerData) {
+			player.stats.score = myServerData.stats.score;
+		}
+		displayStats(player);
+	});
+
+	socket.on('connect', () => {
+		console.log('Connected to server');
+		renderLoopId = requestAnimationFrame(render);
+	});
+
+	socket.on('gameOverWin', () => {
+		cleanup();
+		socket?.disconnect();
+		router.navigate('/winGamePage');
+	});
+
+	// If already connected (reconnecting to same socket), start render immediately
+	if (socket.connected) {
+		renderLoopId = requestAnimationFrame(render);
 	}
 
-	const myServerData = serverPlayers.find(p => p.id === localPlayerId);
-	if (myServerData) {
-		player.stats.score = myServerData.stats.score;
-	}
+	// Start game update loop
+	gameLoopInterval = setInterval(updateGameMouse, 1000 / 60);
+
 	displayStats(player);
-});
-
-// Start render loop once connected
-socket.on('connect', () => {
-	console.log('Connected to server');
-	requestAnimationFrame(render);
-});
-
-socket.on("gameOverWin",() => {
-	socket.disconnect();
-	router.navigate('/winGamePage');
-} )
-
+}

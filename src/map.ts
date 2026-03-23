@@ -1,16 +1,11 @@
 import { defaultMap, TILE_TYPES } from '../shared/map.ts';
 
-// Canvas settings
-const canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
-	context = canvas.getContext('2d')!;
-
-
 export type Map = {
 	TILE_SIZE: number;
 	arenaMap: number[][];
 };
 
-export function drawMap() {
+export function drawMap(context: CanvasRenderingContext2D) {
 	for (let y = 0; y < defaultMap.arenaMap.length; y++) {
 		for (let x = 0; x < defaultMap.arenaMap[y].length; x++) {
 			const tileX = x * defaultMap.TILE_SIZE;
