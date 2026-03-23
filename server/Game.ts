@@ -1,41 +1,47 @@
 import { Player } from '../shared/characters/player/Player.ts';
 import { Enemy } from '../shared/characters/entity/enemy/enemy.ts';
+import { checkMapCollision, type Map } from '../shared/map.ts';
+import type { SharedSocketElements } from '@/shared/types.ts';
 /**
  * @deprecated use map instead
  */
 export class Game {
 	players: Player[];
 	enemies: Enemy[];
-	constructor(players: Player[], enemys: Enemy[]) {
+	map: Map;
+	constructor(players: Player[], enemys: Enemy[], map: Map) {
 		this.enemies = enemys;
 		this.players = players;
+		this.map = map;
 	}
 
 	/**
 	 * Gère les dégâts infligés à un ennemi
 	 */
 	handleEnemyHit(enemyId: number, playerId: number, damage: number) {
-		const enemyIndex = this.enemies.findIndex(currentEnemy => currentEnemy.id === enemyId);
-		
+		const enemyIndex = this.enemies.findIndex(
+			currentEnemy => currentEnemy.id === enemyId
+		);
+
 		//enemy already killed
 		if (enemyIndex === -1) {
-			return; 
+			return;
 		}
 
 		const enemy = this.enemies[enemyIndex];
-		
+
 		// taking damage
 		enemy.stats.health -= damage;
 
 		// enemy is dead
 		if (enemy.stats.health <= 0) {
 			// applying the score to the right player
-			const player = this.players.find(p => p.getId === playerId);
+			const player = this.players.find(p => p.id === playerId);
 			if (player) {
 				player.addScore(enemy.stats.score);
 			}
 			this.enemies.splice(enemyIndex, 1);
-			console.log("ennemy killed !");
+			console.log('ennemy killed !');
 		}
 	}
 
@@ -56,6 +62,46 @@ export class Game {
 	 *
 	 */
 	movePlayer(player: Player, directionAngle: number) {
-		throw new Error('must be implimented');
+		const currentPlayer = this.players.find(e => e.id === player.id);
+		// no p found
+		if (!currentPlayer) {
+			console.log('cannot find user');
+			return;
+		}
+		// update player && check colesion map
+		const speedX = Math.cos(directionAngle) * currentPlayer.stats.speed * 0.5;
+		const speedY = Math.sin(directionAngle) * currentPlayer.stats.speed * 0.5;
+
+		if (
+			!checkMapCollision(
+				currentPlayer.posX + speedX,
+				currentPlayer.posY,
+				currentPlayer.width,
+				currentPlayer.height,
+				this.map
+			)
+		) {
+			currentPlayer.posX += speedX;
+		}
+		if (
+			!checkMapCollision(
+				currentPlayer.posX,
+				currentPlayer.posY + speedY,
+				currentPlayer.width,
+				currentPlayer.height,
+				this.map
+			)
+		) {
+			currentPlayer.posY += speedY;
+		}
+		currentPlayer.angle = directionAngle;
+	}
+
+	getGameState(): SharedSocketElements {
+		return {
+			players: this.players,
+			enemies: this.enemies,
+			map: this.map,
+		};
 	}
 }

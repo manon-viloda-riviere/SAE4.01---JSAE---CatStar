@@ -30,7 +30,13 @@ export class Character {
 	health(health: number) {
 		this.stats.health += health;
 	}
-	move(angle: number){
-		
+	move(angle: number, canvasWidth: number, canvasHeight: number) {
+		const speedX = Math.cos(angle) * this.stats.speed * 0.5;
+		const speedY = Math.sin(angle) * this.stats.speed * 0.5;
+		this.posX += speedX;
+		this.posY += speedY;
+		// keep in canvas
+		this.posX = Math.max(0, Math.min(this.posX, canvasWidth - this.width));
+		this.posY = Math.max(0, Math.min(this.posY, canvasHeight - this.height));
 	}
 }
