@@ -32,7 +32,6 @@ function spawnEnemies(numberOfEnemies: number) {
 spawnEnemies(3);
 
 const map = defaultMap;
-const gameInstance = new Game(players, enemies, map);
 const httpServer = http.createServer((_req, res) => {
 	res.statusCode = 200;
 	res.setHeader('Content-Type', 'text/plain');
@@ -52,7 +51,13 @@ setInterval(() => {
 		}
 		e.moveToPlayer(game.players[0], 3000, 3000);
 	});
-	io.emit('game', game.getGameState());
+	const isGameOver = game.updateMissiles();
+    
+    if (isGameOver) {
+		io.emit('gameOverWin');
+    } else {
+	    io.emit('game', game.getGameState());
+    }
 }, 1000 / 60);
 
 io.on('connection', socket => {
@@ -86,7 +91,7 @@ io.on('connection', socket => {
 		'hitEnemy',
 		(data: { enemyId: number; playerId: number; damage: number }) => {
 			// damaged handled in game class
-			const gameOver = gameInstance.handleEnemyHit(
+			const gameOver = game.handleEnemyHit(
 				data.enemyId,
 				data.playerId,
 			);
@@ -100,6 +105,9 @@ io.on('connection', socket => {
 			}
 		}
 	);
+	socket.on('shoot', (angle: number) => {
+		game.playerShoot(newPlayer.id, angle);
+	});
 	socket.on('disconnect', () => {
 		// Remove the player from the list
 		const index = game.players.findIndex(p => p.id === newPlayer.id);
