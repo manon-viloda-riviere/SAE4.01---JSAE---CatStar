@@ -5,16 +5,36 @@ import { drawMap } from './map';
 
 import { displayStats } from './tools/utils';
 import { displayEnemy } from './characters/entity/enemy';
-import { io } from 'socket.io-client';
+import { io, type Socket } from 'socket.io-client';
 import type { SharedSocketElements, MoveEvent } from '../shared/types';
 import { Missile } from '../shared/missile';
 import { router } from './router';
+
+// Game state
+let canvas: HTMLCanvasElement;
+let context: CanvasRenderingContext2D;
 
 // Persistent state across navigations
 let socket: Socket | null = null;
 let gameLoopInterval: ReturnType<typeof setInterval> | null = null;
 let renderLoopId: number | null = null;
 let canvasResizeObserver: ResizeObserver | null = null;
+
+socket = io('http://localhost:8080', {
+	autoConnect: true,
+});
+
+// Canvas settings
+canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!,
+	context = canvas.getContext('2d')!;
+
+canvasResizeObserver = new ResizeObserver(() => resampleCanvas());
+canvasResizeObserver.observe(canvas);
+
+function resampleCanvas() {
+	canvas.width = canvas.clientWidth;
+	canvas.height = canvas.clientHeight;
+}
 
 //mouse region
 let mouseX = 0;
@@ -34,7 +54,7 @@ canvas.addEventListener('mousedown', () => {
 	const dy = mouseY - playerCenterY;
 	const angle = Math.atan2(dy, dx);
 
-	socket.emit('shoot', angle);
+	socket?.emit('shoot', angle);
 });
 
 // Game state received from server
@@ -161,29 +181,12 @@ function render() {
 	// Render enemies from server
 	for (let i = serverEnemies.length - 1; i >= 0; i--) {
 		const enemy = serverEnemies[i];
-		displayEnemy(enemy);
+		displayEnemy(enemy, context);
 	}
 
 	renderLoopId = requestAnimationFrame(render);
 }
 
-function checkingCollision(enemy: Enemy): boolean {
-	for (let i = missiles.length - 1; i >= 0; i--) {
-		const missile = missiles[i];
-
-		if (
-			missile.posX >= enemy.posX &&
-			missile.posX <= enemy.posX + enemy.width &&
-			missile.posY >= enemy.posY &&
-			missile.posY <= enemy.posY + enemy.height
-		) {
-			//missile is touched by an enemy
-			missiles.splice(i, 1);
-			return true;
-		}
-	}
-	return false;
-}
 
 function cleanup() {
 	// Stop game loop
@@ -214,10 +217,8 @@ export function main() {
 	console.log('Game started');
 
 // Listen for game state updates from the server
-socket.on('game', (game: SharedSocketElements) => {
-	serverEnemies = game.enemies;
-	serverPlayers = game.players;
-	serverMissiles = game.missiles;
+socket?.on('game', (game: SharedSocketElements) => {
+	cleanup();
 
 	// Re-query DOM elements (new ones created by the router)
 	canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!;
@@ -230,24 +231,6 @@ socket.on('game', (game: SharedSocketElements) => {
 	}
 	canvasResizeObserver = new ResizeObserver(() => resampleCanvas());
 	canvasResizeObserver.observe(canvas);
-
-	// Mouse events
-	canvas.addEventListener('mousemove', event => {
-		const rect = canvas.getBoundingClientRect();
-		mouseX = event.clientX - rect.left;
-		mouseY = event.clientY - rect.top;
-	});
-
-	canvas.addEventListener('mousedown', () => {
-		const playerCenterX = player.posX + player.width / 2;
-		const playerCenterY = player.posY + player.height / 2;
-
-		const dx = mouseX - playerCenterX;
-		const dy = mouseY - playerCenterY;
-		const angle = Math.atan2(dy, dx);
-
-		missiles.push(new Missile(playerCenterX, playerCenterY, angle));
-	});
 
 	// Create or reconnect socket
 	if (!socket) {
@@ -305,4 +288,5 @@ socket.on('game', (game: SharedSocketElements) => {
 	gameLoopInterval = setInterval(updateGameMouse, 1000 / 60);
 
 	displayStats(player);
-}
+
+})}
