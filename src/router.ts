@@ -105,17 +105,26 @@ const niveauPage: Route = {
 	navigatorButtonClass: ['.parameterButton '],
 };
 
-const endingGamePage: Route = {
+const winGamePage: Route = {
 	file_path: '/views/endingGamePage.html',
-	path: '/endingGamePage',
+	path: '/winGamePage',
 	navigatorButtonClass: ['.debug'],
 	script: () => {
-		import('./pages/endingGamePage').then(m => m.initEndingPage());
+		import('./pages/endingGamePage').then(m => m.initEndingPage(true));
+	},
+};
+
+const looseGamePage: Route = {
+	file_path: '/views/endingGamePage.html',
+	path: '/looseGamePage',
+	navigatorButtonClass: ['.debug'],
+	script: () => {
+		import('./pages/endingGamePage').then(m => m.initEndingPage(false));
 	},
 };
 
 // need to push all page to route for navigate
-const routes: Route[] = [defaultRoute, secondPage, gameRoute, creditsPage,niveauPage, endingGamePage];
+const routes: Route[] = [defaultRoute, secondPage, gameRoute, creditsPage,niveauPage, winGamePage, looseGamePage];
 export const router = new Router(
 	defaultRoute,
 	routes,

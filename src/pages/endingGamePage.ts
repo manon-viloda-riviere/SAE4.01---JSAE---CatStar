@@ -1,6 +1,4 @@
-import { winGame } from "@/server";
-
-export function initEndingPage() {
+export function initEndingPage(winGame: boolean) {
     const winGameHTML = document.querySelector("h1")!;
     console.log("Victoire : ", winGame);
     

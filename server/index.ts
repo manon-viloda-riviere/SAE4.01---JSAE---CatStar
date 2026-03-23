@@ -12,7 +12,6 @@ const PORT = process.env.PORT || '8080';
 
 const enemies: Enemy[] = [];
 const players: Player[] = [];
-export let winGame=false;
 // init ennemies
 
 function spawnEnemies(numberOfEnemies: number) {
@@ -92,6 +91,7 @@ io.on('connection', socket => {
 			);
 
 			if (gameOver) {
+				console.log('Victoire !');
 				io.emit('gameOverWin');
 			} else {
 				//broadcast updated with enemy updated
@@ -108,12 +108,6 @@ io.on('connection', socket => {
 		console.log(`Déconnexion du client ${socket.id}, joueur retiré`);
 		// Broadcast updated state so remaining clients see the player removed
 		io.emit('game', gameData);
-	});
-
-	socket.on('gameOverWin', () => {
-		console.log('Victoire !');
-		winGame = true;
-		io.emit("endGame", gameData);
 	});
 
 });

@@ -319,8 +319,8 @@ socket.on('connect', () => {
 	requestAnimationFrame(render);
 });
 
-socket.on("endGame",() => {
+socket.on("gameOverWin",() => {
 	socket.disconnect();
-	router.navigate('/endingGamePage');
+	router.navigate('/winGamePage');
 } )
 
