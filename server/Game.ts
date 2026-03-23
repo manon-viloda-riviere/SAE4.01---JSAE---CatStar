@@ -2,6 +2,8 @@ import { Player } from '../shared/characters/player/Player.ts';
 import { Enemy } from '../shared/characters/entity/enemy/enemy.ts';
 import { checkMapCollision, type Map } from '../shared/map.ts';
 import type { SharedSocketElements } from '@/shared/types.ts';
+import { Missile } from '../shared/missile.ts';
+import { defaultMap } from '../shared/map.ts';
 
 /**
  * @deprecated use map instead
@@ -9,6 +11,7 @@ import type { SharedSocketElements } from '@/shared/types.ts';
 export class Game {
 	players: Player[];
 	enemies: Enemy[];
+	missiles: Missile[] = [];
 	map: Map;
 
 	// a variable to let know to other pages if the game was a win or a loose
@@ -18,6 +21,54 @@ export class Game {
 		this.enemies = enemys;
 		this.players = players;
 		this.map = map;
+	}
+
+	playerShoot(playerId: number, angle: number) {
+		const player = this.players.find(p => p.id === playerId);
+		if (player) {
+			const startX = player.posX + player.width / 2;
+			const startY = player.posY + player.height / 2;
+			this.missiles.push(
+				new Missile(startX, startY, angle, player.id, player.stats.damage)
+			);
+		}
+	}
+
+	updateMissiles() :boolean{
+		let isGameOver = false;
+		//checking collisions
+		for (let i = this.missiles.length - 1; i >= 0; i--) {
+			const missile = this.missiles[i];
+			missile.update();
+
+			//with map
+			if (
+				checkMapCollision(
+					missile.posX,
+					missile.posY,
+					missile.size,
+					missile.size,
+					defaultMap
+				)
+			) {
+				this.missiles.splice(i, 1);
+			}
+
+			//with enemies
+			const hitEnemies = this.enemies.filter(enemy =>
+			missile.posX >= enemy.posX &&
+			missile.posX <= enemy.posX + enemy.width &&
+			missile.posY >= enemy.posY &&
+			missile.posY <= enemy.posY + enemy.height);
+
+			if (hitEnemies.length > 0) {
+				const endingGame = this.handleEnemyHit(hitEnemies[0].id, missile.playerId);
+				if (endingGame) return true;
+
+				this.missiles.splice(i, 1);
+			}
+		}
+		return isGameOver;
 	}
 
 	/**
@@ -31,7 +82,6 @@ export class Game {
 		const player = this.players.find(
 			curentPLayer => curentPLayer.id === playerId
 		);
-
 
 		//enemy already killed
 		if (enemyIndex === -1) {
@@ -117,6 +167,7 @@ export class Game {
 			players: this.players,
 			enemies: this.enemies,
 			map: this.map,
+			missiles: this.missiles
 		};
 	}
 }
