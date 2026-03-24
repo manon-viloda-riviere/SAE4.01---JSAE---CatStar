@@ -13,4 +13,6 @@ export type MoveEvent = {
 	// mouse = Math.acos((x1 - x0) / Hypoth)
 	directionAngle: number;
 	player: Player;
+	currentVx: number;
+	currentVy: number;
 };

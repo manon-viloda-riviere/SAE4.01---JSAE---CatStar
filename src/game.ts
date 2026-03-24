@@ -32,6 +32,14 @@ sprite.src = player.getSprite();
 // Sprite cache to avoid creating new Image objects every frame
 const spriteCache = new Map<string, HTMLImageElement>();
 
+//moving params
+
+let currentVx = 0;
+let currentVy = 0;
+const acceleration = 0.05;
+const friction = 0.85;
+const MAX_SPEED = player.stats.speed;
+
 function getCachedSprite(src: string): HTMLImageElement {
 	let img = spriteCache.get(src);
 	if (!img) {
@@ -46,6 +54,8 @@ function sendMoveEvent(angle: number) {
 	const moveEvent: MoveEvent = {
 		directionAngle: angle,
 		player: player,
+		currentVx,
+		currentVy,
 	};
 	socket?.emit('move', moveEvent);
 }
@@ -54,19 +64,34 @@ function updateGameKeyboard() {
 	let dx = 0;
 	let dy = 0;
 
-	if (isRight()) dx += 1;
-	else if (isLeft()) dx -= 1;
+	if (isRight()) dx += acceleration;
+	if (isLeft()) dx -= acceleration;
 
-	if (isUp()) dy -= 1;
-	else if (isDown()) dy += 1;
+	if (isUp()) dy -= acceleration;
+	if (isDown()) dy += acceleration;
+	
+	//glissement du joueur
+	if (dx === 0) currentVx *= friction;
+	if (dy === 0) currentVy *= friction;
 
-	if (dx !== 0 || dy !== 0) {
-		player.angle = Math.atan2(dy, dx);
-		sendMoveEvent(player.angle);
+	currentVx += dx;
+	currentVy += dy;
+
+	//increasing speed
+	const speed = Math.hypot(currentVx, currentVy); // for the diagonales, speed is rad(x²+y²), an addition would increase twice the speed
+	if (speed > MAX_SPEED) {
+		currentVx = (currentVx / speed) * MAX_SPEED;
+		currentVy = (currentVy / speed) * MAX_SPEED;
+	}
+
+	if (speed > 0.1) {
+		player.angle = Math.atan2(currentVy, currentVx);
+	    sendMoveEvent(player.angle);
 	}
 }
 
 function updateGameMouse() {
+
 	const playerCenterX = player.posX + player.width / 2;
 	const playerCenterY = player.posY + player.height / 2;
 
@@ -74,10 +99,21 @@ function updateGameMouse() {
 	const dy = mouseY - playerCenterY;
 	const distance = Math.hypot(dx, dy);
 
-	if (distance > player.stats.speed) {
-		player.angle = Math.atan2(dy, dx);
-		sendMoveEvent(player.angle);
+	if (distance < 10) {
+        currentVx *= friction;
+        currentVy *= friction;
+
+    } else {
+		const speedFactor = Math.min(distance / 200, 1);
+		const targetSpeed = speedFactor * MAX_SPEED; 
+		const angle = Math.atan2(dy, dx);
+        currentVx = Math.cos(angle) * targetSpeed;
+        currentVy = Math.sin(angle) * targetSpeed;
+        player.angle = angle;
 	}
+	if (Math.hypot(currentVx, currentVy) > 0.1) {
+	    sendMoveEvent(player.angle);
+    }
 }
 
 function renderPlayer(p: Player) {
@@ -250,7 +286,9 @@ export function main() {
 	}
 
 	// Start game update loop
-	gameLoopInterval = setInterval(updateGameMouse, 1000 / 60);
-
+	gameLoopInterval = setInterval(() => {
+		//updateGameMouse();
+		updateGameKeyboard();
+    }, 1000 / 60);
 	displayStats(player);
 }
