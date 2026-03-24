@@ -193,14 +193,7 @@ export function main() {
 	});
 
 	canvas.addEventListener('mousedown', () => {
-		const playerCenterX = player.posX + player.width / 2;
-		const playerCenterY = player.posY + player.height / 2;
-
-		const dx = mouseX - playerCenterX;
-		const dy = mouseY - playerCenterY;
-		const angle = Math.atan2(dy, dx);
-
-		socket?.emit('shoot', angle);
+		socket!.emit('shoot', player.angle);
 	});
 
 	// Create or reconnect socket
