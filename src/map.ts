@@ -1,5 +1,23 @@
 import { defaultMap, TILE_TYPES } from '../shared/map.ts';
 
+const images = {
+    grass: [new Image(), new Image(), new Image()],
+    path: [new Image(), new Image()],
+    wall: new Image(),
+    water: new Image()
+};
+
+images.grass[0].src = '../images/map/grass/flower-grass.png';
+images.grass[1].src = '../images/map/grass/grass-dark.png';
+images.grass[2].src = '../images/map/grass/grass-light.png';
+
+images.path[0].src = '../images/map/path/path.png';
+images.path[1].src = '../images/map/path/path-light.png';
+
+images.wall.src = '../images/map/wall/grassyWall.png';
+images.water.src = '../images/map/water/water.png';
+
+
 export type Map = {
 	TILE_SIZE: number;
 	arenaMap: number[][];
@@ -12,23 +30,29 @@ export function drawMap(context: CanvasRenderingContext2D) {
 			const tileY = y * defaultMap.TILE_SIZE;
 			const size = defaultMap.TILE_SIZE;
 
-			let color: string;
+			let mapImage: HTMLImageElement | null = null;
 
 			switch (defaultMap.arenaMap[y][x]) {
 				case TILE_TYPES.WALL:
-					color = '#a06340';
+					mapImage = images.wall;
 					break;
 				case TILE_TYPES.WATER:
-					color = '#0887b8';
+					mapImage = images.water;
 					break;
 				case TILE_TYPES.GRASS:
-					color = '#2a862d';
+					const grassIndex = (x + y) % 3; 
+                    mapImage = images.grass[grassIndex];
 					break;
 				default: //path
-					color = '#e9cf9e';
+					const pathIndex = (x + y) % 2; 
+                    mapImage = images.path[pathIndex];
 			}
-			context.fillStyle = color;
-			context.fillRect(tileX, tileY, size, size);
+			if (mapImage && mapImage.complete) {
+                context.drawImage(mapImage, tileX, tileY, size, size);
+            } else {
+                context.fillStyle = '#000000'; 
+                context.fillRect(tileX, tileY, size, size);
+            }
 		}
 	}
 }
