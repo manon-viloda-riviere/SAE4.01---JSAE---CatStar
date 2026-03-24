@@ -16,7 +16,13 @@ export class Enemy extends Character implements Entity {
 	// angle de mouv
 	moveAngle: number = Math.random();
 	constructor(
-		stats: Stats,
+		stats: Stats  ={
+			health: 50,
+			damage: 10,
+			score: 50,
+			level: 1,
+			speed: 2,
+		},
 		spriteSource: string = defaultEnemySource,
 		width: number = 25,
 		height: number = 40
