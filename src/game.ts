@@ -229,7 +229,7 @@ export function main() {
 	});
 
 	canvas.addEventListener('mousedown', () => {
-		socket!.emit('shoot', player.angle);
+		socket?.emit('shoot', player.angle);
 	});
 
 	// Create or reconnect socket
