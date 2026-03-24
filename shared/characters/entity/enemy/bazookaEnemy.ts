@@ -1,4 +1,3 @@
-import type { Player } from '../../player/Player.ts';
 import type { Stats } from '../../type.ts';
 import { Enemy } from './enemy.ts';
 
