@@ -108,7 +108,7 @@ const niveauPage: Route = {
 const endingGamePage: Route = {
 	file_path: '/views/endingGamePage.html',
 	path: '/endingGamePage',
-	navigatorButtonClass: ['.debug'],
+	navigatorButtonClass: [''],
 };
 
 // need to push all page to route for navigate
