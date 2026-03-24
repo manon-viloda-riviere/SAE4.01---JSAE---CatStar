@@ -14,7 +14,7 @@ images.grass[2].src = '../images/map/grass/grass-light.png';
 images.path[0].src = '../images/map/path/path.png';
 images.path[1].src = '../images/map/path/path-light.png';
 
-images.wall.src = '../images/map/wall/wall.png';
+images.wall.src = '../images/map/wall/grassyWall.png';
 images.water.src = '../images/map/water/water.png';
 
 
