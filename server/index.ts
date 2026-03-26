@@ -6,6 +6,9 @@ import { Player } from '../shared/characters/player/Player.ts';
 import type { MoveEvent } from '../shared/types.ts';
 import { defaultMap } from '../shared/map.ts';
 import { Game } from './Game.ts';
+import { randomInt } from 'crypto';
+import { Heart } from '../shared/bonus/heart.ts';
+import { SpeedBoost } from '../shared/bonus/speedBoost.ts';
 
 
 const PORT = process.env.PORT || '8080';
@@ -16,7 +19,7 @@ let difficulty = 1; //easy
 //let enemies: Enemy[] = [];
 //let players: Player[] = [];
 const map = defaultMap;
-const game = new Game([], [], map);
+const game = new Game([], [], [], map);
 
 // init ennemies
 
@@ -34,20 +37,46 @@ function spawnEnemies(numberOfEnemies: number) {
 	console.log(`${numberOfEnemies} ennemis genérés`);
 }
 
+function getBonusNumberInGame (): number {
+	return game.bonus.length;
+}
+
+function spawnBonus(bonusNumber: number) {
+	for (let i = 0; i < bonusNumber - getBonusNumberInGame(); i++) { //number of bonus possible in the game will always stay the same
+		
+		const randomBonus = randomInt(2); //randomly choosing a heart or a speed boost
+		let newBonus;
+		if (randomBonus == 0) { // Heart
+			newBonus = new Heart();
+		} else {
+			newBonus = new SpeedBoost();
+		}
+		game.bonus.push(newBonus);
+	}
+	console.log(`génération d'un bonus`);
+}
+
 function initAGame(difficulty: number) {
 	game.enemies = [];
 	game.missiles = [];
 	game.players = [];
+	game.bonus = [];
 
 	let numberOfEnemies:number = 3; //default number
+	let numberOfBonusInGame: number;
+
 	if (difficulty === 1) {
 		numberOfEnemies = 3;
+		numberOfBonusInGame = 5;
 	} else if (difficulty === 2) {
 		numberOfEnemies = 6;
+		numberOfBonusInGame = 2
 	} else {
 		numberOfEnemies = 10;
+		numberOfBonusInGame = 0;
 	}
 	spawnEnemies(numberOfEnemies);
+	spawnBonus (numberOfBonusInGame);
 	console.log(`\n=== DÉBUT DU NIVEAU ${difficulty} ===`);
 }
 
@@ -62,6 +91,7 @@ const io = new IOServer(httpServer, { cors: { origin: true } });
 
 // 60s
 setInterval(() => {
+	game.updateBonus();
 	game.enemies.forEach(e => {
 		if (game.players.length <= 0) {
 			// admit canvac 3K X 3K (impossible xd)
