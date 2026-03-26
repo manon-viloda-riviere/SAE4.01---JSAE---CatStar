@@ -97,12 +97,12 @@ io.on('connection', socket => {
 	});
 	socket.on('move', (moveEvent: MoveEvent) => {
 		// moveEvent.player is a plain object from socket.io, not a Player instance
-		const player = game.players.find(p => p.id === moveEvent.player.id);
+		const player = game.players.find(p => p.id === newPlayer.id);
 		if (!player) {
 			log(`Player with id ${moveEvent.player.id} not found`);
 			return;
 		}
-		game.movePlayer(player, moveEvent.directionAngle);
+		game.movePlayer(player, moveEvent.currentVx, moveEvent.currentVy, moveEvent.directionAngle);
 		// when player move, send new game state to all clients
 		io.emit('game', game.getGameState());
 	});

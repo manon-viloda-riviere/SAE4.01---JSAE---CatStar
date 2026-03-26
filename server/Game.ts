@@ -126,16 +126,16 @@ export class Game {
 	 * Math.acos((x1 - x0) / Hypoth)
 	 *
 	 */
-	movePlayer(player: Player, directionAngle: number) {
+	movePlayer(player: Player, vx: number, vy: number, directionAngle: number) {
 		const currentPlayer = this.players.find(e => e.id === player.id);
 		// no p found
 		if (!currentPlayer) {
 			console.log('cannot find user');
 			return;
 		}
-		// update player && check colesion map
-		const speedX = Math.cos(directionAngle) * currentPlayer.stats.speed * 0.5;
-		const speedY = Math.sin(directionAngle) * currentPlayer.stats.speed * 0.5;
+		// update player && check collision map
+		const speedX = vx;
+		const speedY = vy;
 
 		if (
 			!checkMapCollision(
