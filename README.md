@@ -54,4 +54,4 @@ Pour lancer le jeu sur le port 8000:   ``` npm start```
 
 Pour lancer le server : ```node server/index.ts```
 
-Lien du jeu : ```http://localhost:8000/``
+Lien du jeu : <http://localhost:8000/>
