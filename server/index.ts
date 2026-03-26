@@ -10,9 +10,7 @@ import { randomInt } from 'crypto';
 import { Heart } from '../shared/bonus/heart.ts';
 import { SpeedBoost } from '../shared/bonus/speedBoost.ts';
 
-
 const PORT = process.env.PORT || '8080';
-
 
 let difficulty = 1; //easy
 
@@ -37,24 +35,28 @@ function spawnEnemies(numberOfEnemies: number) {
 	console.log(`${numberOfEnemies} ennemis genérés`);
 }
 
-function getBonusNumberInGame (): number {
+function getBonusNumberInGame(): number {
 	return game.bonus.length;
 }
 
 function spawnBonus(bonusNumber: number) {
-	for (let i = 0; i < bonusNumber - getBonusNumberInGame(); i++) { //number of bonus possible in the game will always stay the same
-		
+	for (let i = 0; i < bonusNumber - getBonusNumberInGame(); i++) {
+		//number of bonus possible in the game will always stay the same
+
 		const randomBonus = randomInt(2); //randomly choosing a heart or a speed boost
 		let newBonus;
-		if (randomBonus == 0) { // Heart
+		if (randomBonus == 0) {
+			// Heart
 			newBonus = new Heart();
 		} else {
 			newBonus = new SpeedBoost();
 		}
 		game.bonus.push(newBonus);
+		console.log(`génération d'un bonus`);
 	}
-	console.log(`génération d'un bonus`);
 }
+
+let numberOfBonusInGame: number;
 
 function initAGame(difficulty: number) {
 	game.enemies = [];
@@ -62,21 +64,20 @@ function initAGame(difficulty: number) {
 	game.players = [];
 	game.bonus = [];
 
-	let numberOfEnemies:number = 3; //default number
-	let numberOfBonusInGame: number;
+	let numberOfEnemies: number = 3; //default number
 
 	if (difficulty === 1) {
 		numberOfEnemies = 3;
 		numberOfBonusInGame = 5;
 	} else if (difficulty === 2) {
 		numberOfEnemies = 6;
-		numberOfBonusInGame = 2
+		numberOfBonusInGame = 2;
 	} else {
 		numberOfEnemies = 10;
 		numberOfBonusInGame = 0;
 	}
 	spawnEnemies(numberOfEnemies);
-	spawnBonus (numberOfBonusInGame);
+	spawnBonus(numberOfBonusInGame);
 	console.log(`\n=== DÉBUT DU NIVEAU ${difficulty} ===`);
 }
 
@@ -101,13 +102,17 @@ setInterval(() => {
 		e.moveToPlayer(game.players[0], 3000, 3000);
 	});
 	const isGameOver = game.updateMissiles();
-    
-    if (isGameOver) {
+
+	if (isGameOver) {
 		io.emit('gameOverWin');
-    } else {
-	    io.emit('game', game.getGameState());
-    }
+	} else {
+		io.emit('game', game.getGameState());
+	}
 }, 1000 / 60);
+
+setInterval(() => {
+	spawnBonus(numberOfBonusInGame);
+}, 5000);
 
 io.on('connection', socket => {
 	console.log(`Nouvelle connexion du client ${socket.id}`);
@@ -132,7 +137,12 @@ io.on('connection', socket => {
 			log(`Player with id ${moveEvent.player.id} not found`);
 			return;
 		}
-		game.movePlayer(player, moveEvent.currentVx, moveEvent.currentVy, moveEvent.directionAngle);
+		game.movePlayer(
+			player,
+			moveEvent.currentVx,
+			moveEvent.currentVy,
+			moveEvent.directionAngle
+		);
 		// when player move, send new game state to all clients
 		io.emit('game', game.getGameState());
 	});
@@ -140,10 +150,7 @@ io.on('connection', socket => {
 		'hitEnemy',
 		(data: { enemyId: number; playerId: number; damage: number }) => {
 			// damaged handled in game class
-			const gameOver = game.handleEnemyHit(
-				data.enemyId,
-				data.playerId,
-			);
+			const gameOver = game.handleEnemyHit(data.enemyId, data.playerId);
 
 			if (gameOver) {
 				console.log('Victoire !');
@@ -160,7 +167,7 @@ io.on('connection', socket => {
 	socket.on('startNewGame', (choixDifficulte: number) => {
 		difficulty = choixDifficulte;
 		initAGame(difficulty);
-		
+
 		io.emit('game', game.getGameState());
 	});
 	socket.on('disconnect', () => {
@@ -173,7 +180,6 @@ io.on('connection', socket => {
 		// Broadcast updated state so remaining clients see the player removed
 		io.emit('game', game.getGameState());
 	});
-
 });
 httpServer.listen(PORT, () => {
 	log(`listening on ${PORT}`);
