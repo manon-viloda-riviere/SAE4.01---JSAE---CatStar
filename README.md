@@ -33,6 +33,8 @@ Nous avons plussieurs fonctionnalités dans notre jeux:
     * En fin de partie, nous avons une page nous affichant une recapitulatif de la partie terminer (score, nombre d'ennemies eliminé) ainsi que plusieurs bouton pour rejouer et quitter la jeu ( qui renvoie sur la page d'acceuil). 
 * une page de crédits : 
     * Cette page, nous montre les informations de cette membre de l'équipe ( nom, prenom,groupe, surnom, jeux preféré et pourcentage de la note du groupe ). 
+* Bonus de jeu : 
+    * Lors de nos parties certains bonus sont disponibles, comme des points de vie supplémentaire mais aussi des bonus de rapidité ( pour notre avatar)
 
 ## Diagramme de séquences : 
 <' insérer une image du diagramme '>
@@ -40,7 +42,15 @@ Nous avons plussieurs fonctionnalités dans notre jeux:
 ### Difficulté rencontrés : 
 Lors de notre projet, nous avons rencontrés quelque difficultés notamment pour le mode multi-joueur.
 ### Point d'amélioration : 
+Nous pouvons classer les axes d'amélioration dans certaines catégorie.  
+ Tout d'abord, tout ce qui concerne **l'esthétisme** du jeu. Par exemple, nous pourrions rajouter un fond animé pour les pages d'acceuil, mais aussi rajouter plusierus map avec différents style au lieu de se contenter d'une seule map, voir même conplexifier les maps.   
+Mais nous avons une catégorie **technique** pour nos axes d'amélioration. En ce qui concerne le mode multi-joueur nous pourrions faire en sorte de faire plussieurs éuipe s'affrontant dans une même map, avec pourquoi pas des défis quotidient (comme "éliminer x nombres d'ennemies dans un temps limité "). Nous pourrions aussi mettre à disposition des joueurs un outils de personnalisation de leur avatars afin de correpsondre au mieux aux goûts de chacun de nos joueurs. Nous avions pensé aussi à rendre les bonus plus visuel, afin de voir trés clairement les bonus activé lors de nos parties. 
 ### Ce dont nous sommes le plus fières :
 #### Ilies : 
 #### Meï-Li : 
 #### Manon : 
+
+### Comment lancer notre jeu ? 
+Pour lancer le jeu sur le port 8000:   ``` npm start```  
+
+Pour lancer le server : ```node server/index.ts```
