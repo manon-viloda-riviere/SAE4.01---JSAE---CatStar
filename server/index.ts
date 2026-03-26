@@ -37,6 +37,12 @@ function initAGame(difficulty: number) {
 	game.missiles = [];
 	game.players = [];
 
+	/*game.players.forEach(player => {
+		//reinit the players stats
+		player.stats.score = 0;
+		player.stats.health = 100;
+	});*/
+
 	let numberOfEnemies: number = 3; //default number
 	if (difficulty === 1) {
 		numberOfEnemies = 3;
@@ -79,7 +85,10 @@ setInterval(() => {
 	deads.forEach(player => {
 		io.emit('gameOverLoose', player);
 	});
-	game.players = game.players.filter(e => e.stats.health > 0);
+
+	if (deads.length > 0) {
+	    game.players = game.players.filter(e => e.stats.health > 0);
+    }
 	console.log(game.players.map(p => p.stats.health).join(','));
 	io.emit('game', game.getGameState());
 
@@ -130,7 +139,8 @@ io.on('connection', socket => {
 		(data: { enemyId: number; playerId: number; damage: number }) => {
 			// damaged handled in game class
 			const gameOver = game.handleEnemyHit(data.enemyId, data.playerId);
-		});
+		}
+	);
 	// socket.on('hitEnemy', (data: DataType) => {
 	// 	// damaged handled in game class
 	// 	const gameOver = game.handleEnemyHit(data.enemyId, data.playerId);
@@ -171,4 +181,3 @@ httpServer.listen(PORT, () => {
 // 	playerId: number;
 // 	damage: number;
 // }
-

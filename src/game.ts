@@ -195,11 +195,7 @@ function cleanup() {
 		canvasResizeObserver = null;
 	}
 	if (socket) {
-		socket.off('assignPlayer');
-		socket.off('game');
-		socket.off('connect');
-		socket.off('gameOverWin');
-		socket.off('gameOverLoose');
+		socket.removeAllListeners(); //remove all the listeners
 	}
 }
 
