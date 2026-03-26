@@ -2,7 +2,7 @@
 title: SAE 4.01.2
 subtitle: Groupe I3  
 author: Harkou.I, Ung.M, Viloda--Rivière.M
-date: 26/03/2026
+date: 28/03/2026
 ---
 
 # CatStars 
@@ -37,6 +37,10 @@ Nous avons plussieurs fonctionnalités dans notre jeux:
 ## Diagramme de séquences : 
 <' insérer une image du diagramme '>
 ## La partie technique :
-### Difficulté rencontrés :  
+### Difficulté rencontrés : 
+Lors de notre projet, nous avons rencontrés quelque difficultés notamment pour le mode multi-joueur.
 ### Point d'amélioration : 
 ### Ce dont nous sommes le plus fières :
+#### Ilies : 
+#### Meï-Li : 
+#### Manon : 
