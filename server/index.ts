@@ -3,98 +3,118 @@ import http from 'http';
 import { Server as IOServer } from 'socket.io';
 import { Enemy } from '../shared/characters/entity/enemy/enemy.ts';
 import { Player } from '../shared/characters/player/Player.ts';
-import type { MoveEvent } from '../shared/types.ts';
+import type {
+	MoveEvent,
+	RoomInfo,
+	GameResults,
+	PlayerResult,
+} from '../shared/types.ts';
 import { defaultMap } from '../shared/map.ts';
 import { Game } from './Game.ts';
 import { Heart } from '../shared/bonus/heart.ts';
 import { SpeedBoost } from '../shared/bonus/speedBoost.ts';
 
 const PORT = process.env.PORT || '8080';
-
-let difficulty = 1; //easy
-
-//let enemies: Enemy[] = [];
-//let players: Player[] = [];
 const map = defaultMap;
-const game = new Game([], [], [], map);
 
-// init ennemies
+// ROOM & GAME MANAGEMENT
+type RoomData = {
+	id: string;
+	name: string;
+	mode: 'solo' | 'multi';
+	game: Game;
+	difficulty: number;
+	maxPlayers: number;
+	bonusCount: number;
+	bonusTimer: number;
+	createdAt: number;
+};
 
-function spawnEnemies(numberOfEnemies: number) {
-	for (let i = 0; i < numberOfEnemies; i++) {
-		const newEnemy = new Enemy({
-			health: 100,
-			damage: 10,
-			score: 50,
-			level: 1,
-			speed: 1,
-		});
-		game.enemies.push(newEnemy);
-	}
-	console.log(`${numberOfEnemies} ennemis genérés`);
+const rooms = new Map<string, RoomData>();
+const socketToRoom = new Map<string, string>();
+
+function generateRoomId(): string {
+	return Math.random().toString(36).substring(2, 8).toUpperCase();
 }
 
-function getBonusNumberInGame(): number {
-	return game.bonus.length;
-}
-
-function spawnBonus(bonusNumber: number) {
-	for (let i = 0; i < bonusNumber - getBonusNumberInGame(); i++) {
-		//number of bonus possible in the game will always stay the same
-
-		const randomBonus = Math.floor(Math.random() * 2); //randomly choosing a heart or a speed boost
-		let newBonus;
-		if (randomBonus == 0) {
-			// Heart
-			newBonus = new Heart();
-		} else {
-			newBonus = new SpeedBoost();
-		}
-		game.bonus.push(newBonus);
+function spawnEnemies(game: Game, count: number) {
+	for (let i = 0; i < count; i++) {
+		game.enemies.push(
+			new Enemy({ health: 100, damage: 10, score: 50, level: 1, speed: 1 })
+		);
 	}
 }
 
-let numberOfBonusInGame: number = 0;
+function spawnBonus(game: Game, target: number) {
+	for (let i = 0; i < target - game.bonus.length; i++) {
+		game.bonus.push(Math.random() < 0.5 ? new Heart() : new SpeedBoost());
+	}
+}
 
-function initAGame(difficulty: number) {
+function startRoomGame(room: RoomData) {
+	const game = room.game;
 	game.enemies = [];
 	game.missiles = [];
 	game.bonus = [];
-
-	// Reset static counters so IDs restart cleanly
 	Enemy.counter = 0;
 
-	// Reset existing players' stats instead of erasing them
-	game.players.forEach(player => {
-		player.stats.score = 0;
-		player.stats.health = 100;
-		player.stats.speed = 4;
-		player.stats.damage = 10;
-		player.kills = 0;
-		player.posX = 50;
-		player.posY = 30;
+	game.players.forEach(p => {
+		p.stats.score = 0;
+		p.stats.health = 100;
+		p.stats.speed = 4;
+		p.stats.damage = 10;
+		p.kills = 0;
+		p.posX = 50;
+		p.posY = 30;
 	});
 
-	let numberOfEnemies: number = 3; //default number
-
-	if (difficulty === 1) {
-		numberOfEnemies = 3;
-		numberOfBonusInGame = 5;
-	} else if (difficulty === 2) {
-		numberOfEnemies = 6;
-		numberOfBonusInGame = 2;
-	} else {
-		numberOfEnemies = 10;
-		numberOfBonusInGame = 0;
+	let enemyCount = 3;
+	let bonusCount = 5;
+	if (room.difficulty === 2) {
+		enemyCount = 6;
+		bonusCount = 2;
+	} else if (room.difficulty === 3) {
+		enemyCount = 10;
+		bonusCount = 0;
 	}
-	spawnEnemies(numberOfEnemies);
-	spawnBonus(numberOfBonusInGame);
+
+	room.bonusCount = bonusCount;
+	spawnEnemies(game, enemyCount);
+	spawnBonus(game, bonusCount);
 	game.startTime = Date.now();
 	game.gameRunning = true;
-	console.log(`\n=== DÉBUT DU NIVEAU ${difficulty} ===`);
+	console.log(
+		`\n=== Room ${room.id} (${room.mode}): DÉBUT NIVEAU ${room.difficulty} ===`
+	);
 }
 
-//initAGame(1);
+function getResults(room: RoomData, win: boolean): GameResults {
+	const players: PlayerResult[] = room.game.players.map(p => ({
+		id: p.id,
+		pseudo: p.pseudo,
+		score: p.stats.score,
+		kills: p.kills,
+	}));
+	return {
+		win,
+		duration: room.game.elasped(),
+		teamScore: players.reduce((s, p) => s + p.score, 0),
+		players,
+	};
+}
+
+function getRoomList(): RoomInfo[] {
+	return Array.from(rooms.values())
+		.filter(r => r.mode === 'multi')
+		.map(r => ({
+			id: r.id,
+			name: r.name,
+			playerCount: r.game.players.length,
+			maxPlayers: r.maxPlayers,
+			difficulty: r.difficulty,
+			inProgress: r.game.gameRunning,
+		}));
+}
 
 const httpServer = http.createServer((_req, res) => {
 	res.statusCode = 200;
@@ -105,101 +125,232 @@ const io = new IOServer(httpServer, { cors: { origin: true } });
 
 // 60s
 setInterval(() => {
-	if (!game.gameRunning) return;
+	for (const [roomId, room] of rooms) {
+		if (!room.game.gameRunning) continue;
 
-	game.updateBonus();
-	game.enemies.forEach(e => {
-		if (game.players.length <= 0) {
-			// admit canvac 3K X 3K (impossible xd)
-			e.randomMove(3000, 3000);
-			return;
+		room.game.updateBonus();
+
+		// Bonus respawn (~5s at 60fps)
+		room.bonusTimer++;
+		if (room.bonusTimer >= 300) {
+			spawnBonus(room.game, room.bonusCount);
+			room.bonusTimer = 0;
 		}
-		e.moveToPlayer(game.players[0], 3000, 3000);
-		game.players.forEach(player => {
-			if (e.touchPlayer(player)) {
-				e.doDamage(player);
-				e.selfKill();
-			}
-		});
-	});
-	game.enemies = game.enemies.filter(e => e.stats.health > 0);
-	const deads = game.players.filter(e => e.stats.health <= 0);
-	deads.forEach(player => {
-		io.emit('gameOverLoose', player);
-	});
 
-	if (deads.length > 0) {
-		game.players = game.players.filter(e => e.stats.health > 0);
+		room.game.enemies.forEach(e => {
+			if (room.game.players.length <= 0) {
+				e.randomMove(3000, 3000);
+				return;
+			}
+			// Target closest player
+			let closest = room.game.players[0];
+			let minDist = Infinity;
+			for (const p of room.game.players) {
+				const d = (p.posX - e.posX) ** 2 + (p.posY - e.posY) ** 2;
+				if (d < minDist) {
+					minDist = d;
+					closest = p;
+				}
+			}
+			e.moveToPlayer(closest, 3000, 3000);
+
+			room.game.players.forEach(p => {
+				if (e.touchPlayer(p)) {
+					e.doDamage(p);
+					e.selfKill();
+				}
+			});
+		});
+
+		room.game.enemies = room.game.enemies.filter(e => e.stats.health > 0);
+
+		// Handle dead players – compute results BEFORE removing them
+		const deads = room.game.players.filter(p => p.stats.health <= 0);
+		if (deads.length > 0) {
+			const results = getResults(room, false);
+			deads.forEach(p => {
+				io.to(roomId).emit('gameOverLoose', { player: p, results });
+			});
+			room.game.players = room.game.players.filter(p => p.stats.health > 0);
+		}
+
+		if (room.game.players.length === 0) {
+			room.game.gameRunning = false;
+			continue;
+		}
+
+		if (room.game.updateMissiles()) {
+			room.game.gameRunning = false;
+			const results = getResults(room, true);
+			console.log(`Room ${roomId}: Victoire ! ${room.game.elasped()}ms`);
+			io.to(roomId).emit('gameOverWin', results);
+		} else {
+			io.to(roomId).emit('game', room.game.getGameState());
+		}
 	}
-	const isGameOver = game.updateMissiles();
-	// console.log(game.players[0]?.kills);
-	if (isGameOver) {
-		game.gameRunning = false;
-		console.log('Victoire ! ' + game.elasped());
-		io.emit('gameOverWin');
-	} else {
-		io.emit('game', game.getGameState());
+
+	// Cleanup emxpired rooms
+	const now = Date.now();
+	for (const [roomId, room] of rooms) {
+		if (room.game.players.length === 0 && now - room.createdAt > 120_000) {
+			rooms.delete(roomId);
+			console.log(`Room ${roomId} supprimée (expirée)`);
+		}
 	}
 }, 1000 / 60);
 
-setInterval(() => {
-	spawnBonus(numberOfBonusInGame);
-}, 5000);
-
+// Connections
 io.on('connection', socket => {
-	console.log(`Nouvelle connexion du client ${socket.id}`);
-
-	// Create a new Player for this client
+	console.log(`Connexion: ${socket.id}`);
 	const newPlayer = new Player(socket.id);
-	game.players.push(newPlayer);
-	console.log(`Joueur créé: ${newPlayer.pseudo} (id: ${newPlayer.id})`);
-
-	// Send player assigned id + current game state
 	socket.emit('assignPlayer', { playerId: newPlayer.id });
-	socket.emit('game', game.getGameState());
 
-	// default messages
-	socket.on('message', message => {
-		log('new message: ' + message);
+	// Roommanagement 
+	socket.on('listRooms', (callback: (rooms: RoomInfo[]) => void) => {
+		callback(getRoomList());
 	});
-	socket.on('move', (moveEvent: MoveEvent) => {
-		// moveEvent.player is a plain object from socket.io, not a Player instance
-		const player = game.players.find(p => p.id === newPlayer.id);
-		if (!player) {
-			log(`Player with id ${moveEvent.player.id} not found`);
-			return;
+
+	socket.on(
+		'createSoloRoom',
+		(
+			data: { difficulty: number },
+			callback: (res: { roomId: string }) => void
+		) => {
+			const id = generateRoomId();
+			const room: RoomData = {
+				id,
+				name: 'Solo',
+				mode: 'solo',
+				game: new Game([], [], [], map),
+				difficulty: data.difficulty,
+				maxPlayers: 1,
+				bonusCount: 0,
+				bonusTimer: 0,
+				createdAt: Date.now(),
+			};
+			rooms.set(id, room);
+			room.game.players.push(newPlayer);
+			socket.join(id);
+			socketToRoom.set(socket.id, id);
+			startRoomGame(room);
+			callback({ roomId: id });
+			socket.emit('game', room.game.getGameState());
+			console.log(`Solo room ${id} créée (difficulté: ${data.difficulty})`);
 		}
-		game.movePlayer(
+	);
+
+	socket.on(
+		'createMultiRoom',
+		(
+			data: { name: string; difficulty: number },
+			callback: (res: { roomId: string }) => void
+		) => {
+			const id = generateRoomId();
+			const room: RoomData = {
+				id,
+				name: data.name || `Partie ${id}`,
+				mode: 'multi',
+				game: new Game([], [], [], map),
+				difficulty: data.difficulty,
+				maxPlayers: 4,
+				bonusCount: 0,
+				bonusTimer: 0,
+				createdAt: Date.now(),
+			};
+			rooms.set(id, room);
+			// Player will join from the game page via joinRoom
+			callback({ roomId: id });
+			io.emit('roomListUpdated', getRoomList());
+			console.log(
+				`Multi room ${id} (${room.name}) créée (difficulté: ${data.difficulty})`
+			);
+		}
+	);
+
+	socket.on(
+		'joinRoom',
+		(
+			data: { roomId: string },
+			callback: (res: { success: boolean; error?: string }) => void
+		) => {
+			const room = rooms.get(data.roomId);
+			if (!room) {
+				callback({ success: false, error: 'Room introuvable' });
+				return;
+			}
+			if (room.game.players.length >= room.maxPlayers) {
+				callback({ success: false, error: 'Room pleine' });
+				return;
+			}
+
+			// Reset player stats for joining
+			newPlayer.stats.score = 0;
+			newPlayer.stats.health = 100;
+			newPlayer.stats.speed = 4;
+			newPlayer.stats.damage = 10;
+			newPlayer.kills = 0;
+			newPlayer.posX = 50;
+			newPlayer.posY = 30;
+
+			room.game.players.push(newPlayer);
+			socket.join(room.id);
+			socketToRoom.set(socket.id, room.id);
+
+			if (!room.game.gameRunning) {
+				startRoomGame(room);
+			}
+
+			callback({ success: true });
+			socket.emit('game', room.game.getGameState());
+			io.emit('roomListUpdated', getRoomList());
+			console.log(`Joueur ${newPlayer.pseudo} a rejoint room ${room.id}`);
+		}
+	);
+
+	// events (move, shoot, et tout)
+	socket.on('move', (moveEvent: MoveEvent) => {
+		const roomId = socketToRoom.get(socket.id);
+		if (!roomId) return;
+		const room = rooms.get(roomId);
+		if (!room) return;
+		const player = room.game.players.find(p => p.id === newPlayer.id);
+		if (!player) return;
+		room.game.movePlayer(
 			player,
 			moveEvent.currentVx,
 			moveEvent.currentVy,
 			moveEvent.directionAngle
 		);
-		// when player move, send new game state to all clients
-		io.emit('game', game.getGameState());
 	});
+
 	socket.on('shoot', (angle: number) => {
-		game.playerShoot(newPlayer.id, angle);
+		const roomId = socketToRoom.get(socket.id);
+		if (!roomId) return;
+		const room = rooms.get(roomId);
+		if (!room) return;
+		room.game.playerShoot(newPlayer.id, angle);
 	});
-	socket.on('startNewGame', (choixDifficulte: number) => {
-		// Only reset the game if no game is currently in progress
-		if (game.enemies.length === 0) {
-			difficulty = choixDifficulte;
-			initAGame(difficulty);
-			io.emit('game', game.getGameState());
-		}
-	});
+
 	socket.on('disconnect', () => {
-		// Remove the player from the list
-		const index = game.players.findIndex(p => p.id === newPlayer.id);
-		if (index !== -1) {
-			game.players.splice(index, 1);
+		const roomId = socketToRoom.get(socket.id);
+		if (roomId) {
+			const room = rooms.get(roomId);
+			if (room) {
+				const idx = room.game.players.findIndex(p => p.id === newPlayer.id);
+				if (idx !== -1) room.game.players.splice(idx, 1);
+				io.to(roomId).emit('game', room.game.getGameState());
+				if (room.game.players.length === 0) {
+					rooms.delete(roomId);
+					console.log(`Room ${roomId} supprimée (vide)`);
+				}
+			}
+			socketToRoom.delete(socket.id);
 		}
-		console.log(`Déconnexion du client ${socket.id}, joueur retiré`);
-		// Broadcast updated state so remaining clients see the player removed
-		io.emit('game', game.getGameState());
+		console.log(`Déconnexion: ${socket.id}`);
+		io.emit('roomListUpdated', getRoomList());
 	});
 });
+
 httpServer.listen(PORT, () => {
 	log(`listening on ${PORT}`);
 });

@@ -18,3 +18,27 @@ export type MoveEvent = {
 	currentVx: number;
 	currentVy: number;
 };
+
+// --- Room & Results types ---
+export type RoomInfo = {
+	id: string;
+	name: string;
+	playerCount: number;
+	maxPlayers: number;
+	difficulty: number;
+	inProgress: boolean;
+};
+
+export type PlayerResult = {
+	id: number;
+	pseudo: string;
+	score: number;
+	kills: number;
+};
+
+export type GameResults = {
+	win: boolean;
+	players: PlayerResult[];
+	duration: number;
+	teamScore: number;
+};
