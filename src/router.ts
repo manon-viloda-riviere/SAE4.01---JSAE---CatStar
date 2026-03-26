@@ -118,9 +118,18 @@ const gameRouteMulti: Route = {
 	//multiplayer
 	file_path: '/views/game.html',
 	path: '/game/multi',
+	script: () => {
+		const roomId = sessionStorage.getItem('multiRoomId') || undefined;
+		import('./game').then(m => m.main(1, roomId));
+	},
+};
+
+const lobbyPage: Route = {
+	file_path: '/views/lobby.html',
+	path: '/lobby',
 	navigatorButtonClass: ['.multiplayer'],
 	script: () => {
-		import('./game').then(m => m.main(1));
+		import('./pages/lobby').then(m => m.initLobby());
 	},
 };
 
@@ -164,6 +173,7 @@ const routes: Route[] = [
 	gameRouteMiddle,
 	gameRouteHard,
 	gameRouteMulti,
+	lobbyPage,
 	creditsPage,
 	niveauPage,
 	winGamePage,
