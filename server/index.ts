@@ -178,24 +178,6 @@ io.on('connection', socket => {
 		// when player move, send new game state to all clients
 		io.emit('game', game.getGameState());
 	});
-	socket.on(
-		'hitEnemy',
-		(data: { enemyId: number; playerId: number; damage: number }) => {
-			// damaged handled in game class
-			const gameOver = game.handleEnemyHit(data.enemyId, data.playerId);
-		}
-	);
-	// socket.on('hitEnemy', (data: DataType) => {
-	// 	// damaged handled in game class
-	// 	const gameOver = game.handleEnemyHit(data.enemyId, data.playerId);
-	// 	console.log(game.players.find(p => p.id === data.playerId)!.kills);
-	// 	if (gameOver) {
-	// 		io.emit('gameOverWin');
-	// 	} else {
-	// 		//broadcast updated with enemy updated
-	// 		io.emit('game', game.getGameState());
-	// 	}
-	// });
 	socket.on('shoot', (angle: number) => {
 		game.playerShoot(newPlayer.id, angle);
 	});
@@ -221,9 +203,3 @@ io.on('connection', socket => {
 httpServer.listen(PORT, () => {
 	log(`listening on ${PORT}`);
 });
-
-// interface DataType {
-// 	enemyId: number;
-// 	playerId: number;
-// 	damage: number;
-// }
