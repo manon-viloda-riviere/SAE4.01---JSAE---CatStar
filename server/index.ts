@@ -42,7 +42,7 @@ function spawnBonus(bonusNumber: number) {
 	for (let i = 0; i < bonusNumber - getBonusNumberInGame(); i++) {
 		//number of bonus possible in the game will always stay the same
 
-		const randomBonus = Math.floor(Math.random()*2); //randomly choosing a heart or a speed boost
+		const randomBonus = Math.floor(Math.random() * 2); //randomly choosing a heart or a speed boost
 		let newBonus;
 		if (randomBonus == 0) {
 			// Heart
@@ -55,19 +55,26 @@ function spawnBonus(bonusNumber: number) {
 	}
 }
 
-let numberOfBonusInGame: number;
+let numberOfBonusInGame: number = 0;
 
 function initAGame(difficulty: number) {
 	game.enemies = [];
 	game.missiles = [];
-	game.players = [];
 	game.bonus = [];
 
-	/*game.players.forEach(player => {
-		//reinit the players stats
+	// Reset static counters so IDs restart cleanly
+	Enemy.counter = 0;
+
+	// Reset existing players' stats instead of erasing them
+	game.players.forEach(player => {
 		player.stats.score = 0;
 		player.stats.health = 100;
-	});*/
+		player.stats.speed = 4;
+		player.stats.damage = 10;
+		player.kills = 0;
+		player.posX = 50;
+		player.posY = 30;
+	});
 
 	let numberOfEnemies: number = 3; //default number
 
@@ -83,6 +90,7 @@ function initAGame(difficulty: number) {
 	}
 	spawnEnemies(numberOfEnemies);
 	spawnBonus(numberOfBonusInGame);
+	game.startTime = Date.now();
 	console.log(`\n=== DÉBUT DU NIVEAU ${difficulty} ===`);
 }
 
@@ -119,10 +127,9 @@ setInterval(() => {
 	});
 
 	if (deads.length > 0) {
-	    game.players = game.players.filter(e => e.stats.health > 0);
-    }
+		game.players = game.players.filter(e => e.stats.health > 0);
+	}
 	console.log(game.players.map(p => p.stats.health).join(','));
-	io.emit('game', game.getGameState());
 
 	const isGameOver = game.updateMissiles();
 	// console.log(game.players[0]?.kills);

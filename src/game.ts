@@ -17,6 +17,7 @@ let socket: Socket | null = null;
 let gameLoopInterval: ReturnType<typeof setInterval> | null = null;
 let renderLoopId: number | null = null;
 let canvasResizeObserver: ResizeObserver | null = null;
+let canvasAbortController: AbortController | null = null;
 
 // Game state
 let canvas: HTMLCanvasElement;
@@ -27,7 +28,7 @@ let serverEnemies: Enemy[] = [];
 let serverPlayers: Player[] = [];
 let serverBonus: Bonus[] = [];
 let serverMissiles: Missile[] = [];
-const player: Player = new Player('test');
+let player: Player = new Player('test');
 let localPlayerId: number = player.id;
 const sprite = new Image();
 sprite.src = player.getSprite();
@@ -41,7 +42,6 @@ let currentVx = 0;
 let currentVy = 0;
 const acceleration = 0.05;
 const friction = 0.85;
-const MAX_SPEED = player.stats.speed;
 
 function getCachedSprite(src: string): HTMLImageElement {
 	let img = spriteCache.get(src);
@@ -82,9 +82,10 @@ function updateGameKeyboard() {
 
 	//increasing speed
 	const speed = Math.hypot(currentVx, currentVy); // for the diagonales, speed is rad(x²+y²), an addition would increase twice the speed
-	if (speed > MAX_SPEED) {
-		currentVx = (currentVx / speed) * MAX_SPEED;
-		currentVy = (currentVy / speed) * MAX_SPEED;
+	const maxSpeed = player.stats.speed;
+	if (speed > maxSpeed) {
+		currentVx = (currentVx / speed) * maxSpeed;
+		currentVy = (currentVy / speed) * maxSpeed;
 	}
 
 	if (speed > 0.1) {
@@ -106,7 +107,7 @@ function updateGameMouse() {
 		currentVy *= friction;
 	} else {
 		const speedFactor = Math.min(distance / 200, 1);
-		const targetSpeed = speedFactor * MAX_SPEED;
+		const targetSpeed = speedFactor * player.stats.speed;
 		const angle = Math.atan2(dy, dx);
 		currentVx = Math.cos(angle) * targetSpeed;
 		currentVy = Math.sin(angle) * targetSpeed;
@@ -203,15 +204,30 @@ function cleanup() {
 		canvasResizeObserver.disconnect();
 		canvasResizeObserver = null;
 	}
+	if (canvasAbortController) {
+		canvasAbortController.abort();
+		canvasAbortController = null;
+	}
 	if (socket) {
 		socket.removeAllListeners(); //remove all the listeners
 	}
 }
 
-export function main() {
+export function main(difficulty: number = 1) {
 	console.log('Game started');
 
 	cleanup();
+
+	// Reset local player state for new game
+	player = new Player('test');
+	localPlayerId = player.id;
+	sprite.src = player.getSprite();
+	currentVx = 0;
+	currentVy = 0;
+	serverEnemies = [];
+	serverPlayers = [];
+	serverBonus = [];
+	serverMissiles = [];
 
 	// Re-query DOM elements (new ones created by the router)
 	canvas = document.querySelector<HTMLCanvasElement>('.gameCanvas')!;
@@ -225,16 +241,28 @@ export function main() {
 	canvasResizeObserver = new ResizeObserver(() => resampleCanvas());
 	canvasResizeObserver.observe(canvas);
 
-	// Mouse events
-	canvas.addEventListener('mousemove', event => {
-		const rect = canvas.getBoundingClientRect();
-		mouseX = event.clientX - rect.left;
-		mouseY = event.clientY - rect.top;
-	});
+	// Use AbortController to properly remove canvas listeners on cleanup
+	canvasAbortController = new AbortController();
+	const { signal } = canvasAbortController;
 
-	canvas.addEventListener('mousedown', () => {
-		socket?.emit('shoot', player.angle);
-	});
+	// Mouse events
+	canvas.addEventListener(
+		'mousemove',
+		event => {
+			const rect = canvas.getBoundingClientRect();
+			mouseX = event.clientX - rect.left;
+			mouseY = event.clientY - rect.top;
+		},
+		{ signal }
+	);
+
+	canvas.addEventListener(
+		'mousedown',
+		() => {
+			socket?.emit('shoot', player.angle);
+		},
+		{ signal }
+	);
 
 	// Create or reconnect socket
 	if (!socket) {
@@ -248,6 +276,8 @@ export function main() {
 		localPlayerId = data.playerId;
 		player.id = data.playerId;
 		console.log('Assigned player id:', localPlayerId);
+		// Ask server to start the game with chosen difficulty
+		socket?.emit('startNewGame', difficulty);
 	});
 
 	socket.on('game', (game: SharedSocketElements) => {
@@ -265,11 +295,6 @@ export function main() {
 			if (serverSelf.stats) {
 				player.stats = serverSelf.stats;
 			}
-		}
-
-		const myServerData = serverPlayers.find(p => p.id === localPlayerId);
-		if (myServerData) {
-			player.stats.score = myServerData.stats.score;
 		}
 		displayStats(player);
 	});

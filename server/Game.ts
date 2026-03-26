@@ -36,7 +36,6 @@ export class Game {
 	}
 
 	updateMissiles(): boolean {
-		let isGameOver = false;
 		//checking collisions
 		for (let i = this.missiles.length - 1; i >= 0; i--) {
 			const missile = this.missiles[i];
@@ -66,16 +65,12 @@ export class Game {
 			);
 
 			if (hitEnemies.length > 0) {
-				const endingGame = this.handleEnemyHit(
-					hitEnemies[0].id,
-					missile.playerId
-				);
-				if (endingGame) return true;
+				this.handleEnemyHit(hitEnemies[0].id, missile.playerId);
 
 				this.missiles.splice(i, 1);
 			}
 		}
-		return isGameOver;
+		return this.enemies.length === 0;
 	}
 
 	updateBonus() {
@@ -89,7 +84,7 @@ export class Game {
 					actualBonus.posX <= player.posX + player.width &&
 					actualBonus.posY >= player.posY &&
 					actualBonus.posY <= player.posY + player.height
-				);
+			);
 
 			if (playerTouched.length > 0) {
 				actualBonus.getBonusAdvatage(playerTouched[0]);

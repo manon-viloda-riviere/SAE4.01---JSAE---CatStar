@@ -1,5 +1,3 @@
-import { io } from 'socket.io-client';
-
 class Router {
 	routes: Route[];
 	currentRoute: Route;
@@ -86,47 +84,43 @@ const secondPage: Route = {
 };
 
 //game routes
-const gameRouteEasy: Route = { //solo easy
+const gameRouteEasy: Route = {
+	//solo easy
 	file_path: '/views/game.html',
 	path: '/game/easy',
 	navigatorButtonClass: ['.easy'],
 	script: () => {
-		const socket = io('http://localhost:8080');
-		socket.emit('startNewGame', 1);
-		import('./game').then(m => m.main());
+		import('./game').then(m => m.main(1));
 	},
 };
 
-const gameRouteMiddle: Route = { // solo middle
+const gameRouteMiddle: Route = {
+	// solo middle
 	file_path: '/views/game.html',
 	path: '/game/middle',
 	navigatorButtonClass: ['.normal'],
 	script: () => {
-		const socket = io('http://localhost:8080');
-		socket.emit('startNewGame', 2);
-		import('./game').then(m => m.main());
+		import('./game').then(m => m.main(2));
 	},
 };
 
-const gameRouteHard: Route = { // solo hard
+const gameRouteHard: Route = {
+	// solo hard
 	file_path: '/views/game.html',
 	path: '/game/hard',
 	navigatorButtonClass: ['.hard'],
 	script: () => {
-		const socket = io('http://localhost:8080');
-		socket.emit('startNewGame', 3);
-		import('./game').then(m => m.main());
+		import('./game').then(m => m.main(3));
 	},
 };
 
-const gameRouteMulti: Route = { //multiplayer
+const gameRouteMulti: Route = {
+	//multiplayer
 	file_path: '/views/game.html',
 	path: '/game/multi',
 	navigatorButtonClass: ['.multiplayer'],
 	script: () => {
-		const socket = io('http://localhost:8080');
-		socket.emit('startNewGame', 1);
-		import('./game').then(m => m.main());
+		import('./game').then(m => m.main(1));
 	},
 };
 
