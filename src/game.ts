@@ -3,7 +3,7 @@ import { Player } from '../shared/characters/player/Player';
 import { Enemy } from '../shared/characters/entity/enemy/enemy';
 import { drawMap } from './map';
 
-import { displayStats } from './tools/utils';
+import { displayHearts, displayStats } from './tools/utils';
 import { displayEnemy } from './characters/entity/enemy';
 import { io, type Socket } from 'socket.io-client';
 import type { SharedSocketElements, MoveEvent } from '../shared/types';
@@ -177,7 +177,7 @@ function render() {
 		const enemy = serverEnemies[i];
 		displayEnemy(enemy, context);
 	}
-
+	displayHearts(player.stats.health / 10, 10, context, window.innerWidth);
 	renderLoopId = requestAnimationFrame(render);
 }
 
