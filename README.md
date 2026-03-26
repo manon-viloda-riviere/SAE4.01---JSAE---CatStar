@@ -29,5 +29,14 @@ Nous avons plussieurs fonctionnalités dans notre jeux:
     * Cette page nous permet de choisir un login/ un speudo mais aussi de choisir notre avatar et le mode de jeux voulus. 
 * un choix de mode de jeux entre souris et clavier : 
     * Nous avons le choix entre jouer avec la souris, les mouvements de notre avatars font suivre la souris mais aussi prendre en vitesse si notre souris se repproche de notre avatar et nus avons le choix de jouer avec les fleches directionnels de notre clavier ( ) 
-* une page "recap" en fin de partie : 
+* une page "recap" en fin de partie :
+    * En fin de partie, nous avons une page nous affichant une recapitulatif de la partie terminer (score, nombre d'ennemies eliminé) ainsi que plusieurs bouton pour rejouer et quitter la jeu ( qui renvoie sur la page d'acceuil). 
 * une page de crédits : 
+    * Cette page, nous montre les informations de cette membre de l'équipe ( nom, prenom,groupe, surnom, jeux preféré et pourcentage de la note du groupe ). 
+
+## Diagramme de séquences : 
+<' insérer une image du diagramme '>
+## La partie technique :
+### Difficulté rencontrés :  
+### Point d'amélioration : 
+### Ce dont nous sommes le plus fières :
