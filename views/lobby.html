@@ -1,0 +1,38 @@
+<div class="w-full min-h-screen flex flex-col items-center p-5">
+	<img
+		class="mainMenuImage"
+		src="../images/logo-bad-quality.png"
+		width="300px"
+	/>
+
+	<h1 class="text-3xl font-bold mb-6 mt-4">Lobby Multijoueur</h1>
+
+	<!-- Create room form -->
+	<div class="lobby-create-form mb-8">
+		<h2 class="text-xl mb-3 text-center">Créer une partie</h2>
+		<div class="flex flex-col sm:flex-row gap-3 items-center">
+			<input
+				type="text"
+				class="room-name-input"
+				placeholder="Nom de la partie"
+				maxlength="20"
+			/>
+			<select class="room-difficulty-select">
+				<option value="1">Facile</option>
+				<option value="2">Moyen</option>
+				<option value="3">Difficile</option>
+			</select>
+			<button class="create-room-btn">Créer</button>
+		</div>
+	</div>
+
+	<!-- Room list -->
+	<div class="w-full max-w-2xl">
+		<h2 class="text-xl mb-3 text-center">Parties disponibles</h2>
+		<div class="room-list">
+			<p class="text-gray-300 text-center py-6">Chargement...</p>
+		</div>
+	</div>
+
+	<button class="mainMenuPage mt-8">Retour au menu</button>
+</div>
