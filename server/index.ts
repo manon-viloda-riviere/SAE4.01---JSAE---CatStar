@@ -6,7 +6,6 @@ import { Player } from '../shared/characters/player/Player.ts';
 import type { MoveEvent } from '../shared/types.ts';
 import { defaultMap } from '../shared/map.ts';
 import { Game } from './Game.ts';
-import { randomInt } from 'crypto';
 import { Heart } from '../shared/bonus/heart.ts';
 import { SpeedBoost } from '../shared/bonus/speedBoost.ts';
 
@@ -43,7 +42,7 @@ function spawnBonus(bonusNumber: number) {
 	for (let i = 0; i < bonusNumber - getBonusNumberInGame(); i++) {
 		//number of bonus possible in the game will always stay the same
 
-		const randomBonus = randomInt(2); //randomly choosing a heart or a speed boost
+		const randomBonus = Math.floor(Math.random()*2); //randomly choosing a heart or a speed boost
 		let newBonus;
 		if (randomBonus == 0) {
 			// Heart
