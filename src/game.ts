@@ -209,7 +209,9 @@ function cleanup() {
 		canvasAbortController = null;
 	}
 	if (socket) {
-		socket.removeAllListeners(); //remove all the listeners
+		socket.removeAllListeners();
+		socket.disconnect();
+		socket = null;
 	}
 }
 
@@ -264,12 +266,8 @@ export function main(difficulty: number = 1) {
 		{ signal }
 	);
 
-	// Create or reconnect socket
-	if (!socket) {
-		socket = io('http://localhost:8080', { autoConnect: true });
-	} else if (socket.disconnected) {
-		socket.connect();
-	}
+	// Always create a fresh socket connection
+	socket = io('http://localhost:8080', { autoConnect: true });
 
 	// Socket event handlers
 	socket.on('assignPlayer', (data: { playerId: number }) => {

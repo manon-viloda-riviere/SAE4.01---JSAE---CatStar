@@ -51,7 +51,6 @@ function spawnBonus(bonusNumber: number) {
 			newBonus = new SpeedBoost();
 		}
 		game.bonus.push(newBonus);
-		console.log(`génération d'un bonus`);
 	}
 }
 
@@ -91,6 +90,7 @@ function initAGame(difficulty: number) {
 	spawnEnemies(numberOfEnemies);
 	spawnBonus(numberOfBonusInGame);
 	game.startTime = Date.now();
+	game.gameRunning = true;
 	console.log(`\n=== DÉBUT DU NIVEAU ${difficulty} ===`);
 }
 
@@ -105,6 +105,8 @@ const io = new IOServer(httpServer, { cors: { origin: true } });
 
 // 60s
 setInterval(() => {
+	if (!game.gameRunning) return;
+
 	game.updateBonus();
 	game.enemies.forEach(e => {
 		if (game.players.length <= 0) {
@@ -129,11 +131,10 @@ setInterval(() => {
 	if (deads.length > 0) {
 		game.players = game.players.filter(e => e.stats.health > 0);
 	}
-	console.log(game.players.map(p => p.stats.health).join(','));
-
 	const isGameOver = game.updateMissiles();
 	// console.log(game.players[0]?.kills);
 	if (isGameOver) {
+		game.gameRunning = false;
 		console.log('Victoire ! ' + game.elasped());
 		io.emit('gameOverWin');
 	} else {
@@ -199,10 +200,12 @@ io.on('connection', socket => {
 		game.playerShoot(newPlayer.id, angle);
 	});
 	socket.on('startNewGame', (choixDifficulte: number) => {
-		difficulty = choixDifficulte;
-		initAGame(difficulty);
-
-		io.emit('game', game.getGameState());
+		// Only reset the game if no game is currently in progress
+		if (game.enemies.length === 0) {
+			difficulty = choixDifficulte;
+			initAGame(difficulty);
+			io.emit('game', game.getGameState());
+		}
 	});
 	socket.on('disconnect', () => {
 		// Remove the player from the list

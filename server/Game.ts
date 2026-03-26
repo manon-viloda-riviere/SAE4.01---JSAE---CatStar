@@ -16,6 +16,7 @@ export class Game {
 	startTime: number = Date.now();
 	// a variable to let know to other pages if the game was a win or a loose
 	winGame: boolean = false;
+	gameRunning: boolean = false;
 
 	constructor(players: Player[], enemys: Enemy[], bonus: Bonus[], map: Map) {
 		this.enemies = enemys;
