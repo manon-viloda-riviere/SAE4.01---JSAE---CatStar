@@ -13,7 +13,8 @@ export class Game {
 	enemies: Enemy[];
 	missiles: Missile[] = [];
 	map: Map;
-
+	// ts from now
+	startTime: number = Date.now();
 	// a variable to let know to other pages if the game was a win or a loose
 	winGame: boolean = false;
 
@@ -34,7 +35,7 @@ export class Game {
 		}
 	}
 
-	updateMissiles() :boolean{
+	updateMissiles(): boolean {
 		let isGameOver = false;
 		//checking collisions
 		for (let i = this.missiles.length - 1; i >= 0; i--) {
@@ -55,14 +56,19 @@ export class Game {
 			}
 
 			//with enemies
-			const hitEnemies = this.enemies.filter(enemy =>
-			missile.posX >= enemy.posX &&
-			missile.posX <= enemy.posX + enemy.width &&
-			missile.posY >= enemy.posY &&
-			missile.posY <= enemy.posY + enemy.height);
+			const hitEnemies = this.enemies.filter(
+				enemy =>
+					missile.posX >= enemy.posX &&
+					missile.posX <= enemy.posX + enemy.width &&
+					missile.posY >= enemy.posY &&
+					missile.posY <= enemy.posY + enemy.height
+			);
 
 			if (hitEnemies.length > 0) {
-				const endingGame = this.handleEnemyHit(hitEnemies[0].id, missile.playerId);
+				const endingGame = this.handleEnemyHit(
+					hitEnemies[0].id,
+					missile.playerId
+				);
 				if (endingGame) return true;
 
 				this.missiles.splice(i, 1);
@@ -167,7 +173,10 @@ export class Game {
 			players: this.players,
 			enemies: this.enemies,
 			map: this.map,
-			missiles: this.missiles
+			missiles: this.missiles,
 		};
+	}
+	elasped(): number {
+		return Date.now() - this.startTime;
 	}
 }
