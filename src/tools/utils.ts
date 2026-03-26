@@ -58,16 +58,20 @@ export function displayStats(player: Player) {
 	const damageElement = document.createElement('p');
 	damageElement.style.color = 'black';
 	damageElement.textContent = `Damage: ${player.stats.damage}`;
-	const speedElement = document.createElement('p');
-	speedElement.style.color = 'black';
-	speedElement.textContent = `Speed: ${player.stats.speed}`;
 	const healthElement = document.createElement('p');
 	healthElement.style.color = 'black';
 	healthElement.textContent = `Health: ${player.stats.health}`;
+	// const speedElement = document.createElement('p');
+	// speedElement.style.color = 'black';
+	// speedElement.textContent = `Speed: ${player.stats.speed}`;
+	const speedElement = progressBar(20, 100, 'Speed');
 	// Append stats to container
 	statsContainer.appendChild(scoreElement);
 	statsContainer.appendChild(levelElement);
 	statsContainer.appendChild(damageElement);
-	statsContainer.appendChild(speedElement);
 	statsContainer.appendChild(healthElement);
+	statsContainer.innerHTML += speedElement;
+}
+function progressBar(value: number, max: number, name: string): string {
+	return `<div class="text-black">speed<div class="w-100 h-5 bg-gray-500 rounded-xl"><div class="w-${value}/${max} h-5 bg-red-500 rounded-xl"></div></div></div>`;
 }
