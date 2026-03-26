@@ -16,7 +16,7 @@ export class Enemy extends Character implements Entity {
 	// angle de mouv
 	moveAngle: number = Math.random();
 	constructor(
-		stats: Stats  ={
+		stats: Stats = {
 			health: 50,
 			damage: 10,
 			score: 50,
@@ -99,5 +99,19 @@ export class Enemy extends Character implements Entity {
 		const dy = player.posY - this.posY;
 		const directionAngle = Math.atan2(dy, dx);
 		this.move(directionAngle, canvasWidth, canvasHeight);
+	}
+	touchPlayer(player: Player): boolean {
+		// console.log('current: ' + this.posX + ' ' + this.posY);
+		// console.log('player: ' + player.posX + ' ' + player.posY);
+
+		return (
+			this.posX >= player.posX - player.width &&
+			this.posX <= player.posX + player.width &&
+			this.posY >= player.posY - player.height &&
+			this.posY <= player.posY + player.height
+		);
+	}
+	selfKill() {
+		this.stats.health = 0;
 	}
 }

@@ -6,16 +6,14 @@ import { Missile } from '../shared/missile.ts';
 import { defaultMap } from '../shared/map.ts';
 import type { Bonus } from '../shared/bonus/bonus.ts';
 
-/**
- * @deprecated use map instead
- */
 export class Game {
 	players: Player[];
 	enemies: Enemy[];
 	missiles: Missile[] = [];
 	bonus: Bonus[] = [];
 	map: Map;
-
+	// ts from now
+	startTime: number = Date.now();
 	// a variable to let know to other pages if the game was a win or a loose
 	winGame: boolean = false;
 
@@ -120,21 +118,17 @@ export class Game {
 		const enemy = this.enemies[enemyIndex];
 
 		// taking damage
-		player!.doDamage(enemy!);
-
+		player?.doDamage(enemy!);
 		// enemy is dead
 		if (enemy.stats.health <= 0) {
 			// applying the score to the right player
 			const player = this.players.find(p => p.id === playerId);
-			if (player) {
-				player.addScore(enemy.stats.score);
-			}
+			player?.addScore(enemy.stats.score);
+			player?.addKill();
 			this.enemies.splice(enemyIndex, 1);
 			console.log('ennemy killed !');
 
-			if (this.enemies.length === 0) {
-				return true;
-			}
+			return this.enemies.length === 0;
 		}
 		return false;
 	}
@@ -199,5 +193,8 @@ export class Game {
 			missiles: this.missiles,
 			bonus: this.bonus,
 		};
+	}
+	elasped(): number {
+		return Date.now() - this.startTime;
 	}
 }

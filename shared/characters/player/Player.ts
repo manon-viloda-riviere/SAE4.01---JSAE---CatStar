@@ -1,7 +1,6 @@
 import { Character } from '../character.ts';
 import { defaultStats } from '../type.ts';
 
-
 //need to change the default sprite source by the upview.png image for the mouse deplacement
 const defaultPlayerSpriteSource = '../images/sprites/default/upView.png';
 
@@ -9,7 +8,7 @@ export class Player extends Character {
 	static counter: number = 0;
 	id: number;
 	pseudo: string;
-
+	kills: number = 0;
 	constructor(pseudo: string) {
 		super(defaultStats, defaultPlayerSpriteSource, 30, 50);
 
@@ -17,7 +16,7 @@ export class Player extends Character {
 		Player.counter++;
 		this.pseudo = pseudo;
 
-		this.stats.score=0; //reinitialize the score for every new player in game
+		this.stats.score = 0; //reinitialize the score for every new player in game
 	}
 
 	// //getters
@@ -44,5 +43,8 @@ export class Player extends Character {
 	}
 	public addScore(score: number) {
 		this.stats.score += score;
+	}
+	addKill() {
+		this.kills++;
 	}
 }
