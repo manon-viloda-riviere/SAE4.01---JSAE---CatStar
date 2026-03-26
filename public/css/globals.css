@@ -1,30 +1,30 @@
 /*palette de couleur */
 :root {
-    --contric-blue: #22728B;
-    --electric-blue:#3EA6DD;
-    --orange-action: ;
-    --eclatant-gold: ;
-    --shield-grey: ;
-    --ardoise-field: ;
-    --warm-paws: ;
-	--light-green: #5CB276;
-	--bg-image: url('../images/bg-high_quality.jpg'); 
+	--contric-blue: #22728b;
+	--electric-blue: #3ea6dd;
+	--orange-action: ;
+	--eclatant-gold: ;
+	--shield-grey: ;
+	--ardoise-field: ;
+	--warm-paws: ;
+	--light-green: #5cb276;
+	--bg-image: url('../images/bg-high_quality.jpg');
 }
 
 body {
-    background-color: var(--contric-blue);
+	background-color: var(--contric-blue);
 	background-image: var(--bg-image);
 	background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    color: white;
+	background-position: center;
+	background-repeat: no-repeat;
+	background-attachment: fixed;
+	color: white;
 }
 
 button {
-    background-color:var(--electric-blue);
-    color: white;
-    justify-content: flex-start;
+	background-color: var(--electric-blue);
+	color: white;
+	justify-content: flex-start;
 	padding: 15px 25px;
 	text-align: center;
 	width: 300px;
@@ -41,7 +41,7 @@ button:hover {
 
 .connexionForm {
 	display: flex;
-    flex-direction: column;
+	flex-direction: column;
 	flex-wrap: wrap;
 	gap: 15px;
 }
@@ -63,10 +63,8 @@ button:hover {
 
 form button.submitButton {
 	background-color: var(--light-green);
-	margin-right: 2em ;
+	margin-right: 2em;
 }
-
-
 
 .mainMenuImage:hover {
 	transform: scale(1.1);
@@ -77,6 +75,131 @@ canvas {
 	background-color: white;
 }
 
-*{
+* {
 	box-sizing: border-box;
+}
+
+/* Lobby */
+.lobby-create-form {
+	background: rgba(0, 0, 0, 0.25);
+	border-radius: 12px;
+	padding: 1.5rem 2rem;
+	width: 100%;
+	max-width: 600px;
+}
+
+.room-name-input,
+.room-difficulty-select {
+	background-color: var(--electric-blue);
+	color: white;
+	padding: 0.6em 1em;
+	border-radius: 5px;
+	border: none;
+	font-size: 1rem;
+	width: 100%;
+}
+
+.room-name-input::placeholder {
+	color: rgba(255, 255, 255, 0.6);
+}
+
+.room-difficulty-select option {
+	background-color: var(--contric-blue);
+}
+
+.create-room-btn {
+	background-color: var(--light-green);
+	width: auto;
+	min-width: 140px;
+	white-space: nowrap;
+}
+
+.room-list {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+
+.room-card {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	background: rgba(0, 0, 0, 0.25);
+	border-radius: 10px;
+	padding: 1rem 1.25rem;
+	transition: background 0.2s;
+}
+
+.room-card:hover {
+	background: rgba(0, 0, 0, 0.4);
+}
+
+.room-info {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+}
+
+.room-name {
+	font-weight: 700;
+	font-size: 1.1rem;
+}
+
+.room-meta {
+	display: flex;
+	gap: 1rem;
+	font-size: 0.85rem;
+	opacity: 0.85;
+}
+
+.room-status.in-progress {
+	color: #e6a817;
+}
+
+.room-status.waiting {
+	color: #5cb276;
+}
+
+.join-room-btn {
+	width: auto;
+	min-width: 120px;
+	padding: 10px 20px;
+	font-size: 0.9rem;
+}
+
+.join-room-btn:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+/* Results page  */
+.results-container {
+	background: rgba(0, 0, 0, 0.25);
+	border-radius: 12px;
+	padding: 1.5rem 2rem;
+}
+
+.results-table {
+	border-collapse: collapse;
+	width: 100%;
+}
+
+.results-table thead tr {
+	border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.results-table tbody tr {
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.results-table tbody tr:last-child {
+	border-bottom: none;
+}
+
+.game-result-title {
+	text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.replay-btn {
+	background-color: var(--light-green);
 }

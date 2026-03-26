@@ -6,7 +6,11 @@ import { drawMap, getMapScale } from './map';
 import { displayHearts, displayStats } from './tools/utils';
 import { displayEnemy } from './characters/entity/enemy';
 import { io, type Socket } from 'socket.io-client';
-import type { SharedSocketElements, MoveEvent } from '../shared/types';
+import type {
+	SharedSocketElements,
+	MoveEvent,
+	GameResults,
+} from '../shared/types';
 import { Missile } from '../shared/missile';
 import { router } from './router';
 import { Bonus } from '../shared/bonus/bonus';
@@ -221,8 +225,11 @@ function cleanup() {
 	}
 }
 
-export function main(difficulty: number = 1) {
-	console.log('Game started');
+export function main(difficulty: number = 1, roomId?: string) {
+	const isSolo = !roomId;
+	console.log(
+		`Game started – mode: ${isSolo ? 'solo' : 'multi'}, difficulty: ${difficulty}, roomId: ${roomId ?? 'N/A'}`
+	);
 
 	cleanup();
 
@@ -281,8 +288,29 @@ export function main(difficulty: number = 1) {
 		localPlayerId = data.playerId;
 		player.id = data.playerId;
 		console.log('Assigned player id:', localPlayerId);
-		// Ask server to start the game with chosen difficulty
-		socket?.emit('startNewGame', difficulty);
+
+		if (isSolo) {
+			// Solo: create a private room
+			socket?.emit(
+				'createSoloRoom',
+				{ difficulty },
+				(res: { roomId: string }) => {
+					console.log('Solo room created:', res.roomId);
+				}
+			);
+		} else {
+			// Multi: join an existing room
+			socket?.emit(
+				'joinRoom',
+				{ roomId },
+				(res: { success: boolean; error?: string }) => {
+					if (!res.success) {
+						console.error('Failed to join room:', res.error);
+						router.navigate('/lobby');
+					}
+				}
+			);
+		}
 	});
 
 	socket.on('game', (game: SharedSocketElements) => {
@@ -309,20 +337,24 @@ export function main(difficulty: number = 1) {
 		renderLoopId = requestAnimationFrame(render);
 	});
 
-	socket.on('gameOverWin', () => {
+	socket.on('gameOverWin', (results: GameResults) => {
+		sessionStorage.setItem('gameResults', JSON.stringify(results));
+		sessionStorage.setItem('gameMode', isSolo ? 'solo' : 'multi');
 		cleanup();
-		socket?.disconnect();
 		router.navigate('/winGamePage');
 	});
 	// if loose
-	socket.on('gameOverLoose', (playerMessage: Player) => {
-		if (playerMessage.id === player.id) {
-			cleanup();
-			socket?.disconnect();
-			// todo: display loose message
-			router.navigate('/credits');
+	socket.on(
+		'gameOverLoose',
+		(data: { player: Player; results: GameResults }) => {
+			if (data.player && data.player.id === localPlayerId) {
+				sessionStorage.setItem('gameResults', JSON.stringify(data.results));
+				sessionStorage.setItem('gameMode', isSolo ? 'solo' : 'multi');
+				cleanup();
+				router.navigate('/looseGamePage');
+			}
 		}
-	});
+	);
 	// If already connected (reconnecting to same socket), start render immediately
 	if (socket.connected) {
 		renderLoopId = requestAnimationFrame(render);
