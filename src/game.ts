@@ -1,7 +1,7 @@
 import { isUp, isDown, isLeft, isRight } from './tools/keyboard';
 import { Player } from '../shared/characters/player/Player';
 import { Enemy } from '../shared/characters/entity/enemy/enemy';
-import { drawMap } from './map';
+import { drawMap, getMapScale } from './map';
 
 import { displayHearts, displayStats } from './tools/utils';
 import { displayEnemy } from './characters/entity/enemy';
@@ -139,6 +139,10 @@ function renderPlayer(p: Player) {
 function render() {
 	context.clearRect(0, 0, canvas.width, canvas.height);
 
+	const scale = getMapScale(canvas.width, canvas.height);
+	context.save();
+	context.scale(scale, scale);
+
 	drawMap(context);
 
 	//drawing missiles
@@ -187,7 +191,9 @@ function render() {
 		const currentBonus = serverBonus[i];
 		displayBonus(currentBonus, context);
 	}
-	displayHearts(player.stats.health / 10, 10, context, window.innerWidth);
+	displayHearts(player.stats.health / 10, 10, context, canvas.width / scale);
+
+	context.restore();
 	renderLoopId = requestAnimationFrame(render);
 }
 
@@ -252,8 +258,9 @@ export function main(difficulty: number = 1) {
 		'mousemove',
 		event => {
 			const rect = canvas.getBoundingClientRect();
-			mouseX = event.clientX - rect.left;
-			mouseY = event.clientY - rect.top;
+			const scale = getMapScale(canvas.width, canvas.height);
+			mouseX = (event.clientX - rect.left) / scale;
+			mouseY = (event.clientY - rect.top) / scale;
 		},
 		{ signal }
 	);
