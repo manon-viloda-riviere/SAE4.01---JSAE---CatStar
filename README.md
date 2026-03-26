@@ -1,93 +1,57 @@
-# EquipeI3CatStar
+---
+title: SAE 4.01.2
+subtitle: Groupe I3  
+author: Harkou.I, Ung.M, Viloda--Rivière.M
+date: 28/03/2026
+---
 
+# CatStars 
 
+## Présentation du projet: 
+### Description :
+Lors de ce projet, nous devions réaliser un jeu en ligne multi-joueur du type "shoot them up". 
 
-## Getting started
+### Notre équipe : 
+* Harkou Ilies 
+* Ung Meï-Li 
+* Viloda -- Rivière Manon 
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+### Notre univers : 
+Nous avons choisis de faire un jeux sur le thème de BrawlStars avec la particularité de changer les personnage par des chats. Nous nous sommes donc trés fortement intérésés à leur design pour réaliser le notre.  
+  
+### Nos fonctionnalités :
+Nous avons plussieurs fonctionnalités dans notre jeux: 
+* un mode solo :
+    * En mode solo, les ennemies nous poursuivent dans une map que nous avons imaginés. Notre but étant de ne pas se faire tuer pour nos ennemies (les souris). 
+* un mode multi-joueur :
+    * En mode multi-joueur, une server nous permet de nous connecter à plusieurs sur une même partie.  
+* une page de "conexion":
+    * Cette page nous permet de choisir un login/ un speudo mais aussi de choisir notre avatar et le mode de jeux voulus. 
+* un choix de mode de jeux entre souris et clavier : 
+    * Nous avons le choix entre jouer avec la souris, les mouvements de notre avatars font suivre la souris mais aussi prendre en vitesse si notre souris se repproche de notre avatar et nus avons le choix de jouer avec les fleches directionnels de notre clavier ( ) 
+* une page "recap" en fin de partie :
+    * En fin de partie, nous avons une page nous affichant une recapitulatif de la partie terminer (score, nombre d'ennemies eliminé) ainsi que plusieurs bouton pour rejouer et quitter la jeu ( qui renvoie sur la page d'acceuil). 
+* une page de crédits : 
+    * Cette page, nous montre les informations de cette membre de l'équipe ( nom, prenom,groupe, surnom, jeux preféré et pourcentage de la note du groupe ). 
+* Bonus de jeu : 
+    * Lors de nos parties certains bonus sont disponibles, comme des points de vie supplémentaire mais aussi des bonus de rapidité ( pour notre avatar)
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## Diagramme de séquences : 
+<' insérer une image du diagramme '>
+## La partie technique :
+### Difficulté rencontrés : 
+Lors de notre projet, nous avons rencontrés quelque difficultés notamment pour le mode multi-joueur.
+### Point d'amélioration : 
+Nous pouvons classer les axes d'amélioration dans certaines catégorie.  
+ Tout d'abord, tout ce qui concerne **l'esthétisme** du jeu. Par exemple, nous pourrions rajouter un fond animé pour les pages d'acceuil, mais aussi rajouter plusierus map avec différents style au lieu de se contenter d'une seule map, voir même conplexifier les maps.   
+Mais nous avons une catégorie **technique** pour nos axes d'amélioration. En ce qui concerne le mode multi-joueur nous pourrions faire en sorte de faire plussieurs équipe s'affrontant dans une même map, avec pourquoi pas des défis quotidient (comme "éliminer x nombres d'ennemies dans un temps limité "). Nous pourrions aussi mettre à disposition des joueurs un outils de personnalisation de leur avatars afin de correpsondre au mieux aux goûts de chacun de nos joueurs. Nous avions pensé aussi à rendre les bonus plus visuel, afin de voir trés clairement les bonus activé lors de nos parties. 
+### Ce dont nous sommes le plus fières :
+#### Ilies : 
+#### Meï-Li : 
+#### Manon : 
+### Comment lancer notre jeu ? 
+Pour lancer le jeu sur le port 8000:   ``` npm start```  
 
-## Add your files
+Pour lancer le server : ```node server/index.ts```
 
-* [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab.univ-lille.fr/jsae/2025-2026/projets/groupe-i/equipe-3/equipei3catstar.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-* [Set up project integrations](https://gitlab.univ-lille.fr/jsae/2025-2026/projets/groupe-i/equipe-3/equipei3catstar/-/settings/integrations)
-
-## Collaborate with your team
-
-* [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
-
-***
-
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Lien du jeu : <http://localhost:8000/>
