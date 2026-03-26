@@ -67,7 +67,22 @@ setInterval(() => {
 			return;
 		}
 		e.moveToPlayer(game.players[0], 3000, 3000);
+		game.players.forEach(player => {
+			if (e.touchPlayer(player)) {
+				e.doDamage(player);
+				e.selfKill();
+			}
+		});
 	});
+	game.enemies = game.enemies.filter(e => e.stats.health > 0);
+	const deads = game.players.filter(e => e.stats.health <= 0);
+	deads.forEach(player => {
+		io.emit('gameOverLoose', player);
+	});
+	game.players = game.players.filter(e => e.stats.health > 0);
+	console.log(game.players.map(p => p.stats.health).join(','));
+	io.emit('game', game.getGameState());
+
 	const isGameOver = game.updateMissiles();
 	// console.log(game.players[0]?.kills);
 	if (isGameOver) {
@@ -110,6 +125,11 @@ io.on('connection', socket => {
 		// when player move, send new game state to all clients
 		io.emit('game', game.getGameState());
 	});
+	socket.on(
+		'hitEnemy',
+		(data: { enemyId: number; playerId: number; damage: number }) => {
+			// damaged handled in game class
+			const gameOver = game.handleEnemyHit(data.enemyId, data.playerId);
 
 	// socket.on('hitEnemy', (data: DataType) => {
 	// 	// damaged handled in game class

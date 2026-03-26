@@ -5,9 +5,6 @@ import type { SharedSocketElements } from '@/shared/types.ts';
 import { Missile } from '../shared/missile.ts';
 import { defaultMap } from '../shared/map.ts';
 
-/**
- * @deprecated use map instead
- */
 export class Game {
 	players: Player[];
 	enemies: Enemy[];
