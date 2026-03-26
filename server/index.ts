@@ -130,7 +130,7 @@ io.on('connection', socket => {
 		(data: { enemyId: number; playerId: number; damage: number }) => {
 			// damaged handled in game class
 			const gameOver = game.handleEnemyHit(data.enemyId, data.playerId);
-
+		});
 	// socket.on('hitEnemy', (data: DataType) => {
 	// 	// damaged handled in game class
 	// 	const gameOver = game.handleEnemyHit(data.enemyId, data.playerId);
@@ -171,3 +171,4 @@ httpServer.listen(PORT, () => {
 // 	playerId: number;
 // 	damage: number;
 // }
+
