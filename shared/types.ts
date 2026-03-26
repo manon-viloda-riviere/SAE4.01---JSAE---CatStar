@@ -1,3 +1,4 @@
+import type { Bonus } from './bonus/bonus';
 import { Enemy } from './characters/entity/enemy/enemy';
 import { Player } from './characters/player/Player';
 import type { Map } from './map';
@@ -8,6 +9,7 @@ export type SharedSocketElements = {
 	players: Player[];
 	map: Map;
 	missiles: Missile[];
+	bonus: Bonus[];
 };
 export type MoveEvent = {
 	// mouse = Math.acos((x1 - x0) / Hypoth)

@@ -4,20 +4,23 @@ import { checkMapCollision, type Map } from '../shared/map.ts';
 import type { SharedSocketElements } from '@/shared/types.ts';
 import { Missile } from '../shared/missile.ts';
 import { defaultMap } from '../shared/map.ts';
+import type { Bonus } from '../shared/bonus/bonus.ts';
 
 export class Game {
 	players: Player[];
 	enemies: Enemy[];
 	missiles: Missile[] = [];
+	bonus: Bonus[] = [];
 	map: Map;
 	// ts from now
 	startTime: number = Date.now();
 	// a variable to let know to other pages if the game was a win or a loose
 	winGame: boolean = false;
 
-	constructor(players: Player[], enemys: Enemy[], map: Map) {
+	constructor(players: Player[], enemys: Enemy[], bonus: Bonus[], map: Map) {
 		this.enemies = enemys;
 		this.players = players;
+		this.bonus = bonus;
 		this.map = map;
 	}
 
@@ -50,6 +53,7 @@ export class Game {
 				)
 			) {
 				this.missiles.splice(i, 1);
+				continue;
 			}
 
 			//with enemies
@@ -72,6 +76,26 @@ export class Game {
 			}
 		}
 		return isGameOver;
+	}
+
+	updateBonus() {
+		for (let i = this.bonus.length - 1; i >= 0; i--) {
+			const actualBonus = this.bonus[i];
+
+			// player is touching the bonus
+			const playerTouched = this.players.filter(
+				player =>
+					actualBonus.posX >= player.posX &&
+					actualBonus.posX <= player.posX + player.width &&
+					actualBonus.posY >= player.posY &&
+					actualBonus.posY <= player.posY + player.height
+				);
+
+			if (playerTouched.length > 0) {
+				actualBonus.getBonusAdvatage(playerTouched[0]);
+				this.bonus.splice(i, 1);
+			}
+		}
 	}
 
 	/**
@@ -167,6 +191,7 @@ export class Game {
 			enemies: this.enemies,
 			map: this.map,
 			missiles: this.missiles,
+			bonus: this.bonus,
 		};
 	}
 	elasped(): number {

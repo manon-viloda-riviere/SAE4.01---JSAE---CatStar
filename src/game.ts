@@ -9,6 +9,8 @@ import { io, type Socket } from 'socket.io-client';
 import type { SharedSocketElements, MoveEvent } from '../shared/types';
 import { Missile } from '../shared/missile';
 import { router } from './router';
+import { Bonus } from '../shared/bonus/bonus';
+import { displayBonus } from './bonus/bonus';
 
 // Persistent state across navigations
 let socket: Socket | null = null;
@@ -23,6 +25,7 @@ let mouseX = 0;
 let mouseY = 0;
 let serverEnemies: Enemy[] = [];
 let serverPlayers: Player[] = [];
+let serverBonus: Bonus[] = [];
 let serverMissiles: Missile[] = [];
 const player: Player = new Player('test');
 let localPlayerId: number = player.id;
@@ -178,6 +181,12 @@ function render() {
 		displayEnemy(enemy, context);
 	}
 
+	// Render bonus from server
+	for (let i = serverBonus.length - 1; i >= 0; i--) {
+		const currentBonus = serverBonus[i];
+		displayBonus(currentBonus, context);
+	}
+
 	renderLoopId = requestAnimationFrame(render);
 }
 
@@ -249,6 +258,7 @@ export function main() {
 		serverEnemies = game.enemies;
 		serverPlayers = game.players;
 		serverMissiles = game.missiles;
+		serverBonus = game.bonus;
 
 		// Sync local player with server-authoritative state
 		const serverSelf = serverPlayers.find(p => p.id === localPlayerId);
