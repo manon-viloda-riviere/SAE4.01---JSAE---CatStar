@@ -27,7 +27,10 @@ export function checkMapCollision(
 	// On vérifie toutes les cases que le joueur chevauche
 	for (let y = topTile; y <= bottomTile; y++) {
 		for (let x = leftTile; x <= rightTile; x++) {
-			if (map.arenaMap[y][x] === TILE_TYPES.WALL || map.arenaMap[y][x] === TILE_TYPES.WATER ) {
+			if (
+				map.arenaMap[y][x] === TILE_TYPES.WALL ||
+				map.arenaMap[y][x] === TILE_TYPES.WATER
+			) {
 				return true; // collision
 			}
 		}
@@ -58,9 +61,13 @@ export function displayStats(player: Player) {
 	const speedElement = document.createElement('p');
 	speedElement.style.color = 'black';
 	speedElement.textContent = `Speed: ${player.stats.speed}`;
+	const healthElement = document.createElement('p');
+	healthElement.style.color = 'black';
+	healthElement.textContent = `Health: ${player.stats.health}`;
 	// Append stats to container
 	statsContainer.appendChild(scoreElement);
 	statsContainer.appendChild(levelElement);
 	statsContainer.appendChild(damageElement);
 	statsContainer.appendChild(speedElement);
+	statsContainer.appendChild(healthElement);
 }
