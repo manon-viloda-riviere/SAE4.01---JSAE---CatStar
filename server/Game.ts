@@ -5,9 +5,6 @@ import type { SharedSocketElements } from '@/shared/types.ts';
 import { Missile } from '../shared/missile.ts';
 import { defaultMap } from '../shared/map.ts';
 
-/**
- * @deprecated use map instead
- */
 export class Game {
 	players: Player[];
 	enemies: Enemy[];
@@ -34,7 +31,7 @@ export class Game {
 		}
 	}
 
-	updateMissiles() :boolean{
+	updateMissiles(): boolean {
 		let isGameOver = false;
 		//checking collisions
 		for (let i = this.missiles.length - 1; i >= 0; i--) {
@@ -55,14 +52,19 @@ export class Game {
 			}
 
 			//with enemies
-			const hitEnemies = this.enemies.filter(enemy =>
-			missile.posX >= enemy.posX &&
-			missile.posX <= enemy.posX + enemy.width &&
-			missile.posY >= enemy.posY &&
-			missile.posY <= enemy.posY + enemy.height);
+			const hitEnemies = this.enemies.filter(
+				enemy =>
+					missile.posX >= enemy.posX &&
+					missile.posX <= enemy.posX + enemy.width &&
+					missile.posY >= enemy.posY &&
+					missile.posY <= enemy.posY + enemy.height
+			);
 
 			if (hitEnemies.length > 0) {
-				const endingGame = this.handleEnemyHit(hitEnemies[0].id, missile.playerId);
+				const endingGame = this.handleEnemyHit(
+					hitEnemies[0].id,
+					missile.playerId
+				);
 				if (endingGame) return true;
 
 				this.missiles.splice(i, 1);
@@ -167,7 +169,11 @@ export class Game {
 			players: this.players,
 			enemies: this.enemies,
 			map: this.map,
-			missiles: this.missiles
+			missiles: this.missiles,
 		};
+	}
+	/// check if there is player anymore
+	isFinish(): boolean {
+		return this.players.length >= 0;
 	}
 }

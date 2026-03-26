@@ -7,9 +7,7 @@ import type { MoveEvent } from '../shared/types.ts';
 import { defaultMap } from '../shared/map.ts';
 import { Game } from './Game.ts';
 
-
 const PORT = process.env.PORT || '8080';
-
 
 let difficulty = 1; //easy
 
@@ -39,7 +37,7 @@ function initAGame(difficulty: number) {
 	game.missiles = [];
 	game.players = [];
 
-	let numberOfEnemies:number = 3; //default number
+	let numberOfEnemies: number = 3; //default number
 	if (difficulty === 1) {
 		numberOfEnemies = 3;
 	} else if (difficulty === 2) {
@@ -69,14 +67,28 @@ setInterval(() => {
 			return;
 		}
 		e.moveToPlayer(game.players[0], 3000, 3000);
+		game.players.forEach(player => {
+			if (e.touchPlayer(player)) {
+				e.doDamage(player);
+				e.selfKill();
+			}
+		});
 	});
+	game.enemies = game.enemies.filter(e => e.stats.health > 0);
+	const deads = game.players.filter(e => e.stats.health <= 0);
+	deads.forEach(player => {
+		io.emit('gameOverLoose', player);
+	});
+	game.players = game.players.filter(e => e.stats.health > 0);
+	console.log(game.players.map(p => p.stats.health).join(','));
+	io.emit('game', game.getGameState());
+
 	const isGameOver = game.updateMissiles();
-    
-    if (isGameOver) {
+	if (isGameOver) {
 		io.emit('gameOverWin');
-    } else {
-	    io.emit('game', game.getGameState());
-    }
+	} else {
+		io.emit('game', game.getGameState());
+	}
 }, 1000 / 60);
 
 io.on('connection', socket => {
@@ -102,7 +114,12 @@ io.on('connection', socket => {
 			log(`Player with id ${moveEvent.player.id} not found`);
 			return;
 		}
-		game.movePlayer(player, moveEvent.currentVx, moveEvent.currentVy, moveEvent.directionAngle);
+		game.movePlayer(
+			player,
+			moveEvent.currentVx,
+			moveEvent.currentVy,
+			moveEvent.directionAngle
+		);
 		// when player move, send new game state to all clients
 		io.emit('game', game.getGameState());
 	});
@@ -110,10 +127,7 @@ io.on('connection', socket => {
 		'hitEnemy',
 		(data: { enemyId: number; playerId: number; damage: number }) => {
 			// damaged handled in game class
-			const gameOver = game.handleEnemyHit(
-				data.enemyId,
-				data.playerId,
-			);
+			const gameOver = game.handleEnemyHit(data.enemyId, data.playerId);
 
 			if (gameOver) {
 				console.log('Victoire !');
@@ -130,7 +144,7 @@ io.on('connection', socket => {
 	socket.on('startNewGame', (choixDifficulte: number) => {
 		difficulty = choixDifficulte;
 		initAGame(difficulty);
-		
+
 		io.emit('game', game.getGameState());
 	});
 	socket.on('disconnect', () => {
@@ -143,7 +157,6 @@ io.on('connection', socket => {
 		// Broadcast updated state so remaining clients see the player removed
 		io.emit('game', game.getGameState());
 	});
-
 });
 httpServer.listen(PORT, () => {
 	log(`listening on ${PORT}`);

@@ -69,7 +69,7 @@ function updateGameKeyboard() {
 
 	if (isUp()) dy -= acceleration;
 	if (isDown()) dy += acceleration;
-	
+
 	//glissement du joueur
 	if (dx === 0) currentVx *= friction;
 	if (dy === 0) currentVy *= friction;
@@ -86,12 +86,11 @@ function updateGameKeyboard() {
 
 	if (speed > 0.1) {
 		player.angle = Math.atan2(currentVy, currentVx);
-	    sendMoveEvent(player.angle);
+		sendMoveEvent(player.angle);
 	}
 }
 
 function updateGameMouse() {
-
 	const playerCenterX = player.posX + player.width / 2;
 	const playerCenterY = player.posY + player.height / 2;
 
@@ -100,20 +99,19 @@ function updateGameMouse() {
 	const distance = Math.hypot(dx, dy);
 
 	if (distance < 10) {
-        currentVx *= friction;
-        currentVy *= friction;
-
-    } else {
+		currentVx *= friction;
+		currentVy *= friction;
+	} else {
 		const speedFactor = Math.min(distance / 200, 1);
-		const targetSpeed = speedFactor * MAX_SPEED; 
+		const targetSpeed = speedFactor * MAX_SPEED;
 		const angle = Math.atan2(dy, dx);
-        currentVx = Math.cos(angle) * targetSpeed;
-        currentVy = Math.sin(angle) * targetSpeed;
-        player.angle = angle;
+		currentVx = Math.cos(angle) * targetSpeed;
+		currentVy = Math.sin(angle) * targetSpeed;
+		player.angle = angle;
 	}
 	if (Math.hypot(currentVx, currentVy) > 0.1) {
-	    sendMoveEvent(player.angle);
-    }
+		sendMoveEvent(player.angle);
+	}
 }
 
 function renderPlayer(p: Player) {
@@ -201,6 +199,7 @@ function cleanup() {
 		socket.off('game');
 		socket.off('connect');
 		socket.off('gameOverWin');
+		socket.off('gameOverLoose');
 	}
 }
 
@@ -279,7 +278,15 @@ export function main() {
 		socket?.disconnect();
 		router.navigate('/winGamePage');
 	});
-
+	// if loose
+	socket.on('gameOverLoose', (playerMessage: Player) => {
+		if (playerMessage.id === player.id) {
+			cleanup();
+			socket?.disconnect();
+			// todo: display loose message
+			router.navigate('/credits');
+		}
+	});
 	// If already connected (reconnecting to same socket), start render immediately
 	if (socket.connected) {
 		renderLoopId = requestAnimationFrame(render);
@@ -289,6 +296,6 @@ export function main() {
 	gameLoopInterval = setInterval(() => {
 		//updateGameMouse();
 		updateGameKeyboard();
-    }, 1000 / 60);
+	}, 1000 / 60);
 	displayStats(player);
 }
