@@ -13,6 +13,17 @@ import { defaultMap } from '../shared/map.ts';
 import { Game } from './Game.ts';
 import { Heart } from '../shared/bonus/heart.ts';
 import { SpeedBoost } from '../shared/bonus/speedBoost.ts';
+import { SniperEnemy } from '../shared/characters/entity/enemy/sniperEnemy.ts';
+import {
+	bazookaStats,
+	defaultEnemyStats,
+	lieutenantStats,
+	sniperStats,
+	tankStats,
+} from '../shared/characters/entity/enemy/types.ts';
+import { TankEnemy } from '../shared/characters/entity/enemy/tankEnemy.ts';
+import { LieutenantEnemy } from '../shared/characters/entity/enemy/lieutenantEnemy.ts';
+import { BazookaEnemy } from '../shared/characters/entity/enemy/bazookaEnemy.ts';
 
 const PORT = process.env.PORT || '8080';
 const map = defaultMap;
@@ -37,11 +48,18 @@ function generateRoomId(): string {
 	return Math.random().toString(36).substring(2, 8).toUpperCase();
 }
 
-function spawnEnemies(game: Game, count: number) {
+function spawnEnemies(game: Game, count: number, countBoss: number) {
 	for (let i = 0; i < count; i++) {
 		game.enemies.push(
-			new Enemy({ health: 100, damage: 10, score: 50, level: 1, speed: 1 })
+			new Enemy(defaultEnemyStats)
 		);
+	}
+
+	//spawn a boss
+	for (let i = 0; i < countBoss; i++) {
+		const bossList: Enemy[] = [new SniperEnemy(sniperStats),new TankEnemy(tankStats),new LieutenantEnemy(lieutenantStats),new BazookaEnemy(bazookaStats)];
+		const randomBoss = Math.floor(Math.random() * bossList.length);
+		game.enemies.push(bossList[randomBoss]);
 	}
 }
 
@@ -69,17 +87,20 @@ function startRoomGame(room: RoomData) {
 	});
 
 	let enemyCount = 3;
+	let bossCount = 1;
 	let bonusCount = 5;
 	if (room.difficulty === 2) {
 		enemyCount = 6;
+		bossCount = 2;
 		bonusCount = 2;
 	} else if (room.difficulty === 3) {
 		enemyCount = 10;
+		bossCount = 3;
 		bonusCount = 0;
 	}
 
 	room.bonusCount = bonusCount;
-	spawnEnemies(game, enemyCount);
+	spawnEnemies(game, enemyCount, bossCount);
 	spawnBonus(game, bonusCount);
 	game.startTime = Date.now();
 	game.gameRunning = true;
@@ -205,7 +226,7 @@ io.on('connection', socket => {
 	const newPlayer = new Player(socket.id);
 	socket.emit('assignPlayer', { playerId: newPlayer.id });
 
-	// Roommanagement 
+	// Roommanagement
 	socket.on('listRooms', (callback: (rooms: RoomInfo[]) => void) => {
 		callback(getRoomList());
 	});
