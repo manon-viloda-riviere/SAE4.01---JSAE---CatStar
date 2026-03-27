@@ -49,6 +49,7 @@ Mais nous avons une catégorie **technique** pour nos axes d'amélioration. En c
 #### Ilies : 
 #### Meï-Li : 
 #### Manon : 
+" Ce dont je suis le plus fières dans l'ensemble du projet à étais de savoir communiquer sur les problèmes 
 ### Comment lancer notre jeu ? 
 Pour lancer le jeu sur le port 8000:   ``` npm start```  
 

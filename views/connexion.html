@@ -6,13 +6,21 @@
 	/>
 </div>
 <div class ="flex items-center w-full p-6">
-	<div class="w-1/2 flex items-center justify-start h-full">
+	<div class="w-1/2 flex flex-col items justify-start h-full">
 		<img
 		class="Charater "
 		src="../public/images/sprites/default/frontLeft.png"
 		width="300px"
 		/>
 	</div>
+	<div class ="flex-row ">
+		<input type="radio" id="mouse" name="mode" value="Mouse Traking" checked/> 
+		<label for="mode">Mouse Traking</label>
+
+		<input type="radio" id="keyboard" name="mode" value="keyboard"/> 
+		<label for="keyboard">Keyboard</label>
+	</div>
+
 	<div class ="w-1/2 flex justify-center">
 		<form
 		class="connexionForm flex-col lg:space-y-4 items-end justify-center lg:mr-50 transition-all duration-300 sm:justify-end sm:m-4"
