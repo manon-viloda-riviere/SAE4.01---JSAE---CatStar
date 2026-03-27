@@ -49,7 +49,7 @@ Mais nous avons une catégorie **technique** pour nos axes d'amélioration. En c
 #### Ilies : 
 "Ce sont je suis le plus fière, c'est que notre équipe à sue gérer les merges conflits et que chacun ai sue travailler sur ses branches sans devoir par la suite _git push --force_ . Tout ça m'a appris à communiquer et à aider les autres dans leur travaux. "
 #### Meï-Li : 
-"Ce dont je suis le plus fière a été de réaliser tous les déplacements des joueurs ainsi que de leur ennemies. Faire cette partie m'a permis de m'améliorer avec les canvas et de mieux comprendre leurs focntionnements  "
+"Ce dont je suis le plus fière a été de réaliser tous les déplacements des joueurs ainsi que de leur ennemies. Faire cette partie m'a permis de m'améliorer avec les canvas et de mieux comprendre leurs focntionnements. Tout cela m'a aussi appris à utiliser mes notions de mathématique pour faire déplacer mes joueurs sur notre map"
 #### Manon : 
 " Ce dont je suis le plus fières, c'est d'avoir sue communiquer sur les différents problèmes rencontrés lors de nos différentes issus. Cela m'a appris a communiquer et a mieuc comprendre les beosins des autres dans leurs travaux. "
 ### Comment lancer notre jeu ? 
