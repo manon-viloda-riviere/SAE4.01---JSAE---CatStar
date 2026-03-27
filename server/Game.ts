@@ -109,7 +109,7 @@ export class Game {
 	 * Gère les dégâts infligés à un ennemi
 	 */
 	handleEnemyHit(enemyId: number, playerId: number) {
-		const enemyIndex = this.alive_enemies.findIndex(
+		const enemy = this.alive_enemies.find(
 			currentEnemy => currentEnemy.id === enemyId
 		);
 
@@ -118,11 +118,9 @@ export class Game {
 		);
 
 		//enemy already killed
-		if (enemyIndex === -1) {
+		if (!enemy) {
 			return false;
 		}
-
-		const enemy = this.enemies[enemyIndex];
 
 		// taking damage
 		player?.doDamage(enemy!);

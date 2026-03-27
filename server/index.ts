@@ -184,7 +184,7 @@ setInterval(() => {
 			// const results = getResults(room, true);
 			console.log(`Room ${roomId}: Round finish ! ${room.game.elasped()}ms`);
 			// go to next round
-			room.game.round.getNextWave();
+			room.game.round.getNextWave(room.game.players);
 			// io.to(roomId).emit('gameOverWin', results);
 		}
 		io.to(roomId).emit('game', room.game.getGameState());

@@ -1,4 +1,4 @@
-import type { Enemy } from '@/shared/characters/entity/enemy/enemy';
+import { Enemy } from '../shared/characters/entity/enemy/enemy.ts';
 // + 2%
 const UPGRADE_RATIO = 1.02;
 
@@ -11,10 +11,13 @@ export class Round {
 	/**
 	 * Increase current wave value and improve difficulty
 	 */
-	getNextWave() {
+	getNextWave(players: { posX: number; posY: number }[] = []) {
 		this.current_wave++;
 		console.log(this.enemies);
-		this.enemies.forEach(e => e.resetStats());
+		this.enemies.forEach(e => {
+			e.resetStats();
+			e.spawnAwayFromPlayers(players);
+		});
 
 		// add random enemies
 		for (let i = 0; i < this.getNumberEnemiesToAdd(); i++) {
@@ -24,6 +27,14 @@ export class Round {
 				const key = keys as keyof typeof randomChoice.stats;
 				randomChoice.stats[key] *= UPGRADE_RATIO;
 			});
+			const newEnemy = new Enemy(
+				randomChoice.stats,
+				randomChoice.spriteSource,
+				randomChoice.width,
+				randomChoice.height
+			);
+			newEnemy.spawnAwayFromPlayers(players);
+			this.enemies.push(newEnemy);
 		}
 	}
 	/// update this to update difficulty

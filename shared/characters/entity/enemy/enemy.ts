@@ -118,6 +118,31 @@ export class Enemy extends Character implements Entity {
 		this.stats.health = 0;
 	}
 	resetStats(): void {
-		this.stats = this.init_stats;
+		this.stats = { ...this.init_stats };
+	}
+	spawnAwayFromPlayers(
+		players: { posX: number; posY: number }[],
+		minDistance: number = 200
+	) {
+		const mapWidthPixels = defaultMap.arenaMap[0].length * defaultMap.TILE_SIZE;
+		const mapHeightPixels = defaultMap.arenaMap.length * defaultMap.TILE_SIZE;
+		let attempts = 0;
+		do {
+			this.posX = Math.random() * (mapWidthPixels - this.width);
+			this.posY = Math.random() * (mapHeightPixels - this.height);
+			attempts++;
+		} while (
+			attempts < 200 &&
+			(checkMapCollision(
+				this.posX,
+				this.posY,
+				this.width,
+				this.height,
+				defaultMap
+			) ||
+				players.some(
+					p => Math.hypot(p.posX - this.posX, p.posY - this.posY) < minDistance
+				))
+		);
 	}
 }
