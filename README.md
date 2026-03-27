@@ -24,7 +24,7 @@ Nous avons plussieurs fonctionnalités dans notre jeux:
 * un mode solo :
     * En mode solo, les ennemies nous poursuivent dans une map que nous avons imaginés. Notre but étant de ne pas se faire tuer pour nos ennemies (les souris). 
 * un mode multi-joueur :
-    * En mode multi-joueur, une server nous permet de nous connecter à plusieurs sur une même partie.  
+    * En mode multi-joueur, une server nous permet de nous connecter à plusieurs sur une même partie.  Nous pouvons donc créer une partie et/ou rejoindre des parties en cours sur diffèrentes machine.  
 * une page de "conexion":
     * Cette page nous permet de choisir un login/ un speudo mais aussi de choisir notre avatar et le mode de jeux voulus. 
 * un choix de mode de jeux entre souris et clavier : 
@@ -47,9 +47,11 @@ Nous pouvons classer les axes d'amélioration dans certaines catégorie.
 Mais nous avons une catégorie **technique** pour nos axes d'amélioration. En ce qui concerne le mode multi-joueur nous pourrions faire en sorte de faire plussieurs équipe s'affrontant dans une même map, avec pourquoi pas des défis quotidient (comme "éliminer x nombres d'ennemies dans un temps limité "). Nous pourrions aussi mettre à disposition des joueurs un outils de personnalisation de leur avatars afin de correpsondre au mieux aux goûts de chacun de nos joueurs. Nous avions pensé aussi à rendre les bonus plus visuel, afin de voir trés clairement les bonus activé lors de nos parties. 
 ### Ce dont nous sommes le plus fières :
 #### Ilies : 
+"Ce sont je suis le plus fière, c'est que notre équipe à sue gérer les merges conflits et que chacun ai sue travailler sur ses branches sans devoir par la suite _git push --force_ . Tout ça m'a appris à communiquer et à aider les autres dans leur travaux. "
 #### Meï-Li : 
+"Ce dont je suis le plus fière a été de réaliser tous les déplacements des joueurs ainsi que de leur ennemies. Faire cette partie m'a permis de m'améliorer avec les canvas et de mieux comprendre leurs focntionnements  "
 #### Manon : 
-" Ce dont je suis le plus fières dans l'ensemble du projet à étais de savoir communiquer sur les problèmes 
+" Ce dont je suis le plus fières, c'est d'avoir sue communiquer sur les différents problèmes rencontrés lors de nos différentes issus. Cela m'a appris a communiquer et a mieuc comprendre les beosins des autres dans leurs travaux. "
 ### Comment lancer notre jeu ? 
 Pour lancer le jeu sur le port 8000:   ``` npm start```  
 
