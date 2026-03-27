@@ -37,7 +37,7 @@ Nous avons plussieurs fonctionnalités dans notre jeux:
     * Lors de nos parties certains bonus sont disponibles, comme des points de vie supplémentaire mais aussi des bonus de rapidité ( pour notre avatar)
 
 ## Diagramme de séquences : 
-<' insérer une image du diagramme '>
+![Diagramme de séquence](./public/images/digrammeSeq.png)
 ## La partie technique :
 ### Difficulté rencontrés : 
 Lors de notre projet, nous avons rencontrés quelque difficultés notamment pour le mode multi-joueur.
