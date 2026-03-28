@@ -49,15 +49,19 @@ function generateRoomId(): string {
 }
 
 function spawnEnemies(game: Game, count: number, countBoss: number) {
-	for (let i = 0; i < count; i++) {
+	for (let i = 0; i < count - countBoss; i++) {
 		game.enemies.push(
-			new Enemy(defaultEnemyStats)
+			new Enemy({...defaultEnemyStats})  // need the {...stats} to clone the stats. if not, all enemies shares the same stats and die at the same times
 		);
 	}
 
-	//spawn a boss
 	for (let i = 0; i < countBoss; i++) {
-		const bossList: Enemy[] = [new SniperEnemy(sniperStats),new TankEnemy(tankStats),new LieutenantEnemy(lieutenantStats),new BazookaEnemy(bazookaStats)];
+		const bossList: Enemy[] = [
+			new SniperEnemy({...sniperStats}),
+			new TankEnemy({...tankStats}),
+			new LieutenantEnemy({...lieutenantStats}),
+			new BazookaEnemy({...bazookaStats})
+		];
 		const randomBoss = Math.floor(Math.random() * bossList.length);
 		game.enemies.push(bossList[randomBoss]);
 	}
