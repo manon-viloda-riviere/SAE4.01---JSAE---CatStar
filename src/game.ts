@@ -278,7 +278,7 @@ export function main(difficulty: number = 1, roomId?: string) {
 	//shooting interval
 	setInterval(() => {
 		socket?.emit('shoot', player.angle);
-	},200);
+	},player.stats.shootingSpeed);
 
 	// Socket event handlers
 	socket.on('assignPlayer', (data: { playerId: number }) => {
