@@ -108,4 +108,7 @@ export class Enemy extends Character implements Entity {
 	selfKill() {
 		this.stats.health = 0;
 	}
+	canShoot() :boolean {
+		return false;
+	}
 }

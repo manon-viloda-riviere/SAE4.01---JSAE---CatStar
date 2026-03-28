@@ -13,4 +13,7 @@ export class BazookaEnemy extends Enemy {
 	) {
         super (stats, spriteSource, width, height);
     }
+	canShoot(): boolean {
+		return true;
+	}
 }
