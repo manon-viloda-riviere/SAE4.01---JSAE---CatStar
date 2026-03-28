@@ -53,7 +53,7 @@ function spawnBonus(game: Game, target: number) {
 
 function startRoomGame(room: RoomData) {
 	const game = room.game;
-	game.enemies = [];
+	game.setEnemies([]);
 	game.missiles = [];
 	game.bonus = [];
 	Enemy.counter = 0;
@@ -137,7 +137,7 @@ setInterval(() => {
 			room.bonusTimer = 0;
 		}
 
-		room.game.enemies.forEach(e => {
+		room.game.alive_enemies.forEach(e => {
 			if (room.game.players.length <= 0) {
 				e.randomMove(3000, 3000);
 				return;
@@ -162,7 +162,7 @@ setInterval(() => {
 			});
 		});
 
-		room.game.enemies = room.game.enemies.filter(e => e.stats.health > 0);
+		// room.game.setEnnemies(room.game.enemies.filter(e => e.stats.health > 0));
 
 		// Handle dead players – compute results BEFORE removing them
 		const deads = room.game.players.filter(p => p.stats.health <= 0);
@@ -180,13 +180,14 @@ setInterval(() => {
 		}
 
 		if (room.game.updateMissiles()) {
-			room.game.gameRunning = false;
-			const results = getResults(room, true);
-			console.log(`Room ${roomId}: Victoire ! ${room.game.elasped()}ms`);
-			io.to(roomId).emit('gameOverWin', results);
-		} else {
-			io.to(roomId).emit('game', room.game.getGameState());
+			// room.game.gameRunning = false;
+			// const results = getResults(room, true);
+			console.log(`Room ${roomId}: Round finish ! ${room.game.elasped()}ms`);
+			// go to next round
+			room.game.round.getNextWave(room.game.players);
+			// io.to(roomId).emit('gameOverWin', results);
 		}
+		io.to(roomId).emit('game', room.game.getGameState());
 	}
 
 	// Cleanup emxpired rooms
@@ -205,7 +206,7 @@ io.on('connection', socket => {
 	const newPlayer = new Player(socket.id);
 	socket.emit('assignPlayer', { playerId: newPlayer.id });
 
-	// Roommanagement 
+	// Roommanagement
 	socket.on('listRooms', (callback: (rooms: RoomInfo[]) => void) => {
 		callback(getRoomList());
 	});

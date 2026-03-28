@@ -5,10 +5,12 @@ import type { SharedSocketElements } from '@/shared/types.ts';
 import { Missile } from '../shared/missile.ts';
 import { defaultMap } from '../shared/map.ts';
 import type { Bonus } from '../shared/bonus/bonus.ts';
+import { Round } from './round.ts';
 
 export class Game {
 	players: Player[];
-	enemies: Enemy[];
+	// enemies: Enemy[];
+	round: Round;
 	missiles: Missile[] = [];
 	bonus: Bonus[] = [];
 	map: Map;
@@ -18,13 +20,22 @@ export class Game {
 	winGame: boolean = false;
 	gameRunning: boolean = false;
 
-	constructor(players: Player[], enemys: Enemy[], bonus: Bonus[], map: Map) {
-		this.enemies = enemys;
+	constructor(players: Player[], enemies: Enemy[], bonus: Bonus[], map: Map) {
+		// this.enemies = enemys;
+		this.round = new Round(enemies);
 		this.players = players;
 		this.bonus = bonus;
 		this.map = map;
 	}
-
+	get enemies() {
+		return this.round.enemies;
+	}
+	get alive_enemies() {
+		return this.enemies.filter(e => e.stats.health > 0);
+	}
+	setEnemies(enemies: Enemy[]) {
+		this.round.enemies = enemies;
+	}
 	playerShoot(playerId: number, angle: number) {
 		const player = this.players.find(p => p.id === playerId);
 		if (player) {
@@ -57,7 +68,7 @@ export class Game {
 			}
 
 			//with enemies
-			const hitEnemies = this.enemies.filter(
+			const hitEnemies = this.alive_enemies.filter(
 				enemy =>
 					missile.posX >= enemy.posX &&
 					missile.posX <= enemy.posX + enemy.width &&
@@ -71,7 +82,7 @@ export class Game {
 				this.missiles.splice(i, 1);
 			}
 		}
-		return this.enemies.length === 0;
+		return this.alive_enemies.length === 0;
 	}
 
 	updateBonus() {
@@ -98,7 +109,7 @@ export class Game {
 	 * Gère les dégâts infligés à un ennemi
 	 */
 	handleEnemyHit(enemyId: number, playerId: number) {
-		const enemyIndex = this.enemies.findIndex(
+		const enemy = this.alive_enemies.find(
 			currentEnemy => currentEnemy.id === enemyId
 		);
 
@@ -107,11 +118,9 @@ export class Game {
 		);
 
 		//enemy already killed
-		if (enemyIndex === -1) {
+		if (!enemy) {
 			return false;
 		}
-
-		const enemy = this.enemies[enemyIndex];
 
 		// taking damage
 		player?.doDamage(enemy!);
@@ -121,10 +130,10 @@ export class Game {
 			const player = this.players.find(p => p.id === playerId);
 			player?.addScore(enemy.stats.score);
 			player?.addKill();
-			this.enemies.splice(enemyIndex, 1);
+			// this.enemies.splice(enemyIndex, 1);
 			console.log('ennemy killed !');
 
-			return this.enemies.length === 0;
+			return this.alive_enemies.length === 0;
 		}
 		return false;
 	}
@@ -184,7 +193,7 @@ export class Game {
 	getGameState(): SharedSocketElements {
 		return {
 			players: this.players,
-			enemies: this.enemies,
+			enemies: this.enemies.filter(elt => elt.stats.health > 0),
 			map: this.map,
 			missiles: this.missiles,
 			bonus: this.bonus,
