@@ -85,6 +85,7 @@ function startRoomGame(room: RoomData) {
 		p.stats.health = 100;
 		p.stats.speed = 4;
 		p.stats.damage = 10;
+		p.stats.shootingSpeed = 300;
 		p.kills = 0;
 		p.posX = 50;
 		p.posY = 30;
@@ -313,6 +314,7 @@ io.on('connection', socket => {
 			newPlayer.stats.health = 100;
 			newPlayer.stats.speed = 4;
 			newPlayer.stats.damage = 10;
+			newPlayer.stats.shootingSpeed = 300;
 			newPlayer.kills = 0;
 			newPlayer.posX = 50;
 			newPlayer.posY = 30;

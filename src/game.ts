@@ -20,6 +20,7 @@ import { displayBonus } from './bonus/bonus';
 let socket: Socket | null = null;
 let gameLoopInterval: ReturnType<typeof setInterval> | null = null;
 let renderLoopId: number | null = null;
+let shootInterval: ReturnType<typeof setInterval> | null = null;
 let canvasResizeObserver: ResizeObserver | null = null;
 let canvasAbortController: AbortController | null = null;
 
@@ -210,6 +211,10 @@ function cleanup() {
 		cancelAnimationFrame(renderLoopId);
 		renderLoopId = null;
 	}
+	if (shootInterval) {
+		clearInterval(shootInterval);
+		shootInterval = null;
+	}
 	if (canvasResizeObserver) {
 		canvasResizeObserver.disconnect();
 		canvasResizeObserver = null;
@@ -276,9 +281,9 @@ export function main(difficulty: number = 1, roomId?: string) {
 	socket = io('http://localhost:8080', { autoConnect: true });
 
 	//shooting interval
-	setInterval(() => {
+	shootInterval = setInterval(() => {
 		socket?.emit('shoot', player.angle);
-	},player.stats.shootingSpeed);
+	}, player.stats.shootingSpeed);
 
 	// Socket event handlers
 	socket.on('assignPlayer', (data: { playerId: number }) => {

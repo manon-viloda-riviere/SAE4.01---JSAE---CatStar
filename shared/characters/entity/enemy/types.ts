@@ -6,7 +6,7 @@ export const defaultEnemyStats: Stats = {
 	score: 200,
 	level: 3,
 	speed: 2,
-    shootingSpeed: 0 // this enemy do not shoot
+    shootingSpeed: 1000 // this enemy do not shoot
 };
 
 export const bazookaStats: Stats = {
@@ -44,5 +44,5 @@ export const sniperStats: Stats = {
 	score: 200,
 	level: 3,
 	speed: 2,
-    shootingSpeed: 600 // this enemy do not shoot
+    shootingSpeed: 600
 };
