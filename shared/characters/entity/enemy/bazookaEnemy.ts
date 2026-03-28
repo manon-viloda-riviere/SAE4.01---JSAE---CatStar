@@ -6,17 +6,14 @@ const tankEnemySource = '../images/sprites/entity/enemy/bazooka-mouse.png';
 
 export class BazookaEnemy extends Enemy {
 	constructor(
-		stats: Stats  ={
-			health: 200,
-			damage: 30,
-			score: 100,
-			level: 2,
-			speed: 1,
-		},
+		stats: Stats,
 		spriteSource: string = tankEnemySource,
 		width: number = 65,
 		height: number = 70
 	) {
         super (stats, spriteSource, width, height);
     }
+	canShoot(): boolean {
+		return true;
+	}
 }

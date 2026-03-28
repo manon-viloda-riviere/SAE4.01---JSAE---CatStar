@@ -13,6 +13,17 @@ import { defaultMap } from '../shared/map.ts';
 import { Game } from './Game.ts';
 import { Heart } from '../shared/bonus/heart.ts';
 import { SpeedBoost } from '../shared/bonus/speedBoost.ts';
+import { SniperEnemy } from '../shared/characters/entity/enemy/sniperEnemy.ts';
+import {
+	bazookaStats,
+	defaultEnemyStats,
+	lieutenantStats,
+	sniperStats,
+	tankStats,
+} from '../shared/characters/entity/enemy/types.ts';
+import { TankEnemy } from '../shared/characters/entity/enemy/tankEnemy.ts';
+import { LieutenantEnemy } from '../shared/characters/entity/enemy/lieutenantEnemy.ts';
+import { BazookaEnemy } from '../shared/characters/entity/enemy/bazookaEnemy.ts';
 
 const PORT = process.env.PORT || '8080';
 const map = defaultMap;
@@ -37,11 +48,22 @@ function generateRoomId(): string {
 	return Math.random().toString(36).substring(2, 8).toUpperCase();
 }
 
-function spawnEnemies(game: Game, count: number) {
-	for (let i = 0; i < count; i++) {
+function spawnEnemies(game: Game, count: number, countBoss: number) {
+	for (let i = 0; i < count - countBoss; i++) {
 		game.enemies.push(
-			new Enemy({ health: 100, damage: 10, score: 50, level: 1, speed: 1 })
+			new Enemy({ ...defaultEnemyStats }) // need the {...stats} to clone the stats. if not, all enemies shares the same stats and die at the same times
 		);
+	}
+
+	for (let i = 0; i < countBoss; i++) {
+		const bossList: Enemy[] = [
+			new SniperEnemy({ ...sniperStats }),
+			new TankEnemy({ ...tankStats }),
+			new LieutenantEnemy({ ...lieutenantStats }),
+			new BazookaEnemy({ ...bazookaStats }),
+		];
+		const randomBoss = Math.floor(Math.random() * bossList.length);
+		game.enemies.push(bossList[randomBoss]);
 	}
 }
 
@@ -63,23 +85,27 @@ function startRoomGame(room: RoomData) {
 		p.stats.health = 100;
 		p.stats.speed = 4;
 		p.stats.damage = 10;
+		p.stats.shootingSpeed = 300;
 		p.kills = 0;
 		p.posX = 50;
 		p.posY = 30;
 	});
 
 	let enemyCount = 3;
+	let bossCount = 1;
 	let bonusCount = 5;
 	if (room.difficulty === 2) {
 		enemyCount = 6;
+		bossCount = 2;
 		bonusCount = 2;
 	} else if (room.difficulty === 3) {
 		enemyCount = 10;
+		bossCount = 3;
 		bonusCount = 0;
 	}
 
 	room.bonusCount = bonusCount;
-	spawnEnemies(game, enemyCount);
+	spawnEnemies(game, enemyCount, bossCount);
 	spawnBonus(game, bonusCount);
 	game.startTime = Date.now();
 	game.gameRunning = true;
@@ -289,6 +315,7 @@ io.on('connection', socket => {
 			newPlayer.stats.health = 100;
 			newPlayer.stats.speed = 4;
 			newPlayer.stats.damage = 10;
+			newPlayer.stats.shootingSpeed = 300;
 			newPlayer.kills = 0;
 			newPlayer.posX = 50;
 			newPlayer.posY = 30;

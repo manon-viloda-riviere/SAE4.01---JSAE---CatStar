@@ -18,13 +18,7 @@ export class Enemy extends Character implements Entity {
 	// angle de mouv
 	moveAngle: number = Math.random();
 	constructor(
-		stats: Stats = {
-			health: 50,
-			damage: 10,
-			score: 50,
-			level: 1,
-			speed: 2,
-		},
+		stats: Stats,
 		spriteSource: string = defaultEnemySource,
 		width: number = 25,
 		height: number = 40
@@ -116,6 +110,9 @@ export class Enemy extends Character implements Entity {
 	}
 	selfKill() {
 		this.stats.health = 0;
+	}
+	canShoot() :boolean {
+		return false;
 	}
 	resetStats(): void {
 		this.stats = { ...this.init_stats };

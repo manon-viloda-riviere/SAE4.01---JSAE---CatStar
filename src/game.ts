@@ -20,6 +20,7 @@ import { displayBonus } from './bonus/bonus';
 let socket: Socket | null = null;
 let gameLoopInterval: ReturnType<typeof setInterval> | null = null;
 let renderLoopId: number | null = null;
+let shootInterval: ReturnType<typeof setInterval> | null = null;
 let canvasResizeObserver: ResizeObserver | null = null;
 let canvasAbortController: AbortController | null = null;
 
@@ -209,6 +210,10 @@ function cleanup() {
 	if (renderLoopId) {
 		cancelAnimationFrame(renderLoopId);
 		renderLoopId = null;
+	}
+	if (shootInterval) {
+		clearInterval(shootInterval);
+		shootInterval = null;
 	}
 	if (canvasResizeObserver) {
 		canvasResizeObserver.disconnect();
