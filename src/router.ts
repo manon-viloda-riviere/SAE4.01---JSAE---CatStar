@@ -164,7 +164,14 @@ const looseGamePage: Route = {
 		import('./pages/endingGamePage').then(m => m.initEndingPage(false));
 	},
 };
-
+const leaderboardPage: Route = {
+	file_path: '/views/leaderboard.html',
+	path: '/leaderboard',
+	navigatorButtonClass: ['.leaderboardButton'],
+	script: () => {
+		import('./leaderboard').then(m => m.getLeaderboard());
+	},
+};	
 // need to push all page to route for navigate
 const routes: Route[] = [
 	defaultRoute,
@@ -178,6 +185,7 @@ const routes: Route[] = [
 	niveauPage,
 	winGamePage,
 	looseGamePage,
+	leaderboardPage,
 ];
 export const router = new Router(
 	defaultRoute,

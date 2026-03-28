@@ -27,7 +27,7 @@ import { BazookaEnemy } from '../shared/characters/entity/enemy/bazookaEnemy.ts'
 
 const PORT = process.env.PORT || '8080';
 const map = defaultMap;
-
+const leaderboard: PlayerResult[] = [];
 // ROOM & GAME MANAGEMENT
 type RoomData = {
 	id: string;
@@ -194,6 +194,10 @@ setInterval(() => {
 		const deads = room.game.players.filter(p => p.stats.health <= 0);
 		if (deads.length > 0) {
 			const results = getResults(room, false);
+			// Update global leaderboard
+			results.players.forEach(p => {
+					leaderboard.push({ id: p.id, pseudo: p.pseudo, score: p.score, kills: p.kills });
+			});
 			deads.forEach(p => {
 				io.to(roomId).emit('gameOverLoose', { player: p, results });
 			});
@@ -377,7 +381,16 @@ io.on('connection', socket => {
 		console.log(`Déconnexion: ${socket.id}`);
 		io.emit('roomListUpdated', getRoomList());
 	});
+	socket.on('getLeaderboard', (_, callback: (res: PlayerResult[]) => void) => {
+		// Return top 10 scores sorted by score desc, then kills desc
+		const top = leaderboard
+			.sort((a, b) => b.score - a.score || b.kills - a.kills)
+			.slice(0, 10);
+		callback(top);
+	});
 });
+
+
 
 httpServer.listen(PORT, () => {
 	log(`listening on ${PORT}`);

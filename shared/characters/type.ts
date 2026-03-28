@@ -5,7 +5,7 @@ export type Stats = {
 	damage: number;
 	speed: number;
 	health: number;
-	shootingSpeed: number;
+	shootingSpeed?: number;
 };
 // can be change
 export const defaultStats: Stats = {
