@@ -272,16 +272,13 @@ export function main(difficulty: number = 1, roomId?: string) {
 		{ signal }
 	);
 
-	canvas.addEventListener(
-		'mousedown',
-		() => {
-			socket?.emit('shoot', player.angle);
-		},
-		{ signal }
-	);
-
 	// Always create a fresh socket connection
 	socket = io('http://localhost:8080', { autoConnect: true });
+
+	//shooting interval
+	setInterval(() => {
+		socket?.emit('shoot', player.angle);
+	},player.stats.shootingSpeed);
 
 	// Socket event handlers
 	socket.on('assignPlayer', (data: { playerId: number }) => {
