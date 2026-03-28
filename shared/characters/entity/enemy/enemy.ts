@@ -13,6 +13,8 @@ export class Enemy extends Character implements Entity {
 	static counter: number = 0;
 	id: number;
 	moveTick: number = 0;
+	// simple copy of stats
+	private readonly init_stats: Stats;
 	// angle de mouv
 	moveAngle: number = Math.random();
 	constructor(
@@ -23,7 +25,7 @@ export class Enemy extends Character implements Entity {
 	) {
 		super(stats, spriteSource, width, height);
 		this.id = Enemy.counter++;
-
+		this.init_stats = { ...stats };
 		//calculations map size
 		const mapWidthPixels = defaultMap.arenaMap[0].length * defaultMap.TILE_SIZE;
 		const mapHeightPixels = defaultMap.arenaMap.length * defaultMap.TILE_SIZE;
@@ -44,6 +46,7 @@ export class Enemy extends Character implements Entity {
 			)
 		);
 	}
+	Health(health: number) {}
 	doDamage(entity: Player) {
 		entity.takeDamage(this.stats.damage);
 	}
@@ -110,5 +113,33 @@ export class Enemy extends Character implements Entity {
 	}
 	canShoot() :boolean {
 		return false;
+	}
+	resetStats(): void {
+		this.stats = { ...this.init_stats };
+	}
+	spawnAwayFromPlayers(
+		players: { posX: number; posY: number }[],
+		minDistance: number = 200
+	) {
+		const mapWidthPixels = defaultMap.arenaMap[0].length * defaultMap.TILE_SIZE;
+		const mapHeightPixels = defaultMap.arenaMap.length * defaultMap.TILE_SIZE;
+		let attempts = 0;
+		do {
+			this.posX = Math.random() * (mapWidthPixels - this.width);
+			this.posY = Math.random() * (mapHeightPixels - this.height);
+			attempts++;
+		} while (
+			attempts < 200 &&
+			(checkMapCollision(
+				this.posX,
+				this.posY,
+				this.width,
+				this.height,
+				defaultMap
+			) ||
+				players.some(
+					p => Math.hypot(p.posX - this.posX, p.posY - this.posY) < minDistance
+				))
+		);
 	}
 }

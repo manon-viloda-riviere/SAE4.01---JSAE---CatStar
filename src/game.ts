@@ -281,9 +281,9 @@ export function main(difficulty: number = 1, roomId?: string) {
 	socket = io('http://localhost:8080', { autoConnect: true });
 
 	//shooting interval
-	shootInterval = setInterval(() => {
+	setInterval(() => {
 		socket?.emit('shoot', player.angle);
-	}, player.stats.shootingSpeed);
+	},player.stats.shootingSpeed);
 
 	// Socket event handlers
 	socket.on('assignPlayer', (data: { playerId: number }) => {
