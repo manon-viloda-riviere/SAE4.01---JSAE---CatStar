@@ -24,10 +24,6 @@ let shootInterval: ReturnType<typeof setInterval> | null = null;
 let canvasResizeObserver: ResizeObserver | null = null;
 let canvasAbortController: AbortController | null = null;
 
-//player params
-
-const savedName = localStorage.getItem("playerName") || "joueur inconnu";
-const controlMode = localStorage.getItem("controlMode") || "mouse";
 
 
 // Game state
@@ -39,7 +35,7 @@ let serverEnemies: Enemy[] = [];
 let serverPlayers: Player[] = [];
 let serverBonus: Bonus[] = [];
 let serverMissiles: Missile[] = [];
-let player: Player = new Player(savedName);
+let player: Player = new Player("player inconnu");
 let localPlayerId: number = player.id;
 const sprite = new Image();
 sprite.src = player.getSprite();
@@ -245,8 +241,13 @@ export function main(difficulty: number = 1, roomId?: string) {
 
 	cleanup();
 
+	//player params
+
+	const savedName = localStorage.getItem("playerName") || "joueur inconnu";
+	const controlMode = localStorage.getItem("controlMode") || "mouse";
+
 	// Reset local player state for new game
-	player = new Player('test');
+	player = new Player(savedName);
 	localPlayerId = player.id;
 	sprite.src = player.getSprite();
 	currentVx = 0;
@@ -343,6 +344,7 @@ export function main(difficulty: number = 1, roomId?: string) {
 
 	socket.on('connect', () => {
 		console.log('Connected to server');
+		socket?.emit('setPlayerName', savedName);
 		renderLoopId = requestAnimationFrame(render);
 	});
 
