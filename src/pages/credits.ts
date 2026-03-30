@@ -13,8 +13,8 @@ const devs: DevInfos[] = [
 		prenom: 'Ilies',
 		nom: 'Harkou',
 		groupe: 'I',
-		surnom: 'N/A',
-		jeuVideoPrefere: 'N/A',
+		surnom: 'spartix',
+		jeuVideoPrefere: 'Overwatch',
 		pourcentageNote: 1/3,
 	},
 	{
@@ -29,8 +29,8 @@ const devs: DevInfos[] = [
 		prenom: 'Manon',
 		nom: 'Viloda--Rivière',
 		groupe: 'I',
-		surnom: 'N/A',
-		jeuVideoPrefere: 'N/A',
+		surnom: 'maheviri',
+		jeuVideoPrefere: 'Animal Crossing',
 		pourcentageNote: 1/3,
 	},
 ];
