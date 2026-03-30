@@ -236,6 +236,11 @@ io.on('connection', socket => {
 	const newPlayer = new Player(socket.id);
 	socket.emit('assignPlayer', { playerId: newPlayer.id });
 
+	socket.on('setPlayerName', (pseudo: string) => {
+		newPlayer.pseudo = pseudo;
+		console.log(`Le joueur ${socket.id} est maintenant identifié comme : ${pseudo}`);
+	});
+
 	// Roommanagement
 	socket.on('listRooms', (callback: (rooms: RoomInfo[]) => void) => {
 		callback(getRoomList());

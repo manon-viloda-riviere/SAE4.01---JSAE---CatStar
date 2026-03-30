@@ -81,6 +81,9 @@ const secondPage: Route = {
 	file_path: '/views/connexion.html',
 	path: '/connexion',
 	navigatorButtonClass: ['.connexionButton'],
+	script: () => {
+		import('./pages/connexion').then(m => m.saveInfos());
+	},
 };
 
 //game routes
