@@ -281,7 +281,7 @@ export function main(difficulty: number = 1, roomId?: string) {
 	socket = io('http://localhost:8080', { autoConnect: true });
 
 	//shooting interval
-	setInterval(() => {
+	shootInterval = setInterval(() => {
 		socket?.emit('shoot', player.angle);
 	},player.stats.shootingSpeed);
 
@@ -364,8 +364,8 @@ export function main(difficulty: number = 1, roomId?: string) {
 
 	// Start game update loop
 	gameLoopInterval = setInterval(() => {
-		//updateGameMouse();
-		updateGameKeyboard();
+		updateGameMouse();
+		//updateGameKeyboard();
 	}, 1000 / 60);
 	displayStats(player);
 }
