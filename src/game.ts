@@ -24,6 +24,12 @@ let shootInterval: ReturnType<typeof setInterval> | null = null;
 let canvasResizeObserver: ResizeObserver | null = null;
 let canvasAbortController: AbortController | null = null;
 
+//player params
+
+const savedName = localStorage.getItem("playerName") || "joueur inconnu";
+const controlMode = localStorage.getItem("controlMode") || "mouse";
+
+
 // Game state
 let canvas: HTMLCanvasElement;
 let context: CanvasRenderingContext2D;
@@ -33,13 +39,14 @@ let serverEnemies: Enemy[] = [];
 let serverPlayers: Player[] = [];
 let serverBonus: Bonus[] = [];
 let serverMissiles: Missile[] = [];
-let player: Player = new Player('test');
+let player: Player = new Player(savedName);
 let localPlayerId: number = player.id;
 const sprite = new Image();
 sprite.src = player.getSprite();
 
 // Sprite cache to avoid creating new Image objects every frame
 const spriteCache = new Map<string, HTMLImageElement>();
+
 
 //moving params
 
@@ -364,8 +371,11 @@ export function main(difficulty: number = 1, roomId?: string) {
 
 	// Start game update loop
 	gameLoopInterval = setInterval(() => {
-		updateGameMouse();
-		//updateGameKeyboard();
+		if (controlMode === "mouse") {
+			updateGameMouse();
+		} else {
+			updateGameKeyboard();
+		}
 	}, 1000 / 60);
 	displayStats(player);
 }
