@@ -21,8 +21,8 @@ const devs: DevInfos[] = [
 		prenom: 'Meï-li',
 		nom: 'Ung',
 		groupe: 'I',
-		surnom: 'N/A',
-		jeuVideoPrefere: 'N/A',
+		surnom: 'le Ronflex',
+		jeuVideoPrefere: 'The Legend of Zelda: Breath of the Wild',
 		pourcentageNote: 0,
 	},
 	{
