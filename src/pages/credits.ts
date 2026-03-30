@@ -15,7 +15,7 @@ const devs: DevInfos[] = [
 		groupe: 'I',
 		surnom: 'N/A',
 		jeuVideoPrefere: 'N/A',
-		pourcentageNote: 0,
+		pourcentageNote: 1/3,
 	},
 	{
 		prenom: 'Meï-li',
@@ -23,7 +23,7 @@ const devs: DevInfos[] = [
 		groupe: 'I',
 		surnom: 'le Ronflex',
 		jeuVideoPrefere: 'The Legend of Zelda: Breath of the Wild',
-		pourcentageNote: 0,
+		pourcentageNote: 1/3,
 	},
 	{
 		prenom: 'Manon',
@@ -31,7 +31,7 @@ const devs: DevInfos[] = [
 		groupe: 'I',
 		surnom: 'N/A',
 		jeuVideoPrefere: 'N/A',
-		pourcentageNote: 0,
+		pourcentageNote: 1/3,
 	},
 ];
 
